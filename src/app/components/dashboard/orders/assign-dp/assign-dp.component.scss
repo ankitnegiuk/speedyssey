@@ -1,0 +1,113 @@
+.searchh {
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 10px !important;
+    margin-top: 5px;
+}
+
+.sideclass {
+    color: grey;
+    margin-left: 10px;
+    background-color: #f8f8f9;
+    padding-bottom: 60px;
+}
+
+.orderTitle {
+    font-weight: 600;
+    color: black;
+}
+
+.orderNum {
+    font-weight: 500;
+    padding-left: 23px;
+    ;
+    color: black;
+}
+
+.orderNum1 {
+    font-weight: 500;
+    color: black;
+}
+
+.dropdownn {
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.activee {
+    border: #EE832C 2px solid;
+    background-color: #f7e3d3;
+}
+
+.selectt {
+    font-weight: 700;
+    margin-left: 10px;
+}
+
+.orderr {
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.anss {
+    font-size: 12px;
+    font-family: 900;
+}
+
+@media screen and (max-width: 800px) {
+    .sideclass {
+        padding: 0;
+    }
+}
+
+.card1 {
+    border-radius: 10px;
+    border: 1px solid #C4C4C4;
+}
+
+.batchIcon ::ng-deep .mat-select-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid;
+    margin: 0 4px;
+    margin-top: -26px;
+}
+
+.modal-header {
+    border: none;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    border: none;
+    .approveBtn {
+        width: fit-content;
+        padding: 10px 25px;
+    }
+    .backBtn {
+        width: fit-content;
+        padding: 10px 25px;
+        background: #a3a3a3;
+    }
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    span {
+        font-size: 25px;
+    }
+}
+
+.close:focus {
+    outline: none;
+}
+
+.modal-content {
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+}

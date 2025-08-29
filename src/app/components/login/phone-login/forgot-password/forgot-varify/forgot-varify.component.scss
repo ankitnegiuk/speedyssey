@@ -1,0 +1,267 @@
+.textt {
+    color: #696D6D;
+  
+}
+
+.imgg {
+    object-fit: cover;
+    position: relative;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100vw;
+    // border-radius: 20px;
+}
+
+body {
+    background-color: white !important;
+}
+
+.loginn {
+    background-repeat: no-repeat;
+    //margin-top: 60px;
+    // margin-left:20px
+    position: relative;
+}
+
+.section1 {
+    height: 60px;
+    background-color: #f8f8f9;
+}
+
+.sign_text {
+    // text-align: center;
+    font-weight: bolder;
+    margin-top: 40px;
+    margin-left: 140px;
+    color: white;
+    font-size: 40px
+}
+
+.sign_text1 {
+    //text-align: center;
+    font-weight: bolder;
+    margin-left: 140px;
+    color: white;
+    //  margin-top: 20px;
+    font-size: 40px
+}
+
+.vector {
+    position: relative;
+    background-repeat: no-repeat;
+    background-image: url(../../../../../../assets/images/Vector.png);
+    // opacity: 0.8;
+    height: 100vh;
+    background-size: 100% 100%;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.div1 {
+    margin-top: 130px;
+}
+
+.row1 {
+    display: flex;
+    flex-wrap: wrap;
+    /* margin-right: -15px; */
+    // margin-left: -15px;
+}
+
+.formm {
+    // padding-top: 40px;
+    // padding-bottom: 40px;
+    // padding-left: 30px;
+    // padding-right: 30px;
+    padding: 50px;
+    border-radius: 20px;
+    width: 360px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: auto;
+}
+
+.btnn {
+    width: 100%;
+    background-color: #ee832c;
+    border-radius: 10px;
+    padding: 9px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 120px;
+}
+
+.logoo {
+    margin-top: 100px;
+    margin-left: 140px;
+    // text-align: center;
+}
+
+.linee {
+    margin-left: 140px;
+    border-bottom: 13px solid #FFFFFF;
+    position: absolute;
+    width: 160px;
+    margin-top: 20.5px;
+}
+
+.forgot {
+    color: #000000;
+    text-decoration: underline;
+}
+
+p {
+    margin-top: -12px;
+    margin-bottom: 2rem;
+}
+
+.line2 {
+    margin-left: 320px;
+    border-bottom: 13px solid #FFFFFF;
+    position: absolute;
+    width: 30px;
+    margin-top: 20.5px;
+}
+
+.formsign {
+    float: left;
+}
+
+@media screen and (max-width: 1082px) {
+    .logoo {
+        margin-top: 40px;
+        margin-left: auto;
+    }
+    .formm {
+        width: 90%;
+    }
+    .div1 {
+        position: absolute;
+        top: 50%;
+        left: 20%;
+        margin-top: 0;
+        transform: translateY(-50%);
+    }
+    .sign_text {
+        margin-top: 30px;
+        margin-left: 0;
+        text-align: left;
+        font-size: 20px;
+    }
+    .sign_text1 {
+        font-size: 20px;
+        margin-bottom: 40px;
+        margin-left: 0;
+        text-align: center;
+    }
+    .logoo[_ngcontent-low-c261] {
+        margin-top: 100px;
+        margin-left: auto;
+    }
+    .formm {
+        text-align: center;
+        align-items: center;
+        margin-top: 5px;
+        margin-left: 0;
+        width: 90%;
+        margin-bottom: 30px;
+    }
+    .linee {
+        margin-top: -30px;
+        font-weight: bolder;
+        margin-left: 0;
+        text-align: left;
+        color: white;
+        width: 80px;
+    }
+    .line2 {
+        margin-top: -30px;
+        font-weight: bolder;
+        margin-left: 94px;
+        text-align: left;
+        color: white;
+        width: 30px;
+    }
+    .vector {
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        height: 100vh;
+        background-size: 100% 100%;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+    .banner {
+        border-radius: 0;
+    }
+}
+
+.banner {
+    background-position: center center;
+    background-size: 100% 100%;
+    height: 100vh;
+    position: relative;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+}
+
+@media screen and (max-width:500px) {
+    .btnn {
+        margin-top: 70px;
+    }
+    .vector {
+        background-size: auto;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        height: 50vh;
+    }
+    .div1 {
+        margin-top: 20px;
+        position: unset;
+        top: auto;
+        left: auto;
+        margin-top: 0;
+        transform: none;
+    }
+    .sign_text {
+        text-align: center;
+    }
+    .loginForm {
+        height: 50vh;
+    }
+    .linee {
+        margin-top: -40px;
+        font-weight: bolder;
+        margin-left: 105px;
+        text-align: center;
+        color: white;
+        width: 80px;
+    }
+    .line2 {
+        margin-top: -40px;
+        font-weight: bolder;
+        margin-left: 205px;
+        text-align: center !important;
+        color: white;
+        width: 30px;
+    }
+    .formm {
+        width: 90%;
+        height: auto;
+        margin: auto;
+        position: unset;
+        /* top: 50%; */
+        transform: translateY(-30%);
+    }
+    .logoo {
+        margin-top: 40px;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .banner {
+        border-radius: 0;
+    }
+}

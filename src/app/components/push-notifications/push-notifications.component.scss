@@ -1,0 +1,142 @@
+.calenderIcon {
+    float: right;
+    //color:white;
+    margin-right: 10px;
+    padding: 7px;
+    border: 1px solid rgb(255, 246, 246);
+    cursor: pointer;
+}
+
+.cross {
+    position: absolute;
+    height: 20px;
+    right: -6px;
+    top: -7px;
+}
+
+.textt {
+    font-size: 12px;
+    font-weight: bold;
+    color: gray;
+}
+
+.bottomDiv {
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.inputTextt {
+    border-radius: 15px;
+}
+
+.topText {
+    color: grey;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.innerText {
+    font-size: 14px;
+    color: grey;
+    width:100%;
+    height: 100px;
+    overflow: auto;
+}
+
+.imgg {
+    height: 90px;
+    width: 120px;
+    border-radius: 10px;
+}
+
+.paperIcon {
+    margin-left: 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: gray;
+    cursor: pointer;
+}
+
+.file {
+    background: #bdb4b4;
+    padding: 6px;
+}
+
+.inputText {
+    // margin-left: 30px;
+    margin-top: 5px;
+    border: none;
+    //  width: 450px;
+    width: 100%;
+    padding: 5px;
+    outline: none;
+}
+
+.saveButton {
+    margin-bottom: 30px;
+    text-align: center;
+    background-color: #EE832C;
+    color: white;
+    border-radius: 15px;
+    padding: 9px;
+    outline: none;
+}
+
+.historyDiv {
+    padding: 10px;
+    border-left: dashed #ced4da;
+    ;
+}
+
+.card-height {
+    height: 570px;
+    overflow: scroll;
+}
+
+.historyTitle {
+    margin-top: 40px;
+    color: grey;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: white;
+    /* color of the tracking area */
+}
+
+.historyTitle1 {
+    color: grey;
+}
+
+.dateCalender {
+    outline: none;
+    border: none;
+    position: absolute;
+}
+
+.calenderr {
+    text-align: center;
+}
+
+.calenderHide {
+    border: none;
+    height: 0px;
+    width: 0px;
+}
+
+@media screen and (max-width: 1080px) {
+    .inputText {
+        margin-left: 10px;
+        border: none;
+        width: 180px;
+        padding: 5px;
+        outline: none;
+    }
+    .paperIcon {
+        color: gray;
+        cursor: pointer;
+    }
+}

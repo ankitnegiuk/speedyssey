@@ -1,0 +1,83 @@
+.imgg {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+}
+
+.blue {
+    color: #5B7FFF;
+    text-decoration: underline;
+}
+
+.btnn1 {
+    background-color: rgba(238, 131, 44, 0.25);
+}
+
+.imgDiv {
+    text-align: center;
+}
+
+.dpNumber {
+    font-weight: 600;
+}
+
+.downloadd {
+    // border-bottom: 1px solid #ee832c;
+    color: #ee832c;
+    float: right;
+    text-decoration: underline;
+}
+
+.searchh {
+    //border: 1px solid  coral;
+    border-radius: 10px !important;
+    margin-top: 5px;
+    // text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #ee832c;
+    color: #ee832c;
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 7px;
+    font-weight: 400;
+    cursor: pointer;
+    // color:grey;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.pendingactive {
+    color: #FFA620;
+}
+
+.approvedactive {
+    color: #00CC52;
+}
+
+.cancelledactive {
+    color: #FF2F6D;
+}
+
+table {
+    width: 100%;
+}
+
+.mat-header-cell {
+    text-align: center !important;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.802);
+    font-size: 14px;
+    padding: 0px !important;
+}
+
+.mat-cell {
+    text-align: center;
+    color: #7d7d7d;
+    cursor: auto;
+    padding: 20px !important;
+}

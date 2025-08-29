@@ -1,0 +1,1023 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="3"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-1 col-2 mt-1 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div class="col-sm-8 topTitle col-8 mt-1">
+                            <h3><b>Delivery Partners Dashboard</b>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <div class="row">
+                                    <div class="col-sm-5  col-4  imgDiv mt-3">
+                                        <img src="assets/images/profile1.png" class="imgg">
+                                    </div>
+                                    <div class="col-sm-7 col-8 mt-3 ">
+                                        <div (click)="openDialog1()" class="headingg">{{data?.name}}</div>
+                                        <div><label style="font-size: 12px;">DP No: {{data?.dpNumber}}</label></div>
+                                        <div (click)="dpInfo(data?._id)" class="review pointer"><i class="fa-solid fa-star mr-1">&nbsp;</i> <span style="font-size: 11px; text-decoration: underline;">{{dpRating | number:'1.0-1'}}
+                                                Reviews</span>
+                                        </div>
+                                        <div class="mt-2"> <i class="review fa-solid fa-tablet-screen-button mr-1"></i>
+                                            <span style="font-size: 12px;"> {{data?.countryCode}} {{data?.phone}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-7 mt-2 col-12">
+                                <div class="row mt-2  mainn">
+                                    <span>
+                                        <div class="btn2 mt-2 cardd" (click)="changeTab(1)"
+                                            [ngClass]="{'activebtn1' : activeTab == 1 }">
+                                            Assigned Orders
+                                        </div>
+                                    </span>
+                                    <span>
+                                        <div class="btn3 mt-2 cardd" (click)="changeTab(2)"
+                                            [ngClass]="{'activebtn1' : activeTab == 2 }">
+                                            Active Orders
+                                        </div>
+                                    </span>
+                                    <span>
+                                        <div class="btn4 mt-2 cardd" (click)="changeTab(3)"
+                                            [ngClass]="{'activebtn1' : activeTab == 3 }">
+                                            Delivered Orders
+                                        </div>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Assigned Orders -->
+                        <div *ngIf="activeTab == 1">
+
+                            <div class="mt-5 text-center">
+                                <div *ngIf="loading==true && orders.length == 0">
+                                    No Data Found
+                                </div>
+                            </div>
+
+                            <div class="card mb-2" *ngFor="let order of orders">
+                                <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false" class="card-body expansion-panel ">
+                                    <mat-expansion-panel-header class="row mt-1 expansion-panel-header">
+                                        <div class="col-sm-11 col-10">
+                                            <div class="datee">
+                                                {{order.assignedDate | date:'MMMM d, y'}} - Order Number : {{order.orderNo}}
+                                            </div>
+                                            <div><label style="font-size: 14px;">{{order.assignedDate | date:'hh:mm a'}}</label></div>
+                                        </div>
+                                    </mat-expansion-panel-header>
+
+                                    <div class="row mt-2 ">
+                                        <div class="col-sm-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="datee">
+                                                        Pickup Point
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Enter Street Address</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.enterStreetAddress}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Province</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.province}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>House Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.houseNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.firstName}} {{order?.orderId?.pickUp?.lastName}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Unit Number(optional)</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.unitNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Phone Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.countryCode}} {{order?.orderId?.pickUp?.phone}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>City</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.city}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Sender email</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.senderEmail}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Postal Code</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.postalCode}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Item Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="datee">
+                                                        Delivery Point
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Enter Street Address</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.enterStreetAddress}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Province</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.province}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>House Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.houseNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.firstName}} {{order?.lastName}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Unit Number(optional)</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.unitNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Phone Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.countryCode}} {{order?.phone}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>City</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.city}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Sender email</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.recieverEmail}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Postal Code</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.postalCode}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Item Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </mat-expansion-panel>
+                            </div>
+                        </div>
+
+                        <!-- Active Orders -->
+                        <div *ngIf="activeTab == 2">
+                            <div class="mt-5 text-center">
+                                <div *ngIf="loading==true && orders?.length==0">
+                                    No Data Found
+                                </div>
+                            </div>
+
+                            <div class="row mt-5" *ngIf="orders?.length>0">
+
+
+                                <div class="col-sm-7">
+
+                                    <div class="card" *ngFor="let order of orders">
+                                        <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false" class="card-body expansion-panel ">
+                                            <mat-expansion-panel-header class="row mt-1 expansion-panel-header" (click)="onClickOrder(order)">
+                                                <div class="col-sm-11 col-10">
+                                                    <div class="datee">
+                                                        <!-- November 3,2021 - Order Number : 13232424242422424 -->
+                                                        {{order?.activeDate | date:'MMMM d, y'}} - Order Number : {{order?.orderNo}}
+                                                    </div>
+                                                    <div><label style="font-size: 14px;">{{order?.activeDate |
+                                                            date:'hh:mm a'}}</label></div>
+                                                </div>
+                                            </mat-expansion-panel-header>
+                                            <div class="row mt-2 ">
+                                                <div class="col-sm-12">
+                                                    <div class="">
+                                                        <div class="">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <div class="datee">
+                                                                        Pickup Point
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <div class="datee">
+                                                                        Delivery Point
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+
+                                                            <div class="row mt-3">
+
+                                                                <div class="col-sm-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Enter Street Address</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.enterStreetAddress}}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Enter Street Address</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.enterStreetAddress}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Province</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.province}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Province</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.province}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+
+
+                                                            <div class="row ">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>House Number</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.houseNo}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>House Number</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.houseNo}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Name</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.firstName}} {{order?.orderId?.pickUp?.lastName}}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Name</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.firstName}} {{order?.lastName}}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row ">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Unit Number(optional)</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.unitNo}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Unit Number(optional)</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.unitNo}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Phone Number</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.countryCode}} {{order?.orderId?.pickUp?.phone}}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Phone Number</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.countryCode}} {{order?.phone}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row ">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>City</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.city}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>City</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.city}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Sender email</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.senderEmail}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Reciever email</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.recieverEmail}}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row ">
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Postal Code</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.postalCode}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Postal Code</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.postalCode}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Item Name</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-sm-6 col-6">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <label>Item Name</label>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+                                        </mat-expansion-panel>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-5">
+                                    <div>
+
+                                        <agm-map [latitude]="lat" [longitude]="lng">
+                                            <!-- <agm-marker [iconUrl]="iconUrl" [latitude]="dpLocation.latitude" [longitude]="dpLocation.longitude"></agm-marker> -->
+
+                                            <agm-direction [renderOptions]="renderOptions" [origin]="origin" [waypoints]="waypoints" [markerOptions]="markerOptions" [destination]="destination"></agm-direction>
+
+                                        </agm-map>
+
+
+                                    </div>
+
+                                    <mat-stepper labelPosition="bottom" linear>
+                                        <mat-step [completed]="firstStep" label="Started">
+                                        </mat-step>
+                                        <mat-step [completed]="secondStep" label="Pickup">
+                                        </mat-step>
+                                        <mat-step [completed]="thirdStep" label="Delivered">
+                                        </mat-step>
+                                    </mat-stepper>
+                                    <div class="row statusTime">
+                                        <div class="timme1 col-sm-4">
+                                            <div class="ml-3">{{orderStatus?.startTime | date: 'h:mm a' }}</div>
+                                            <div>
+                                                <div>{{orderStatus?.startTime | date:'MMM d, y' }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="timme2 col-sm-4 ">
+                                            <div class="ml-4"> {{orderStatus?.pickUpCompletedTime | date: 'h:mm a' }}
+                                            </div>
+
+                                            <div class="ml-2"> {{orderStatus?.pickUpCompletedTime |date:'MMM d, y' }}
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+
+
+                                    <div *ngIf="customer != 0">
+                                        <div class="row profile mt-2">
+                                            <div class=" col-sm-2 col-4 ">
+                                                <img *ngIf="!customerData?.profilePicture" src="assets/images/profile1.png " class="imgg1 ">
+                                                <img *ngIf="customerData?.profilePicture" [src]="imageUrl + customerData?.profilePicture" class="imgg1 ">
+                                                <div class="greenDot"></div>
+                                            </div>
+                                            <div class="col-sm-10 col-8 mt-3 ">
+                                                <div class="headingg">{{customerData?.name}}</div>
+                                                <div> <i class="fa-regular fa-envelope ">&nbsp;</i> <label style="font-size: 12px; ">{{customerData?.email}}</label></div>
+                                                <div> <i class="fa fa-map-marker">&nbsp;</i> <label style="font-size: 12px; ">{{customerData?.city}}</label></div>
+                                                <div> <i class="fa fa-phone ">&nbsp;</i> <label style="font-size: 12px; ">{{customerData?.countryCode}}
+                                                        {{customerData?.phone}}</label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+
+                                            <div *ngIf="pickupRemarks?.images" class="col-sm-4" style="cursor: pointer; ">
+                                                <img class="pl-2" (click)="imageEnlarge(imageUrl+orderStatus?.images[0],orderStatus?.images,orderStatus.remarks) " [src]="imageUrl + orderStatus?.images[0] " height="100 " width="150 ">
+                                            </div>
+
+                                            <div *ngIf="pickupRemarks?.images" class="col-sm-4" style="cursor: pointer; ">
+                                                <img (click)="imageEnlarge(imageUrl+pickupRemarks?.images[0],pickupRemarks?.images,pickupRemarks.explanation) " [src]="imageUrl + pickupRemarks?.images[0] " height="100 " width="150 ">
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Delivered orders -->
+                        <div *ngIf="activeTab == 3">
+                            <div class="mt-5 text-center">
+                                <div *ngIf="loading==true && orders.length==0">
+                                    No Data Found
+                                </div>
+                            </div>
+
+                            <div class="card mt-5" *ngFor="let order of orders">
+                                <mat-expansion-panel #panel class="card-body expansion-panel " [(expanded)]="panelOpenState" (click)="onClickOrder1(order)">
+                                    <mat-expansion-panel-header class="row mt-1 expansion-panel-header">
+                                        <div class="col-sm-11 col-10">
+                                            <div class="datee">
+                                                {{order?.assignedDate | date:'MMMM d, y'}} - Order Number : {{order?.orderNo}}
+                                            </div>
+                                            <div><label style="font-size: 14px;">{{order?.assignedDate | date:'hh:mm
+                                                    a'}}</label></div>
+                                        </div>
+                                    </mat-expansion-panel-header>
+
+                                    <div class="row mt-2 ">
+                                        <div class="col-sm-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="datee">
+                                                        Pickup Point
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Enter Street Address</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.enterStreetAddress}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Province</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.province}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>House Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.houseNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.firstName}} {{order?.orderId?.pickUp?.lastName}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Unit Number(optional)</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.unitNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Phone Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.countryCode}} {{order?.orderId?.pickUp?.phone}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>City</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.city}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Sender email</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.senderEmail}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Postal Code</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.postalCode}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Item Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="datee">
+                                                        Delivery Point
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Enter Street Address</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.enterStreetAddress}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Province</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.province}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>House Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.houseNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.firstName}} {{order?.lastName}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Unit Number(optional)</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.unitNo}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Phone Number</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.countryCode}} {{order?.phone}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>City</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.city}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Sender email</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.recieverEmail}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Postal Code</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.postalCode}}</p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <label>Item Name</label>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <p>{{order?.orderId?.pickUp?.itemName}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </mat-expansion-panel>
+                            </div>
+
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

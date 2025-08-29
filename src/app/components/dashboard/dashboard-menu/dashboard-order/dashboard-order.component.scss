@@ -1,0 +1,18 @@
+.menu-title {
+    margin-left: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 13px;
+    height: 19px;
+}
+
+.activebtn {
+    border-bottom: 3px solid #EE832C;
+    color: #EE832C
+}
+
+.dashbord_menu {
+    position: relative;
+    z-index: 9990;
+    margin-top: -30px;
+}

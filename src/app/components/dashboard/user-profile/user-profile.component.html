@@ -1,0 +1,195 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="0"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-1 col-1 mt-1 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div class="col-sm-11 mt-1 topTitle ">
+                            <h3><b>Client's Profile</b></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-4">
+                    <div class="card p-2">
+                        <div class="card-body">
+                            <div class="center">
+                                <div>
+                                    <img class="image1" *ngIf="!data.profilePicture" height="150px" src="assets/images/profile1.png" alt="">
+                                    <img class="image1" *ngIf="data.profilePicture" height="150px" src="{{imageUrl + data.profilePicture}}" alt="">
+                                </div>
+                                <div class="mt-2">
+                                    <h6><b>{{data.name}}</b></h6>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="row mt-2">
+                                <div class="col-6 label">Completed Orders</div>
+                                <div class="col-6 label1">{{data.completedOrders}}</div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-6 label">Phone number</div>
+                                <div class="col-6 label1">{{data.phone}}</div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-6 label">Email</div>
+                                <div class="col-6 label1">{{data.email}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-8">
+                    <div class="card">
+                        <div class="d-flex justify-content-between m-3">
+                            <div>
+                                <h5><b>Ride History</b></h5>
+                            </div>
+                            <div>
+                                <div>
+                                    <input matInput class="form-control datePicker" [(ngModel)]="dateRange" (ngModelChange)="dateSearchFilter(dateRange)" [owlDateTime]="dt1" [selectMode]="'range'" [owlDateTimeTrigger]="dt1" placeholder="Select range to filter">
+                                    <owl-date-time [pickerType]="'calendar'" #dt1></owl-date-time>
+                                    <i *ngIf="dateRange" title="Current Date" class="fa-solid fa-xmark closeIcon" (click)="resetDateFilter();"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="transactionHistory.length == 0" class="card-body">
+                            <div class="text-center">
+                                No Data Found
+                            </div>
+                        </div>
+
+                        <div class="px-2 mb-2" *ngFor="let item of transactionHistory">
+                            <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false" class="card-body expansion-panel ">
+                                <mat-expansion-panel-header class="row mt-1 expansion-panel-header">
+                                    <div class="col-sm-11 col-10">
+                                        <div class="datee">
+                                            {{item.createdAt | date:'MMMM d, y'}} - Order Number : {{item.orders.orderNo}}
+                                            <br>
+                                            <span>{{item.createdAt | date:'hh:mm:a'}}</span>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel-header>
+
+                                <div class="row mt-2 ">
+                                    <div class="col-md-6">
+                                        <b>  Pickup Point</b>
+                                        <div class="row mt-4 ">
+                                            <div class=" col-6 label colorP  ">Enter street address</div>
+                                            <div class="col-6 label1">{{item.pickUp.enterStreetAddress}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">House number</div>
+                                            <div class="col-6 label1">{{item.pickUp.houseNo}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Unit Number(Optional)</div>
+                                            <div class="col-6 label1">{{item.pickUp.unitNo}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">City</div>
+                                            <div class="col-6 label1">{{item.pickUp.city}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Postal code</div>
+                                            <div class="col-6 label1">{{item.pickUp.postalCode}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Item name</div>
+                                            <div class="col-6 label1">{{item.pickUp.itemName}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Province</div>
+                                            <div class="col-6 label1">{{item.pickUp.province}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP">Name</div>
+                                            <div class="col-6 label1">{{item.pickUp.firstName}} {{item.pickUp.lasName || ''}}</div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class=" col-6 label colorP  ">Phone number</div>
+                                            <div class="col-6 label1">{{item.pickUp.phone}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Sender email</div>
+                                            <div class="col-6 label1">{{item.pickUp.senderEmail}}</div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class=" col-6 label colorP  ">Item type</div>
+                                            <div class="col-6 label1">{{item.itemType}}</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 ">
+                                        <b> Delivery Point</b>
+                                        <div class="row mt-4 ">
+                                            <div class=" col-6 label colorP  ">Enter street address</div>
+                                            <div class="col-6 label1">{{item.orders.enterStreetAddress}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">House number</div>
+                                            <div class="col-6 label1">{{item.orders.houseNo}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Unit Number(Optional)</div>
+                                            <div class="col-6 label1">{{item.orders.unitNo}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">City</div>
+                                            <div class="col-6 label1">{{item.orders.city}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Postal code</div>
+                                            <div class="col-6 label1">{{item.orders.postalCode}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Item name</div>
+                                            <div class="col-6 label1">{{item.pickUp.itemName}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Province</div>
+                                            <div class="col-6 label1">{{item.orders.province}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP">Name</div>
+                                            <div class="col-6 label1">{{item.orders.firstName}} {{item.orders.lastName || ''}}</div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class=" col-6 label colorP  ">Phone number</div>
+                                            <div class="col-6 label1">{{item.orders.phone}}</div>
+                                        </div>
+                                        <div class="row mt-2 ">
+                                            <div class=" col-6 label colorP  ">Reciever email</div>
+                                            <div class="col-6 label1">{{item.orders.recieverEmail}}</div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class=" col-6 label colorP  ">Item type</div>
+                                            <div class="col-6 label1">{{item.itemType}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

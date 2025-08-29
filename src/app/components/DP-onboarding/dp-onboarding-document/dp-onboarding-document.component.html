@@ -1,0 +1,307 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="2"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-1 col-2 mt-1 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div class="col-sm-8 topTitle col-8 mt-1" style="margin-left:-30px">
+                            <h3><b>DP Onboarding - Documents</b></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="topheaderr">
+                            <div class="row mt-2">
+                                <div class="col-sm-9  col-4 topheading">
+                                    About DP
+                                </div>
+                                <div class="col-sm-3 col-8">
+                                    <div *ngIf="data.documentApproved == 1" class="approveBtn" style="border: none;">
+                                        <b>Complete</b>
+                                    </div>
+                                    <div *ngIf="data.documentApproved == 0" class="approveBtn" style="border: none; color: #EE832C;">
+                                        <b>Pending</b>
+                                    </div>
+                                    <div *ngIf="data.documentApproved == 2" class="approveBtn" style="border: none; color: #FF4747;">
+                                        <b>Rejected</b>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-sm-3">
+                                    <label>Dp Number</label>
+
+                                    <div class="form-control input1">{{data?.dpNumber}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>First Name</label>
+
+                                    <div class="form-control input1">{{data?.firstName}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Last Name </label>
+
+                                    <div class="form-control input1">{{data?.lastName}}</div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-3">
+                                    <label>Email</label>
+
+                                    <div class="form-control input1">{{data?.email}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Contact Number</label>
+
+                                    <div class="form-control input1">{{data?.countryCode}} {{data?.phone}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Country</label>
+
+                                    <div class="form-control input1">{{data?.country}}</div>
+                                </div>
+                            </div>
+                            <div class="row mt-3 mb-5">
+                                <div class="col-sm-3">
+                                    <label>Wallet</label>
+
+                                    <div class="form-control input1">{{data?.walletNumber}}</div>
+                                </div>
+                                <div class="col-sm-3">
+
+                                </div>
+                                <div class="col-sm-3">
+
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row mt-4">
+                                <div class="col-sm-3 col-7 topheading">
+                                    Vehicle Details
+                                </div>
+                                <div class="col-sm-9 col-5">
+
+
+                                </div>
+                            </div>
+
+                            <div class="row mt-2" style="margin-left:-2px ; ">
+                                <span class="btnStyle" *ngFor="let vehicleData of vehicle; index as i">
+                                    <div
+                                        class="btn3 cardd" (click)="changeTab(i)"
+                                        [ngClass]="{'activebtn1' : activeTab == i+1 , 'btn4': vehicleData?.length == i+1}">
+                                        Vehicle {{i+1}}
+                                    </div>                                    
+                                </span>
+                            </div>
+
+                            <div *ngIf="vehicle?.length">
+                                <div *ngIf="activeTab == activeIndex">
+                                    <div class="row mt-3">
+                                        <div class="col-sm-3">
+                                            <label>Vehicle Type</label>
+                                            <div class="form-control input1">{{vehicleTypeName}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Vehicle Model</label>
+                                            <div class="form-control input1">{{vehicleModel}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Manufacture Year</label>
+                                            <div class="form-control input1">{{vehicleYear}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Plate Number </label>
+                                            <div class="form-control input1">{{vehiclePlateNumber}}</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-3">
+                                        <label class="ml-3"> Image Confirmation</label>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-sm-2 col-4" *ngFor="let img of vehicleImg">
+                                            <img style="cursor: pointer;" (click)="imageEnlarge(imageUrl+img)" [src]="imageUrl+img" height="100">
+                                        </div>
+                                    </div>
+
+                                    <div class="radio-group" *ngIf="vehicleStatus === 0;else showStatus">
+                                        <input type="radio" id="vehicle1-approve" name="status" (click)="approveVehicle(vehicle_id,1)">
+                                        <label class="veh_1_Label" for="vehicle1-approve">Approve Vehicle</label>
+
+                                        <input type="radio" id="vehicle1-reject" name="status" (click)="approveVehicle(vehicle_id,2)">
+                                        <label class="veh_2_Label" for="vehicle1-reject">Reject Vehicle</label>
+                                    </div>
+                                    <ng-template #showStatus>
+                                        <div *ngIf="vehicleStatus === 1;else rejectVehicle" class="approveButton">
+                                            <label class="approve">Vehicle Approved</label>
+                                        </div>
+                                        <ng-template #rejectVehicle>
+                                            <div *ngIf="vehicleStatus === 2" class="approveButton">
+                                                <label class="reject">Vehicle Rejected</label>
+                                            </div>
+                                        </ng-template>
+                                    </ng-template>
+
+                                </div>
+                            </div>
+
+                            <div *ngIf="!vehicle?.length">
+                                No Vehicles Found
+                            </div>
+
+
+                            <hr>
+                            <div class="row mt-4">
+                                <div class="col-sm-3 col-7 topheading">
+                                    Documents
+                                </div>
+                                <div class="col-sm-9 col-5">
+
+
+                                </div>
+                            </div>
+
+                            <div *ngIf="documents.length">
+                                <div class="row mt-3">
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[0].updated == 1}">
+
+                                        <div *ngIf="checkFile(imageUrl+documents[0]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[0]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[0]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[0]?.frontImage)" [src]="imageUrl+documents[0]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Proof Of Work Eligibility </b> <br>
+                                            <label *ngIf="documents[0]?.expiryDate" [ngClass]="{'expiry':checkExpiry(documents[0].expiryDate) == true}" class="expriyDate">ExpiryDate : {{date(documents[0]?.expiryDate) |
+                                                date:'dd/MM/yyyy'}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[1].updated == 1}">
+                                        <div *ngIf="checkFile(imageUrl+documents[1]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[1]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[1]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[1]?.frontImage)" [src]="imageUrl+documents[1]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Drivers Abstract</b> <br>
+                                            <label class="expriyDate" [ngClass]="{'expiry':checkExpiry(documents[1].expiryDate) == true}">ExpiryDate : {{date(documents[1]?.expiryDate) |
+                                                date:'dd/MM/yyyy'}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[2].updated == 1}">
+                                        <div *ngIf="checkFile(imageUrl+documents[2]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[2]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[2]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[2]?.frontImage)" [src]="imageUrl+documents[2]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Driver License</b><br>
+                                            <label class="expriyDate " [ngClass]="{'expiry':checkExpiry(documents[2].expiryDate) == true}">ExpiryDate : {{date(documents[2]?.expiryDate) |
+                                                date:'dd/MM/yyyy'}}</label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[3].updated == 1}">
+                                        <div *ngIf="checkFile(imageUrl+documents[3]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[3]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[3]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[3]?.frontImage)" [src]="imageUrl+documents[3]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Vehicle Insurance</b> <br>
+                                            <label class="expriyDate" [ngClass]="{'expiry':checkExpiry(documents[3].expiryDate) == true}">ExpiryDate : {{date(documents[3]?.expiryDate) |
+                                                date:'dd/MM/yyyy'}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[4].updated == 1}">
+                                        <div *ngIf="checkFile(imageUrl+documents[4]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[4]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[4]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[4]?.frontImage)" [src]="imageUrl+documents[4]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Vehicle Registration </b> <br>
+                                            <label class="expriyDate" [ngClass]="{'expiry':checkExpiry(documents[4].expiryDate) == true}">ExpiryDate : {{date(documents[4]?.expiryDate) |
+                                                date:'dd/MM/yyyy'}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="card m-2 col-sm-3 text-center" [ngClass]="{'card2':documents[5].updated == 1}">
+                                        <div *ngIf="checkFile(imageUrl+documents[5]?.frontImage) == 'pdf'" class="card-body">
+                                            <img (click)="imageEnlarge(imageUrl+documents[5]?.frontImage)" class="documentImage" src="assets/images/pdfImage.png" width="100" height="100">
+                                        </div>
+                                        <div class="card-body" *ngIf="checkFile(imageUrl+documents[5]?.frontImage) != 'pdf'">
+                                            <img class="documentImage" (click)="imageEnlarge(imageUrl+documents[5]?.frontImage)" [src]="imageUrl+documents[5]?.frontImage" width="200" height="200">
+                                        </div>
+                                        <div>
+                                            <b>Void Cheque</b><br>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="mt-2" *ngIf="loading && !documents.length">
+                                No Vehicle Documents Found
+                            </div>
+
+
+
+                            <div class="row my-4" *ngIf="adminType.accessType.dpOnboarding.write == true">
+                                <div class="dropdown col-sm-3 col-8">
+                                    <div *ngIf="data.documentApproved == 1" class=" form-control approveBtn" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Approve
+                                        <span><i style="font-size: 14px;"
+                                                class="fa-solid fa-chevron-down ml-1"></i></span>
+                                    </div>
+                                    <div *ngIf="data.documentApproved == 2" class=" form-control rejectedBtn" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Rejected
+                                        <span><i style="font-size: 14px;"
+                                                class="fa-solid fa-chevron-down ml-1"></i></span>
+                                    </div>
+                                    <div *ngIf="data.documentApproved == 0" class=" form-control pendingBtn" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Pending
+                                        <span><i style="font-size: 14px;"
+                                                class="fa-solid fa-chevron-down ml-1"></i></span>
+                                    </div>
+                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                        <a class="dropdown-item" (click)="approved(1)">Approve</a>
+                                        <a class="dropdown-item" (click)="approved(2)">Rejected</a>
+                                        <a class="dropdown-item" (click)="approved(0)">Pending</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

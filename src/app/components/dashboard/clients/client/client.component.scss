@@ -1,0 +1,69 @@
+button.mat-menu-item {
+    outline: none;
+    width: 153px;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+table {
+    width: 100%;
+    overflow: auto;
+}
+
+.btnn {
+    width: 100px;
+    background-color: #EE832C !important;
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 7px;
+    font-weight: 400;
+    cursor: pointer;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.label3 {
+    font-size: 14px;
+}
+
+.bigFont {
+    font-size: 20px;
+}
+
+.searchh {
+    border-radius: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.filtericons {
+    padding: 6px;
+    margin: 0 0 0 0px;
+    float: right;
+}
+
+.searchh_icon {
+    width: 173px !important;
+    height: 38px;
+    border-radius: 5px !important;
+    padding: 6px 12px !important;
+}
+
+.closeIcon {
+    font-size: 13px;
+    position: absolute;
+    right: 25px;
+    cursor: pointer;
+}
+
+.deletedClass {
+    color: #ff0000;
+    margin: -8px 0 0 40px;
+    font-size: 10px;
+}

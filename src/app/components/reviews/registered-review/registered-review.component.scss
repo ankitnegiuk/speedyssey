@@ -1,0 +1,53 @@
+.actionn {
+    color: red;
+    margin-left: 12px;
+    cursor: pointer;
+}
+
+.starr {
+    color: #EE832C;
+}
+
+.mat-cell {
+    color: #7d7d7d;
+    padding: 9px 15px 5px 5px !important;
+}
+
+td,
+th {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 150px;
+}
+
+table {
+    width: 100%;
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    font-weight: 600;
+    margin-top: 5px;
+    //  text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.searchh {
+    //border: 1px solid  coral;
+    border-radius: 10px !important;
+    margin-top: 5px;
+    // text-align: center;
+}
+
+.closeIcon {
+    margin-left: 146px !important;
+}

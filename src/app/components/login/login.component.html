@@ -1,0 +1,65 @@
+<!-- <div class="container"> -->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<!-- <div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/banner.png)'}"> -->
+<div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/bannerwebp.webp)'}">
+    <div class="row1">
+
+        <div class="col-lg-7 col-md-6 vector">
+            <div class="div1">
+                <div class="logoo">
+                    <img src="assets/images/logo.png" height="50">
+                </div>
+                <div class="sign_text">
+                    Sign In To
+                </div>
+                <div class="sign_text1">Admin Portal</div>
+                <div class="linee">
+
+                </div>
+                <div class="line2">
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-5 col-md-6 loginForm">
+            <div class="formm">
+                <div class=" formsign">
+                    <h3><b>Sign In</b></h3>
+                </div>
+                <form #formdata="ngForm" (ngSubmit)="onSubmit(formdata.value)" class="mt-5">
+                    <div class="form-group mt-3">
+
+                        <input type="email" #Email="ngModel" ngModel class="form-control input1" name="email" placeholder="Email" [pattern]="emailPattern" [ngClass]="{ 'is-invalid': formdata.submitted && Email.invalid }" required>
+                        <div style="color:red; font-size: small;" *ngIf="!Email.valid && (Email.dirty || Email.touched)">
+                            Please Enter Valid Email.
+                        </div>
+
+                    </div>
+                    <div class="form-group mt-3">
+
+                        <div class="d-flex">
+                            <input type="{{type}}" #password="ngModel" ngModel class="form-control input1" name="password" placeholder="Password" required>
+                            <div>
+                                <div *ngIf="show == 'hide'" (click)="hide()" class="iconn"><i class="fa-solid fa-eye"></i></div>
+                                <div *ngIf="show == 'show'" (click)="showw()" class="iconn"><i class="fa-solid fa-eye-slash"></i></div>
+                            </div>
+                        </div>
+
+                        <div style="color:red; font-size: small;" *ngIf="!password.valid && (password.dirty || password.touched)">
+                            Password Required.
+                        </div>
+                    </div>
+                    <p><a class="forgot pointer" (click)="forgotPassword()">Forgot Password</a></p>
+
+                    <button type="submit" [disabled]="!formdata.valid" class="btnn">Sign In</button>
+
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+</div>

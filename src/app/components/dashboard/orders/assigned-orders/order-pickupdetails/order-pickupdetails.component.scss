@@ -1,0 +1,61 @@
+.dpNumber {
+    margin-left: 10px;
+    margin-top: -10px
+}
+
+.mat-header-cell {
+    text-align: center !important;
+    padding: 10px !important;
+}
+
+.calenderIcon {
+    cursor: pointer;
+    max-width: 30px;
+    padding: 9px;
+    border-radius: 10px;
+    background-color: #ee832c;
+    color: white;
+}
+
+.calender {
+    background-color: white;
+}
+
+.mat-cell {
+    text-align: center;
+    color: #7d7d7d;
+    cursor: auto !important;
+    padding: 10px !important;
+}
+
+.order_search_bar .col-md-5,
+.order_search_bar .col-md-6 {
+    display: flex;
+    justify-content: space-around;
+}
+
+.width {
+    width: 109%;
+}
+
+button.mat-menu-item {
+    outline: none;
+}
+
+::ng-deep .mat-datepicker-popup {
+    margin-left: 910px !important;
+    margin-top: 100px !important;
+}
+
+td,
+th {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 350px;
+}
+
+.example-container {
+    height: 400px;
+    max-width: 100%;
+    overflow: auto;
+}

@@ -1,0 +1,67 @@
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 7px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.img {
+    height: 50px;
+}
+
+table {
+    width: 100%;
+    overflow: auto;
+}
+
+.pendingactive {
+    color: #EE832C
+}
+
+.approvedactive {
+    color: green;
+}
+
+.rejectedactive {
+    color: grey;
+}
+
+.searchh {
+    border-radius: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.searchh_icon {
+    border-radius: 50px;
+    padding-left: 5px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.filtericons {
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    padding: 6px;
+    font-weight: 400;
+    cursor: pointer;
+    color: #ee832c;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.await {
+    color: #00FF00;
+    margin: 0;
+    font-size: 11px;
+}

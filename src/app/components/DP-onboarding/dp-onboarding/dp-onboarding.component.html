@@ -1,0 +1,185 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="2"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>DP Onboarding</b></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(1)" [ngClass]="{'activebtn' : activeTab == 1  }">
+                            <div class="d-flex justify-content-center">
+                                <span>{{allDp}}</span>
+                                <div class="label3">All</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(2)" class="buttons" [ngClass]="{'activebtn' : activeTab == 2 }">
+                            <div class="d-flex justify-content-center">
+                                <span> {{pendingDp}}</span>
+                                <div class="label3">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(3)" [ngClass]="{'activebtn' : activeTab == 3 }">
+                            <div class="d-flex justify-content-center">
+                                <span> {{approvedDp}}</span>
+                                <div class="label3">Approved</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(4)" [ngClass]="{'activebtn' : activeTab == 4 }">
+                            <div class="d-flex justify-content-center">
+                                <span> {{rejectedDp}}</span>
+                                <div class="label3">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-1">
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+
+                    <div class="col-sm-12 mt-3">
+
+                        <div *ngIf="activeTab == 1">
+
+                            <div class="row">
+                                <div class="col-8">
+
+                                </div>
+                                <div class="col-sm-4" style="margin-top: -65px;">
+                                    <div class="row">
+
+                                        <div class="col-sm-6 col-6">
+                                            <div>
+                                                <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-6">
+                                            <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <div class="d-flex  justify-content-center">
+                                                    <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                                </div>
+                                            </div>
+
+                                            <mat-menu #filter1="matMenu">
+                                                <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+                                                <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">Full Name</button>
+                                                <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">Dp Number</button>
+                                                <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Contact Number</button>
+                                                <button [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(4)">Email</button>
+
+                                            </mat-menu>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table mat-table [dataSource]="dataSource">
+
+                                            <tr class="mat-row" *matNoDataRow>
+                                                <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                                    No data found.
+                                                </td>
+                                            </tr>
+
+                                            <ng-container matColumnDef="dpNumber">
+                                                <th mat-header-cell *matHeaderCellDef> DP Number </th>
+                                                <td mat-cell *matCellDef="let element" class="pointer img" (click)="documents(element._id)">
+                                                    {{element.dpNumber}}
+                                                    <p *ngIf="element.docApproval === 1 || element.vehicleApproval === 1" class="await">Approval Awaiting</p>
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="fullName">
+                                                <th mat-header-cell *matHeaderCellDef> Full Name </th>
+                                                <td mat-cell *matCellDef="let element" class="pointer" (click)="documents(element._id)">
+                                                    {{element.name}} </td>
+                                            </ng-container>
+
+
+                                            <ng-container matColumnDef="email">
+                                                <th mat-header-cell *matHeaderCellDef> Email </th>
+                                                <td mat-cell *matCellDef="let element" (click)="documents(element._id)">
+                                                    {{element.email}} </td>
+                                            </ng-container>
+
+
+                                            <ng-container matColumnDef="contactNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Contact Number </th>
+                                                <td mat-cell *matCellDef="let element" (click)="documents(element._id)">
+                                                    {{element.phone}} </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="status">
+
+                                                <th mat-header-cell *matHeaderCellDef> Status </th>
+                                                <td mat-cell *matCellDef="let element" (click)="documents(element._id)">
+                                                    <div class="pending" *ngIf="element.documentApproved == 0">
+                                                        Pending
+                                                    </div>
+                                                    <div class="approved" *ngIf="element.documentApproved == 1">
+                                                        Approved
+                                                    </div>
+                                                    <div class="rejected" *ngIf="element.documentApproved == 2">
+                                                        Rejected
+                                                    </div>
+                                                </td>
+
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                    <div>
+
+                                        <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                                        </mat-paginator>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <app-approved-dpo *ngIf="activeTab == 3 "></app-approved-dpo>
+
+                        <app-pending-dpo *ngIf="activeTab == 2 "></app-pending-dpo>
+
+                        <app-rejected-dpo *ngIf="activeTab == 4 "></app-rejected-dpo>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

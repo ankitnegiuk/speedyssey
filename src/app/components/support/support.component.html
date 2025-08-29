@@ -1,0 +1,199 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="14"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3>
+                                <b>Support</b>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card  mainCard mt-3">
+                    <div class="col-sm-12">
+                        <div class="card-body ">
+                            <div class="row">
+                                <div class="col-sm-4  mt-2 userCol  ">
+                                    <div class="row">
+                                        <div class="col-sm-7 col-md-7 col-6 msgTitle ">Messages</div>
+                                        <div class="col-sm-2 col-md-2  col-6">
+                                            <div>
+                                                <input type="search" (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" class="form-control searchh" placeholder="&#xF002; " style="font-family: Arial, FontAwesome; ">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row userRow userName mt-2 pb-1">
+
+                                        <div class="pl-2 pr-2  " (click)="changeTab(1,1)" [ngClass]="{'activebtn' : btnType == 1  }">App End Users</div>
+                                        <!-- <div class="pl-4  pr-3 ml-2" (click)="changeTab(2,1)" [ngClass]="{'activebtn' : btnType == 2  }">Web End Users</div> -->
+                                        <div class="pl-4  pr-3 dPmargin" (click)="changeTab(3,2)" [ngClass]="{'activebtn' : btnType == 2  }">DP</div>
+                                    </div>
+                                    <div class="card-height">
+                                        <div *ngIf="details">
+                                            <div class="row mt-1 " *ngFor="let msg of details; let i = index">
+                                                <div class="d-flex ml-4 mt-3 chatInfo " (click)="activeUsers(i , msg.message.supportId , msg)" [ngClass]="{'activeUser' : activeUser == i  }">
+                                                    <!-- <div><img *ngIf="msg.message.dp.profilePicture" src="{{msg.message.dp.profilePicture}}" class="userImage"></div> -->
+                                                    <div><img *ngIf="!msg.message?.dp?.profilePicture && btnType == 2" src="assets/images/professional.jpg" class="userImage">
+                                                        <img *ngIf="!msg.message?.customer?.profilePicture && btnType == 1" src="assets/images/professional.jpg" class="userImage">
+                                                        <img *ngIf="msg.message?.customer?.profilePicture && btnType == 1" src="{{imageURL + msg.message.customer.profilePicture}}" class="userImage">
+                                                        <img *ngIf="msg.message?.dp?.profilePicture && btnType == 2" src="{{imageURL + msg.message.dp.profilePicture}}" class="userImage"></div>
+
+                                                    <div class="userChatt">
+                                                        <div *ngIf="msg.message.dp" class="userName1">{{msg.message.dp.name}}</div>
+                                                        <div *ngIf="msg.message.customer" class="userName1">{{msg.message.customer.name}}</div>
+                                                        <div *ngIf="msg.message.message" class="msg1">{{msg.message.message}}</div>
+                                                        <div *ngIf="!msg.message.message" class="msg1"><i class="fa-solid fa-image"></i> Photo</div>
+                                                    </div>
+                                                    <div class="timeAgo">
+                                                        <div class="msgTime">{{messageTime(msg.time)}}</div>
+                                                        <div *ngIf="msg.unRead > 0" class="msgNo"> {{msg.unRead}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="details.length == 0" style="text-align: center; font-weight: 600;">
+                                                No Support Message Found
+                                            </div>
+                                        </div>
+                                        <div *ngIf="!details" style="text-align: center; font-weight: 600;">
+                                            No Support Message Found
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-8 " *ngIf="messageArr">
+                                    <div class="row userRow mt-3 pb-3">
+                                        <div class="col-sm-8 ">
+                                            <div class="d-flex">
+                                                <div><img src="assets/images/professional.jpg" class="topImage"></div>
+                                                <div>
+                                                    <div class="userName1" *ngIf="dpInfo.message.dp"> {{dpInfo.message.dp.name}}</div>
+                                                    <div class="ml-2 emaill" *ngIf="dpInfo.message.dp">{{dpInfo.message.dp.email}}</div>
+                                                    <div class="userName1" *ngIf="dpInfo.message.customer"> {{dpInfo.message.customer.name}}</div>
+                                                    <div class="ml-2 emaill" *ngIf="dpInfo.message.customer">{{dpInfo.message.customer.email}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 ">
+                                            <div style="float: right;">
+                                                <div class="supportID">
+                                                    SupportID: {{dpInfo.message.ticketNo}}
+                                                </div>
+                                                <div *ngIf="adminData.accessType.support.write == true && dpInfo.status.status == 0 "><input type="checkbox" (click)="markAsComplete()"> <span class="readd ml-2">Mark as Complete</span>
+                                                </div>
+                                                <div *ngIf="adminData.accessType.support.write == true && dpInfo.status.status == 1"><input type="checkbox" checked="true" disabled readonly> <span class="readd ml-2">Mark as Complete</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-height2">
+                                        <div *ngFor="let msggg of messageArr">
+                                            <div class="row">
+                                                <div class="col-sm-5 col-3 mt-2">
+                                                    <hr>
+                                                </div>
+                                                <div class="col-sm-3 col-6 mt-3">
+                                                    <label>{{msggg._id | date:'d MMMM yyyy'}}</label>
+                                                </div>
+                                                <div class="col-sm-4  col-3 mt-2">
+                                                    <hr>
+                                                </div>
+                                            </div>
+                                            <div *ngFor="let msgg of msggg.data" class="mt-2">
+                                                <div class="row" *ngIf="msgg.senderId == dpInfo.message.adminId">
+                                                    <div class="col-sm-7"></div>
+
+                                                    <div class="col-sm-5">
+                                                        <div class="d-flex ownChat">
+                                                            <!-- <div class="mt-3"><img src="assets/images/professional.jpg" class="imgg1"></div> -->
+                                                            <div>
+                                                                <div *ngIf="msgg.message" class="mt-1 mr-1 ownMsg">{{msgg.message}}</div>
+                                                                <div *ngIf="msgg.image.length">
+                                                                    <div class="card card2" *ngFor="let img of msgg.image">
+                                                                        <img src="{{imageURL + img}}" height="60" width='80'>
+                                                                        <i class="fas fa-arrow-down downloadIcon2" title="Download Image" (click)="downloadImage(imageURL,img)"></i>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="timelabel"><label>{{msgg.createdAt | date: 'h:mm a' }}</label></div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="row" *ngIf="msgg.senderId == dpInfo.message.deliveryPartnerId || msgg.senderId == dpInfo.message.customerId">
+                                                    <div class="col-sm-7">
+                                                        <div class="d-flex">
+                                                            <!-- <div class="mt-3 ml-1"><img src="assets/images/professional.jpg" class="imgg2"></div> -->
+                                                            <div>
+                                                                <div *ngIf="msgg.message" class="mt-1 ml-3 otherMsg">{{msgg.message}}</div>
+                                                                <div *ngIf="msgg.image.length">
+                                                                    <div class="card card1" *ngFor="let img of msgg.image">
+                                                                        <img class="ml-3" src="{{imageURL + img}}" height="60" width='80'>
+                                                                        <i class="fas fa-arrow-down downloadIcon" title="Download Image" (click)="downloadImage(imageURL,img)"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="timelabel"><label>{{msgg.createdAt | date: 'h:mm a' }}</label></div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-sm-5"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <input #lastMessage class="inputHide">
+                                        <div class=" mt-2 ml-5">
+
+                                            <input (change)="addImage($event)" #lastMessage type="file" accept="image/png, image/gif, image/jpeg" style="display: none" #selectFile>
+                                        </div>
+                                    </div>
+
+                                    <div class="row bottomRow" *ngIf="dpInfo.status.status == 0 ">
+                                        <div *ngIf="adminData.accessType.support.write == true" class="d-flex mt-3">
+                                            <div class="paperIcon" (click)="selectFile.click()"><i class="fa-solid fa-image"></i></div>
+                                            <form #message="ngForm">
+                                                <div class="d-flex">
+                                                    <div>
+                                                        <div *ngIf="image">
+                                                            <img [src]="image1" class="internalImg">
+                                                            <div class="circle" (click)="removeImg()">
+                                                                <i class="fa-solid fa-xmark close"></i>
+                                                            </div>
+                                                        </div>
+                                                        <input *ngIf="image" title="text" class="inputText" style="background-color: white;" [(ngModel)]="data.message" name="message" disabled>
+                                                        <input *ngIf="!image" title="text" class="inputText" [(ngModel)]="data.message" name="message" placeholder="Write your message here">
+                                                    </div>
+                                                    <div>
+                                                        <button *ngIf="image" type="submit" class="plus-button1" [disabled]="!image1" (click)="onSubmit(message.value)">
+                                                            <i class="fa-regular fa-paper-plane planeIcon"></i>
+                                                        </button>
+                                                        <button *ngIf="!image" type="submit" class="plus-button1" [disabled]="!data.message.length" (click)="onSubmit(message.value)">
+                                                            <i class="fa-regular fa-paper-plane planeIcon"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,179 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<div class="tittle">
+    <div class="row mt-2">
+        <div class="col-sm-1 mt-1 col-2 ">
+            <div (click)="goback()" class="backbtn">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+        </div>
+        <div class="col-sm-8 topTitle col-8 mt-1 ">
+            <h3><b style="margin-left: -30px;">Delivery Partners</b></h3>
+        </div>
+    </div>
+</div>
+<div class="row ">
+    <div class="col-sm-2">
+        <div class="buttons" (click)="deliveryPartner(1)" [ngClass]="{'activebtn' : dpType == 1  }">
+            <div class="d-flex">
+                <div class="bigFont">{{onlineDpLength}} </div>
+                <div class="label3 ml-2 ">Online Delivery Partner</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="buttons" (click)="deliveryPartner(2)" class="buttons" [ngClass]="{'activebtn' : dpType == 2 }">
+            <div class="d-flex">
+                <div class="bigFont"> {{suspendesDpLength}} </div>
+                <div class="label3 ml-2"> Suspended Delivery Partner</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="buttons" (click)="deliveryPartner(3)" [ngClass]="{'activebtn' : dpType == 3 }">
+            <div class="d-flex">
+                <div class="bigFont"> {{offlineDpLength}} </div>
+                <div class="label3 ml-2"> Offline Delivery Partner</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3">
+
+    </div>
+
+</div>
+
+<div *ngIf="dpType == 1">
+    <div class="row">
+        <div class="col-8">
+
+        </div>
+        <div class="col-sm-4" style="margin-top: -55px;">
+            <div class="row">
+
+                <div class="col-sm-6 col-6">
+                    <div>
+                        <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-6">
+                    <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div class="d-flex  justify-content-center">
+                            <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                        </div>
+                    </div>
+
+                    <mat-menu #filter1="matMenu">
+                        <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+                        <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">Name</button>
+                        <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">DP Number</button>
+                        <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Phone Number</button>
+
+                    </mat-menu>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 mt-3">
+            <div class="card">
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table mat-table [dataSource]="dataSource">
+
+
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                    No data found.
+                                </td>
+                            </tr>
+
+                            <!-- Name Column -->
+                            <ng-container matColumnDef="name">
+                                <th mat-header-cell *matHeaderCellDef> Name </th>
+                                <td mat-cell *matCellDef="let element" (click)="DpInfo(element._id)">
+                                    <img *ngIf="!element.profilePicture" class="table-img" src='assets/images/profile1.png' />
+                                    <img *ngIf="element.profilePicture" class="table-img" src='{{imageUrl + element.profilePicture}}' /> {{element.name}}
+                                </td>
+                            </ng-container>
+
+                            <!-- Weight Column -->
+                            <ng-container matColumnDef="dpNumber">
+                                <th mat-header-cell *matHeaderCellDef> DP Number </th>
+                                <td mat-cell *matCellDef="let element" (click)="DpInfo(element._id)">
+                                    {{element.dpNumber}} </td>
+                            </ng-container>
+
+                            <!-- Symbol Column -->
+                            <ng-container matColumnDef="phoneNumber">
+                                <th mat-header-cell *matHeaderCellDef> Phone Number </th>
+                                <td mat-cell *matCellDef="let element" (click)="DpInfo(element._id)">
+                                    {{element.phone}} </td>
+                            </ng-container>
+                            <ng-container matColumnDef="activeVehicle">
+                                <th mat-header-cell *matHeaderCellDef>Active Vehicle Class</th>
+                                <td mat-cell *matCellDef="let element" (click)="DpInfo(element._id)">
+                                    <div *ngIf="element.activeVehicle"> {{getVehicleType(element.activeVehicle.type)}}</div>
+                                    <div *ngIf="!element.activeVehicle"> {{element.activeVehicle}}</div>
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="onlineDuration">
+                                <th mat-header-cell *matHeaderCellDef>Online Duration</th>
+                                <td mat-cell *matCellDef="let element" (click)="DpInfo(element._id)">
+                                    {{day(element.onlineDuration)}} </td>
+                            </ng-container>
+                            <ng-container matColumnDef="geoPosition">
+                                <th mat-header-cell *matHeaderCellDef>Geo Position</th>
+                                <td mat-cell class="activebtn3" *matCellDef="let element" (click)="openGeoLocation(element.geoPosition)">
+                                    <a>googlemap.com</a></td>
+                            </ng-container>
+                            <ng-container matColumnDef="status">
+                                <th mat-header-cell *matHeaderCellDef>Status</th>
+                                <td mat-cell class="" *matCellDef="let element">
+                                    <div (click)="onBoardingDocument(element._id)" class="pending" *ngIf="element.documentStatus == 1 && element.documentApproved == 0">Pending</div>
+                                    <div (click)="onBoardingDocument(element._id)" class="pending" *ngIf="element.documentStatus == 0 && element.documentApproved == 0">Pending</div>
+                                    <div (click)="onBoardingDocument(element._id)" class="approved" *ngIf="element.documentStatus == 1 && element.documentApproved == 1">Approved</div>
+                                    <div (click)="onBoardingDocument(element._id)" class="rejected" *ngIf="element.documentStatus == 1 && element.documentApproved == 2">Rejected</div>
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef></th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div style="cursor:pointer" mat-icon-button [matMenuTriggerFor]="menu">
+                                        <mat-icon class="iconns">...</mat-icon>
+                                    </div>
+                                    <mat-menu style="cursor:pointer" #menu="matMenu">
+                                        <div mat-menu-item>
+                                            <span (click)="onSuspendDriver(element._id)">Suspend Drivers</span>
+                                        </div>
+
+                                    </mat-menu>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row style="cursor: pointer;" *matRowDef="let row; columns: displayedColumns;">
+                            </tr>
+
+                        </table>
+
+                    </div>
+                    <div>
+                        <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                        </mat-paginator>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-offline-dp (newItemEventt)="getOfflineDPs($event)" *ngIf="dpType == 3"></app-offline-dp>
+
+<app-suspended-dp (newItemEvent)="getData($event)" *ngIf="dpType == 2"></app-suspended-dp>

@@ -1,0 +1,12 @@
+<div class="close" mat-dialog-close>
+    <i class="fa-solid fa-xmark"></i>
+
+</div>
+
+<div class="mt-3">
+    <h5 class="text-center">Geo Position</h5>
+    <agm-map [zoom]="15" [latitude]="lat" [longitude]="lng">
+        <agm-marker [latitude]="lat" [longitude]="lng"></agm-marker>
+    </agm-map>
+
+</div>

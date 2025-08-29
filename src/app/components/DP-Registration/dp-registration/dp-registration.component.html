@@ -1,0 +1,195 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]='1'></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>DP Registrations</b></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(1)" [ngClass]="{'activebtn' : btnType == 1  }">
+                            <div class="d-flex justify-content-center">
+                                <span>{{allDp}}</span>
+                                <div class="label3">All</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" class="buttons" (click)="changeTab(2)" [ngClass]="{'activebtn' : btnType == 2  }">
+
+                            <div class="d-flex justify-content-center">
+                                <span>{{pendingDp}}</span>
+                                <div class="label3">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(3)" [ngClass]="{'activebtn' : btnType == 3  }">
+
+                            <div class="d-flex justify-content-center">
+                                <span>{{approvedDp}}</span>
+                                <div class="label3">Approved</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(4)" [ngClass]="{'activebtn' : btnType == 4  }">
+
+                            <div class="d-flex justify-content-center">
+                                <span>{{rejectedDp}}</span>
+                                <div class="label3">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-1">
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="row mt-5">
+
+                    <div class="col-sm-12 mt-3">
+
+
+                        <div *ngIf="btnType == 1">
+                            <div class="row">
+                                <div class="col-5"></div>
+                                <div class="col-sm-5" style="margin-top: -65px;">
+                                    <div class="row">
+
+                                        <div class="col-sm-5 col-5">
+                                            <div>
+                                                <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-5">
+                                            <div>
+                                                <input matInput class="form-control datePicker" [(ngModel)]="dateRange" (ngModelChange)="dateSearchFilter(dateRange)" [owlDateTime]="dt1" [selectMode]="'range'" [owlDateTimeTrigger]="dt1" placeholder="Select range to filter">
+                                                <owl-date-time [pickerType]="'calendar'" #dt1></owl-date-time>
+                                                <i *ngIf="dateRange" class="fa-solid fa-xmark closeIcon" (click)="resetDateFilter();"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-2 col-2">
+                                            <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <div class="d-flex  justify-content-center">
+                                                    <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                                </div>
+                                            </div>
+
+                                            <mat-menu #filter1="matMenu">
+                                                <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+                                                <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">User</button>
+                                                <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">Contact Number</button>
+                                                <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Email Address</button>
+
+                                            </mat-menu>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table mat-table [dataSource]="dataSource">
+
+                                            <tr class="mat-row" *matNoDataRow>
+                                                <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                                    No data found.
+                                                </td>
+                                            </tr>
+
+                                            <!-- Name Column -->
+                                            <ng-container matColumnDef="name">
+                                                <th mat-header-cell *matHeaderCellDef> User </th>
+                                                <td mat-cell *matCellDef="let element" class="pointer" (click)="aboutPage(element._id)">
+                                                    <!-- <img class="table-img" [src]=[element.image] /> -->
+                                                    <img *ngIf="!element.profilePicture" class="table-img" src='assets/images/profile1.png' />
+                                                    <img *ngIf="element.profilePicture" class="table-img" src='{{imageUrl + element.profilePicture}}' /> &nbsp; {{element.name}}
+                                                    <div *ngIf="element?.status === 3" class="deletedClass">Account Deleted</div>
+                                                </td>
+                                            </ng-container>
+
+                                            <!-- Weight Column -->
+                                            <ng-container matColumnDef="registrationDate">
+                                                <th mat-header-cell *matHeaderCellDef> Registered Date </th>
+                                                <td mat-cell *matCellDef="let element" (click)="aboutPage(element._id)">{{element.createdAt | date:'dd.MM.yyyy'}}</td>
+                                            </ng-container>
+
+                                            <!-- Symbol Column -->
+                                            <ng-container matColumnDef="contactNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Contact Number </th>
+                                                <td mat-cell *matCellDef="let element" (click)="aboutPage(element._id)"> {{element.phone}} </td>
+                                            </ng-container>
+                                            <ng-container matColumnDef="emailAddress">
+                                                <th mat-header-cell *matHeaderCellDef> Email Address </th>
+                                                <td mat-cell *matCellDef="let element" (click)="aboutPage(element._id)"> {{element.email}} </td>
+                                            </ng-container>
+                                            <ng-container matColumnDef="status">
+                                                <th mat-header-cell *matHeaderCellDef> Status </th>
+                                                <td mat-cell *matCellDef="let element" (click)="aboutPage(element._id)">
+                                                    <div class=" pending " *ngIf="element.dpRegistrationStatus==0 ">
+                                                        Pending
+                                                    </div>
+                                                    <div class="approved " *ngIf="element.dpRegistrationStatus==1 ">
+                                                        Approved
+                                                    </div>
+                                                    <div class="rejected " *ngIf="element.dpRegistrationStatus==2 ">
+                                                        Rejected
+                                                    </div>
+                                                </td>
+
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns "></tr>
+                                            <tr mat-row *matRowDef="let row; columns: displayedColumns; ">
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                    <div>
+
+                                        <mat-paginator [pageSize]="10 " [pageSizeOptions]="[10, 20, 50 , 100] " showFirstLastButtons aria-label="Select page of periodic elements ">
+                                        </mat-paginator>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <app-pending-dpr *ngIf="btnType==2 "></app-pending-dpr>
+
+                        <app-approved-dpr *ngIf="btnType==3 "></app-approved-dpr>
+
+                        <app-rejected-dpr *ngIf="btnType==4 "></app-rejected-dpr>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

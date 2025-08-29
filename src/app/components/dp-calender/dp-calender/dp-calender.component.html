@@ -1,0 +1,199 @@
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="6"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>Delivery Partner's Calendar</b></h3>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-sm-8">
+
+                        </div>
+                        <div class="col-sm-4">
+                            <div>
+                                <input type="search" matInput [(ngModel)]="searchValue" (search)="searchClose($event)"
+                                    (keyup)="searchName($event)" class="form-control searchh"
+                                    placeholder="  &#xF002;  Search Delivery Partner Name"
+                                    style="font-family: Arial, FontAwesome; ">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <div class="row mt-1">
+                                <div class="col-sm-12 top-class">
+                                    <span class="cardd-heading">{{calenderArr?.length}} Delivery parnters</span> are in
+                                    the list
+                                </div>
+                                <div class="col-sm-12">
+                                    <button type="button" class="btn btn-danger"
+                                        (click)="resetAllFilters()">Reset</button>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-sm-4">
+                                    <div class="row mt-1">
+                                        <div class="col-sm-6 col-6 ">
+                                            <label>From</label>
+
+                                            <div style="position: relative;">
+                                                <input [(ngModel)]="datee" (change)="date1($event)" type="date"
+                                                    class="input1 form-control">
+                                            </div>
+
+                                        </div>
+                                        <div class="col-sm-6 col-6">
+                                            <label>To</label>
+                                            <input [(ngModel)]="datee2" (change)="date2($event)" type="date"
+                                                class="input1 form-control">
+                                        </div>
+                                    </div>
+                                    <div class="row mt-1">
+                                        <div class="col-sm-6 col-6">
+                                            <label>From</label>
+                                            <div class="d-flex">
+                                                <input matInput type="text" class="input1 searchVal form-control"
+                                                    (keyup)="searchFrom($event)" [(ngModel)]="fromValue"
+                                                    placeholder="Toranto" style="font-family: Arial, FontAwesome; ">
+                                                <img class="timeImage" src="assets/images/marker.png" height="20">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-6">
+                                            <label>To</label>
+                                            <div class="d-flex">
+                                                <input type="text" matInput class="input1 searchVal inputt form-control"
+                                                    (keyup)="searchTo($event)" [(ngModel)]="toValue"
+                                                    placeholder="Ottawa"
+                                                    style="font-family: Arial, FontAwesome;  float: right;">
+                                                <img class="timeImage" src="assets/images/marker.png" height="20">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-1">
+                                        <div class="col-sm-6 col-6">
+                                            <label>Estimated Departure Time</label>
+                                            <div class="d-flex"> <input class="input1 form-control"
+                                                    [ngxTimepicker]="picker1" [(ngModel)]="depTime"
+                                                    (timeChanged)="onChangeHour($event)" placeholder="Departure time">
+                                                <img class=" timeImage" src="assets/images/timee.png" height="20">
+                                            </div>
+
+                                            <ngx-material-timepicker #picker1
+                                                (timeChanged)="onChangeHour($event)"></ngx-material-timepicker>
+                                        </div>
+                                        <div class="col-sm-6 col-6">
+                                            <label>Estimated Arrival Time</label>
+                                            <div class="d-flex"> <input class="input1 form-control"
+                                                    [ngxTimepicker]="picker" [(ngModel)]="arrTime"
+                                                    (timeChanged)="onChangeHour1($event)" placeholder="Arrival time">
+                                                <img class=" timeImage" src="assets/images/timee.png" height="20">
+                                            </div>
+                                            <ngx-material-timepicker #picker
+                                                (timeChanged)="onChangeHour1($event)"></ngx-material-timepicker>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row mt-1">
+                                        <div class="col-sm-12">
+                                            <i style="position: absolute; margin-top: 33px;"> <img
+                                                    src="assets/images/calender.jpg" alt=""></i>
+                                            <mat-calendar id="calendar" [dateClass]="dateClass()">
+
+                                            </mat-calendar>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-8 card1">
+                                    <div class="row mt-4">
+                                        <div class="col-sm-6" *ngFor="let calender of calenderArr">
+                                            <div class="card carddd">
+                                                <div class="card-body">
+                                                    <div class="row mt-1">
+                                                        <div class="col-sm-6 col-6">
+                                                            <div class="row">
+                                                                <div class="col-sm-4 col-3">
+                                                                    <img *ngIf="!calender?.deliveryPartnerId?.profilePicture"
+                                                                        src="assets/images/profile1.png" class="imgg">
+                                                                    <img *ngIf="calender?.deliveryPartnerId?.profilePicture"
+                                                                        [src]="imageUrl + calender.deliveryPartnerId.profilePicture"
+                                                                        class="imgg">
+                                                                </div>
+                                                                <div class="col-sm-8 col-8 nameDiv">
+                                                                    <div>{{calender.name}}</div>
+                                                                    <div class="datee">
+                                                                        <label>{{calender.date |
+                                                                            date:'dd.MM.yyyy'}}</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6 col-6">
+                                                            <label>DP No.{{calender.deliveryPartnerId.dpNumber}}</label>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="row ">
+                                                        <div class="col-sm-7 col-7">
+                                                            <div class="row">
+                                                                <div class="col-sm-3 col-3">
+                                                                    <div class="dateDiv">
+                                                                        {{calender.date | date:'dd'}}
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-9 col-8 ">
+                                                                    <label class="datelabel">{{calender.departureTime |
+                                                                        date : 'h:mm a'}}</label>
+                                                                    <div class="locTitle">
+                                                                        {{calender.fromCity ? calender.fromCity : ''}}
+                                                                        ({{calender.from ? calender.from:''}})
+                                                                    </div>
+                                                                    <a class="locTitle dpContact"
+                                                                        href="tel:{{calender.deliveryPartnerId.countryCode}}{{calender.deliveryPartnerId.phone}}"><i
+                                                                            style="color: coral;"
+                                                                            class="fa-solid fa-phone"></i>
+                                                                        {{calender.deliveryPartnerId.countryCode}}
+                                                                        {{calender.deliveryPartnerId.phone}}</a>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-5 col-5">
+                                                            <label class="datelabel">{{calender.arrivalTime | date :
+                                                                'h:mm a'}}</label>
+                                                            <div class="locTitle">
+                                                                {{calender.toCity ? calender.toCity :''}} ({{calender.to
+                                                                ? calender.to :''}})
+                                                            </div>
+                                                            <div>
+                                                                <label class="locTitle"><i style="color: coral;"
+                                                                        class="fa-regular fa-envelope"></i>{{calender.deliveryPartnerId.email}}</label>
+                                                            </div>
+                                                            <a class="contactt "
+                                                                href="mailto:{{calender.deliveryPartnerId.email}}">
+                                                                <i class="fa-solid fa-comment"> </i> Contact DP
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>

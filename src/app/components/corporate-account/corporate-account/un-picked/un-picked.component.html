@@ -1,0 +1,251 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]='5'></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-8 mt-1 topTitle">
+                            <h3><b>Corporate Accounts (Single to Multipoint Delivery)</b></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2 mt-1 ">
+                        <div class="buttons" (click)="changeTab()" [ngClass]="{'activebtn' : btnType == 1  }">
+                            <div class="">
+                                Pending Delivery
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 mt-1 ">
+                        <div class="buttons" class="buttons" (click)="changeTab()" [ngClass]="{'activebtn' : btnType == 2  }">
+                            <div class="">
+                                Unpicked / Missing Item
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+
+                    </div>
+                    <div class="col-sm-3 mt-1 ">
+                    </div>
+
+                    <div class="col-sm-3 mt-2 ">
+                        <div class="btnn" (click)="assigndp()">
+                            <div type="submit">Assign to Delivery Partner</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-sm-6">
+
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-5 col-sm-5"></div>
+                            <div class="col-sm-4 col-4 mt-1 ">
+                                <div>
+                                    <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-3 mt-1 ">
+                                <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <div class="d-flex  justify-content-center">
+                                        <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                    </div>
+                                </div>
+
+                                <mat-menu #filter1="matMenu">
+                                    <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">User</button>
+                                    <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">Contact Number</button>
+                                    <button [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(4)">Postal Code</button>
+                                    <button [ngStyle]="name == 5 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(5)">Order No</button>
+                                    <button [ngStyle]="name == 6 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(6)">Customer Number</button>
+                                    <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Email Address</button>
+                                </mat-menu>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 mt-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table mat-table [dataSource]="dataSource  ">
+                                        <tr class="mat-row" *matNoDataRow>
+                                            <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                                No data found.
+                                            </td>
+                                        </tr>
+
+                                        <!-- Checkbox Column -->
+                                        <ng-container matColumnDef="select">
+                                            <th mat-header-cell *matHeaderCellDef>
+                                                <mat-checkbox (change)="$event ? toggleAllRows() : null" [checked]="selection.hasValue() && isAllSelected()" [indeterminate]="selection.hasValue() && !isAllSelected()" [aria-label]="checkboxLabel()">All
+                                                </mat-checkbox>
+                                            </th>
+                                            <td mat-cell *matCellDef="let row">
+                                                <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)" [aria-label]="checkboxLabel(row)">
+                                                </mat-checkbox>
+                                            </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="customerNo">
+                                            <th mat-header-cell *matHeaderCellDef>Customer Number </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div>{{element?.pickUpData?.customer?.customerNo}} </div>
+                                                <label>{{element?.pickUpData?.customer?.createdAt | date}}</label>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="orderNumber">
+                                            <th mat-header-cell *matHeaderCellDef>Order Number</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <!-- <div style="color:#FC0A0A ;cursor: pointer;">{{element?.orderNo}} </div> -->
+                                                <div class="point" [ngClass]="{'red':element?.orderStatus == 7}">{{element?.orderNo}} </div>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="name1">
+                                            <th mat-header-cell *matHeaderCellDef> Name</th>
+                                            <td mat-cell *matCellDef="let element"> {{(element?.pickUpData?.pickUp?.firstName?element?.pickUpData?.pickUp?.firstName:"") + (element?.pickUpData?.pickUp?.lastName?element?.pickUpData?.pickUp?.lastName:'')}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="location1">
+                                            <th mat-header-cell *matHeaderCellDef> Location</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class='location'>{{element?.pickUpData?.pickUp?.enterStreetAddress}} </div>
+                                                <label>{{element?.pickUpData?.pickUp?.houseNo}}</label>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="houseNo1">
+                                            <th mat-header-cell *matHeaderCellDef> House Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.houseNo}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="unitNo1">
+                                            <th mat-header-cell *matHeaderCellDef> Unit Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.unitNo}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="city1">
+                                            <th mat-header-cell *matHeaderCellDef> City</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.city}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="postalCode1">
+                                            <th mat-header-cell *matHeaderCellDef> Postal Code</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.postalCode}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="province1">
+                                            <th mat-header-cell *matHeaderCellDef> Province </th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.province}} </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="itemName1">
+                                            <th mat-header-cell *matHeaderCellDef> Item Name</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.itemName}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="contactNo1">
+                                            <th mat-header-cell *matHeaderCellDef> Contact Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.phone}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="senderEmail1">
+                                            <th mat-header-cell *matHeaderCellDef>Sender Email</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.senderEmail}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="remarks1" class="borderr">
+                                            <th mat-header-cell *matHeaderCellDef> Remark</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.pickUpData?.pickUp?.description}} </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="name2">
+                                            <th mat-header-cell *matHeaderCellDef> Name</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.firstName + element?.lastName}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="location2">
+                                            <th mat-header-cell *matHeaderCellDef> Location</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class='location'>{{element?.enterStreetAddress}} </div>
+                                                <label>{{element?.houseNo}}</label>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="houseNo2">
+                                            <th mat-header-cell *matHeaderCellDef> House Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.houseNo}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="unitNo2">
+                                            <th mat-header-cell *matHeaderCellDef> Unit Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.unitNo}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="city2">
+                                            <th mat-header-cell *matHeaderCellDef> City</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.city}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="postalCode2">
+                                            <th mat-header-cell *matHeaderCellDef> Postal Code</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.postalCode}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="province2">
+                                            <th mat-header-cell *matHeaderCellDef> Province</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.province}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="itemName2">
+                                            <th mat-header-cell *matHeaderCellDef> Item Name</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.itemName}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="contactNo2">
+                                            <th mat-header-cell *matHeaderCellDef> Contact Number</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.phone}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="senderEmail2">
+                                            <th mat-header-cell *matHeaderCellDef>Sender Email</th>
+                                            <td mat-cell *matCellDef="let element"> {{element?.recieverEmail}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="remarks2">
+                                            <th mat-header-cell *matHeaderCellDef> Remarks</th>
+                                            <td mat-cell *matCellDef="let element" class="text-left"> {{element?.remarks}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="distance">
+                                            <th mat-header-cell *matHeaderCellDef> Distance(KM)</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class="distanceDiv">{{element?.gDistance}}</div>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                        <tr mat-row style="cursor: pointer;" *matRowDef="let row; columns: displayedColumns;">
+                                        </tr>
+
+                                    </table>
+                                </div>
+
+                                <div>
+                                    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                                    </mat-paginator>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

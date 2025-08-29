@@ -1,0 +1,28 @@
+<div class="close">
+    <p mat-dialog-close><i class="fa-solid fa-xmark"></i></p>
+</div>
+
+<div class="mt-4 m-1 ">
+
+    <div class="headingg ">
+        Add FAQ
+    </div>
+
+</div>
+
+
+
+<form #formdata="ngForm">
+    <div>
+        <input required type="text" id="title" class="form-control searchh" [(ngModel)]=" title" name="title" placeholder="Sample question 1">
+    </div>
+
+    <textarea required="" id="description" placeholder="description" class="form-control searchh" [(ngModel)]="description" name="description" rows="4" cols="60">TEXT HERE
+                                                      
+    </textarea>
+
+
+    <button [disabled]="!formdata.valid" type="submit" (click)="saveFaq()" class="btnn mt-4">
+                Save
+     </button>
+</form>

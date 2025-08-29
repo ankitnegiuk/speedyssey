@@ -1,0 +1,129 @@
+<div class="close" mat-dialog-close>
+    <i class="fa-solid fa-xmark"></i>
+</div>
+<div class="p-1">
+
+    <div class="mt-3 info">
+        <div>
+            <h4>Bank Information</h4>
+        </div>
+        <div class="mt-2">
+            <!-- <img src="assets/images/profile.png" alt=""> -->
+            <img *ngIf="!data.profilePicture" class="img" src='assets/images/profile1.png' />
+            <img *ngIf="data.profilePicture" class="img" src="{{imageUrl + data.profilePicture}}">
+        </div>
+
+        <div class="mt-2">{{data.name}}</div>
+    </div>
+
+    <div class="mt-3 border1">
+        <div class="row">
+            <div class="col-6 label">
+                Preferred e-mail
+            </div>
+            <div class="col-6 label1">
+                {{data.email}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                Name on Account
+            </div>
+            <div class="col-6 label1">
+                Marco Del Carmen
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                Bank Name
+            </div>
+            <div class="col-6 label1">
+                HSBC Bank
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                Account Number
+            </div>
+            <div class="col-6 label1">
+                8900 2378 3990
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                IBAN
+            </div>
+            <div class="col-6 label1">
+                8900
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                BIC
+            </div>
+            <div class="col-6 label1">
+                238900
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 label">
+                Address
+            </div>
+            <div class="col-6 label1">
+                32TT, BaselineB3, Toronto
+            </div>
+        </div>
+
+    </div>
+
+    <div>
+
+        <div class="mt-3"><b>Notes To The Delivery Partner</b></div>
+        <div class="card mt-2 p-1">
+            <!-- <div class="label m-4"> -->
+            <!-- |type your message for the delivery partner -->
+            <textarea title="text" class="inputText" placeholder="Type your message for the delivery partner"></textarea>
+            <!-- </div> -->
+            <!-- <div class="row "> -->
+            <div class="row m-2">
+                <div class="imgg1 mt-3">
+                    <!-- <img class="imgg" src="assets/images/professional.jpg"> -->
+                    <input class="imgg" (change)="addImage($event)" type="file" accept="image/png, image/gif, image/jpeg" style="display: none" #selectFile>
+                    <div *ngIf="image" style="position: relative;">
+                        <img class="cross" (click)="removeImg()" src="assets/images/cross.png">
+                        <img class="imgg" [src]="image">
+                    </div>
+                </div> &nbsp;&nbsp;
+                <div class="imgg1 mt-3">
+                    <input type="file" (change)="addFile($event)" #attachement name="link" id="" style="display: none">
+
+                    <div class="file" *ngIf="file" style="position: relative;">
+                        <img class="cross" (click)="removefile()" src="assets/images/cross.png"> {{file1.name}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex contentEnd mt-3">
+                <div class="paperIcon" (click)="attachement.click()"><i class="fa-solid fa-paperclip"></i>
+                </div>
+                <div class="paperIcon" (click)="selectFile.click()"><i class="fa-solid fa-image"></i></div>
+                <div>
+
+                    <div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div><b>Send Money</b></div>
+        <div>
+            <input class="form-control" placeholder="$00.00" type="number" [(ngModel)]="money" name="" id="">
+        </div>
+
+        <div class="btnn my-4" mat-dialog-close (click)="openDialog()">
+            Send
+        </div>
+    </div>

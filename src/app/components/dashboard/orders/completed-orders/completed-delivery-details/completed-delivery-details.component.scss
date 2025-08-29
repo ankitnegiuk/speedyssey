@@ -1,0 +1,23 @@
+.mat-header-cell {
+    text-align: center !important;
+    padding: 10px !important;
+}
+
+.mat-cell {
+    text-align: center;
+    color: #7d7d7d;
+    padding: 10px !important;
+    cursor: auto !important;
+}
+
+::ng-deep .mat-datepicker-popup {
+    margin-left: 910px !important;
+    margin-top: 100px !important;
+}
+
+td,
+th {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 350px;
+}

@@ -1,0 +1,135 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="tittle">
+    <div class="row mt-2">
+        <div class="col-sm-1 col-2 mt-1 ">
+            <div (click)="goback()" class="backbtn">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+        </div>
+        <div class="col-sm-7 col-7 mt-1 topTitle ">
+            <h3><b style="margin-left: -30px;">Orders</b></h3>
+        </div>
+        <div class="col-sm-2  mt-2">
+            <div class="dpMap pointer" (click)="allDpMap()">
+                <div type="submit">
+                    <b>All DP Map</b>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="orderType == 1 || orderType == 3 || orderType == 4 " class="col-sm-2 mt-2">
+            <div class="assignbtnn">
+                <div type="submit">
+                    <b>Assigned to Dp</b>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2 order_search_bar">
+    <div class="col-md-6">
+        <div class="">
+            <div class="buttons" (click)="orders(1)" [ngClass]="{'activebtn' : orderType == 1  }">
+                <div class="d-flex">
+                    <span>{{assignlength}}</span>
+                    <div class="label3">Assigned</div>
+                </div>
+            </div>
+        </div>
+        <div class="">
+            <div class="buttons" (click)="orders(2)" [ngClass]="{'activebtn' : orderType == 2 }">
+                <div class="d-flex">
+                    <span>{{unAssignLength}}</span>
+                    <div class="label3">Unassigned</div>
+                </div>
+            </div>
+        </div>
+        <div class="">
+            <div class="buttons" (click)="orders(3)" [ngClass]="{'activebtn' : orderType == 3 }">
+                <div class="d-flex">
+                    <span> {{activelength}}</span>
+                    <div class="label3">Active</div>
+                </div>
+            </div>
+        </div>
+        <div class="">
+            <div class="buttons" (click)="orders(4)" [ngClass]="{'activebtn' : orderType == 4 }">
+                <div class="d-flex">
+                    <span> {{completed}}</span>
+                    <div class="label3">Completed</div>
+                </div>
+            </div>
+        </div>
+        <div class="">
+            <div class="buttons" (click)="orders(5)" [ngClass]="{'activebtn' : orderType == 5 }">
+                <div class="d-flex">
+                    <span> {{failedLength}}</span>
+                    <div class="label3">Cancelled</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col"></div>
+</div>
+
+<div class="row mt-2" *ngIf="orderType == 1">
+    <span>
+        <div class="btn2 mt-1" (click)="changeTab(1)" [ngClass]="{'activebtn1' : btnType == 1 }">
+            <div>Pickup Details</div>
+        </div>
+    </span><span>
+        <div class="btn3 mt-1" (click)="changeTab(2)" [ngClass]="{'activebtn1' : btnType == 2 }">
+            <div>Delivery Details</div>
+        </div>
+    </span>
+</div>
+
+
+<div class="row mt-1" *ngIf="orderType == 1">
+    <div class="col-sm-12">
+        <app-order-pickupdetails (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType == 1 "></app-order-pickupdetails>
+        <app-order-delivery-details (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType == 2 "></app-order-delivery-details>
+    </div>
+</div>
+
+<div class="row mt-2" *ngIf="orderType == 2 || orderType == 3 || orderType == 4 || orderType == 5">
+    <span>
+        <div class="btn2 mt-1" (click)="changeTab1(1)" [ngClass]="{'activebtn1' : btnType1 == 1 }">
+            <div>Pickup Details</div>
+        </div>
+    </span><span>
+        <div class="btn3 mt-1" (click)="changeTab1(2)" [ngClass]="{'activebtn1' : btnType1 == 2 }">
+            <div>Delivery Details</div>
+        </div>
+    </span>
+</div>
+
+<div class="row mt-1" *ngIf="orderType == 2">
+    <div class="col-sm-12">
+        <app-unassign-pickupdetails (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 1" style="position: relative;"></app-unassign-pickupdetails>
+        <app-unassign-deliverydetails (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 2" style="position: relative;"></app-unassign-deliverydetails>
+    </div>
+</div>
+
+<div class="row mt-1" *ngIf="orderType == 3">
+    <div class="col-sm-12">
+        <app-active-pickup-details (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 1 "></app-active-pickup-details>
+        <app-active-delivery-details (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 2 "></app-active-delivery-details>
+    </div>
+</div>
+
+<div class="row mt-1" *ngIf="orderType == 4">
+    <div class="col-sm-12">
+        <app-completed-pickup-details (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 1 "></app-completed-pickup-details>
+        <app-completed-delivery-details (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 2 "></app-completed-delivery-details>
+    </div>
+</div>
+
+<div class="row mt-1" *ngIf="orderType == 5">
+    <div class="col-sm-12">
+        <app-pick-up-failed (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 1 "></app-pick-up-failed>
+        <app-drop-off-failed (filterEvent)="getFilterEvent($event)" [item]="getFilterValue" *ngIf="btnType1 == 2 "></app-drop-off-failed>
+    </div>
+</div>

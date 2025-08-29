@@ -1,0 +1,23 @@
+.searchh {
+  //border: 1px solid  coral;
+  border-radius: 10px !important;
+  margin-top: 5px;
+  // text-align: center;
+}
+.pendingactive {
+  color: #e66f0e;
+}
+.completedactive {
+  color: green;
+}
+
+table {
+  width: 100%;
+}
+.nameEmail {
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.787);
+}
+.rejected {
+  color: red;
+}

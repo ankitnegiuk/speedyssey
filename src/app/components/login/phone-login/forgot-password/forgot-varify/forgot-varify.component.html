@@ -1,0 +1,53 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<!-- <div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/banner.png)'}"> -->
+<div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/bannerwebp.webp)'}">
+    <div class="row1">
+
+        <div class="col-lg-7 col-md-6 vector">
+            <div class="div1">
+                <div class="logoo">
+                    <img src="assets/images/logo.png" height="50">
+                </div>
+                <div class="sign_text">
+                    Sign In To
+                </div>
+                <div class="sign_text1">Admin Portal</div>
+                <div class="linee">
+                    <!-- <p>______ _</p> -->
+                </div>
+                <div class="line2">
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-5 col-md-6 loginForm">
+            <div class="formm">
+                <div class=" formsign">
+                    <h3><b>Verify your phone</b></h3>
+                </div>
+                <div class="textt">
+                    Verification code sent to your phone <br>{{code}} {{num}}
+                </div>
+                <div class="otp">
+
+                    <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="{length:4}"></ng-otp-input>
+
+
+                    <p class="textt mt-2">
+                        Didn’t receive code?
+                        <a style="color:#FF4062; cursor: pointer;" (click)="reSendOtp()" class="ul1">Resend OTP</a>
+                    </p>
+                </div>
+
+
+                <button (click)="onSubmit()" class="btnn">Verify</button>
+            </div>
+        </div>
+
+
+    </div>
+</div>

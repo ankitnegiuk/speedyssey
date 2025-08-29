@@ -1,0 +1,243 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="10"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-11 topTitle col-10 mt-1">
+                            <h3>
+                                <b> {{bannerTitle}}</b>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="row mt-2 ">
+                        <div class="col-sm-2 col-6">
+                            <div class="buttons" (click)="bannerlist()" class="buttons"
+                                [ngClass]="{'activebtn' : activeTab == 1 }">
+                                <div class="">
+                                    Banner List
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 col-6">
+                            <div class="buttons" [ngClass]="{'activebtn' : activeTab == 2 }">
+                                <div class="">
+                                    {{ addTitle }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div *ngIf="type==1 ||type== 3">
+                        <div class="toptitle"> Desktop Version</div>
+                        <form #formdata="ngForm" (ngSubmit)="onSubmitDesktop(formdata.value)">
+                            <div class="row mt-2">
+                                <input type="file" (change)="addDeskTopImage($event)"
+                                    accept="video/mp4,image/png, image/jpeg" style="display: none" #selectFile required>
+
+                                <div class="imgDiv " *ngIf="!desktopImage && id =='add' && !filetype"
+                                    (click)="selectFile.click()"
+                                    [ngStyle]="{'background-image': 'url(assets/images/food-delivery-banner-design-flat-design-online-order--web-page-app-vector-illustration-food-delivery-banner-design-flat-design-210436334.png)'}">
+                                </div>
+                                <div class="imgDiv " *ngIf="desktopImage &&  id !='add' && filetype != 'mp4'"
+                                    (click)="selectFile.click()"
+                                    [ngStyle]="{'background-image': 'url(' + desktopImage  + ')'}"></div>
+                                <div class="imgDiv " *ngIf="desktopImage &&  id =='add' && filetype != 'mp4'"
+                                    (click)="selectFile.click()"
+                                    [ngStyle]="{'background-image': 'url(' + desktopImage  + ')'}"></div>
+                                <img class="imgDiv " *ngIf="id != 'add' && !desktopImage && filetype != 'mp4'"
+                                    (click)="selectFile.click()" [src]="image" alt="">
+                                <video *ngIf="id != 'add' && !desktopImage && filetype == 'mp4'"
+                                    (click)="selectFile.click()" class="imgDiv" loop [autoplay]="'autoplay'"
+                                    [muted]="'muted'">
+                                    <source [src]="image" type="video/mp4">
+                                </video>
+                                <video *ngIf="id != 'add' && desktopImage && filetype == 'mp4'"
+                                    (click)="selectFile.click()" class="imgDiv" loop [autoplay]="'autoplay'"
+                                    [muted]="'muted'">
+                                    <source [src]="image" type="video/mp4">
+                                </video>
+                                <video *ngIf="id == 'add' && desktopImage &&  filetype == 'mp4'"
+                                    (click)="selectFile.click()" class="imgDiv" loop [autoplay]="'autoplay'"
+                                    [muted]="'muted'">
+                                    <source [src]="desktopImage" type="video/mp4">
+                                </video>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-sm-5 col-5 mt-3">
+                                    <input type="text" #title="ngModel" [(ngModel)]="titlee" name="title"
+                                        class="form-control input1" required placeholder="Title">
+                                    <div style="color:red; font-size: small;"
+                                        *ngIf="!title.valid && (title.dirty || title.touched)">
+                                        Title Required.
+                                    </div>
+                                </div>
+                                <div class="col-sm-7 col-7 mt-3">
+                                    <input type="text" #url="ngModel" [(ngModel)]="link" name="url"
+                                        class="form-control input1" required placeholder="URL Link">
+                                    <div style="color:red; font-size: small;"
+                                        *ngIf="!url.valid && (url.dirty || url.touched)">
+                                        URL Link is Required.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <div style="position: relative;">
+                                        <!-- <input type="date" [(ngModel)]="date" name="date" class="form-control input1 mt-3" required>
+                                        <img class="clock" src="assets/images/calender.png" height="24"> -->
+                                        <input matInput #dater="ngModel" class="form-control datePicker"
+                                            class="form-control input1 mt-3" required [(ngModel)]="dateRange"
+                                            (ngModelChange)="getStartAndEndDate(1)" [owlDateTime]="dt1"
+                                            [selectMode]="'range'" [owlDateTimeTrigger]="dt1"
+                                            placeholder="Select start date and end date">
+                                        <owl-date-time [pickerType]="'calendar'" #dt1></owl-date-time>
+                                        <img class="clock" src="assets/images/calender.png" height="24">
+                                    </div>
+                                    <div>
+
+                                        <div style="position: relative;">
+                                            <input type="number" #num="ngModel" [(ngModel)]="time" name="time"
+                                                class="form-control input1 mt-3" required
+                                                placeholder="Number in Seconds" required="">
+                                            <img class="clock" src="assets/images/clock.png" height="25">
+                                        </div>
+                                        <div style="color:red; font-size: small;"
+                                            *ngIf="!num.valid && (num.dirty || num.touched)">
+                                            This field is Required.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-7">
+                                    <textarea type="text" #desc="ngModel" [(ngModel)]="description" name="description"
+                                        class="form-control input11 mt-3" required placeholder="Description"></textarea>
+                                    <div style="color:red; font-size: small;"
+                                        *ngIf="!desc.valid && (desc.dirty || desc.touched)">
+                                        Description is Required.
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-sm-12 my-3">
+                                    <!-- <div class="toptitle defaultImg"> Default Banner</div>
+                                    <input type="file" (change)="addDefaultImage($event)" accept="video/mp4,image/png, image/jpeg" style="display: none" #selectDefaultFile required>
+
+                                    <div class="imgDiv " *ngIf="!defaultImg && id=='add'" (click)="selectDefaultFile.click()" [ngStyle]="{'background-image': 'url(assets/images/dummy.png)'}"></div>
+                                    <div class="imgDiv" *ngIf="defaultImg" (click)="selectDefaultFile.click()" [ngStyle]="{'background-image': 'url(' + defaultImg  + ')'}"></div>
+                                    <img class="imgDiv " *ngIf="id != 'add' && !defaultImg" (click)="selectDefaultFile.click()" [src]="defaultImage" alt=""> -->
+                                </div>
+                                <div class="col-sm-10 col-9">
+
+                                </div>
+                                <div class="col-sm-2 mt-2">
+                                    <button class="btnn" type="submit">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="col-sm-12 mt-2">
+                            <hr>
+                        </div>
+                    </div>
+
+                    <div *ngIf="type==2 ||type== 3">
+                        <div class="toptitle mt-2"> Mobile Version</div>
+                        <form #formdata1="ngForm" (ngSubmit)="onSubmitMobile(formdata1.value)">
+                            <div class="row mt-2">
+                                <div class="col-sm-4 mt-2">
+                                    <input type="file" (change)="addMobileImage($event)" accept="image/png, image/jpeg"
+                                        style="display: none" #mobileFile required>
+                                    <div class="imgDiv" *ngIf="!mobileImage && id=='add'" (click)="mobileFile.click()"
+                                        [ngStyle]="{'background-image': 'url(assets/images/Courier-Solutions.jpeg)'}">
+                                        <div style="height:100px"></div>
+                                        <div class="imageText">Upload Phone size image</div>
+                                    </div>
+                                    <div class="imgDiv" *ngIf="mobileImage" (click)="mobileFile.click()"
+                                        [ngStyle]="{'background-image': 'url(' + mobileImage  + ')'}"></div>
+                                    <img class="imgDiv " *ngIf="id != 'add' && !mobileImage"
+                                        (click)="mobileFile.click()" [src]="image" alt="">
+                                </div>
+
+                                <div class="col-sm-4 ">
+                                    <div>
+                                        <input type="text" #title1="ngModel" [(ngModel)]="titlee1" name="title"
+                                            class="form-control input1 mt-2" placeholder="Title" required>
+                                        <div style="color:red; font-size: small;"
+                                            *ngIf="!title1.valid && (title1.dirty || title1.touched)">
+                                            Title Required.
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <textarea type="text" #desc1="ngModel" [(ngModel)]="description1"
+                                            name="description1" class="form-control input12 mt-3" required
+                                            placeholder="Description"></textarea>
+                                        <div style="color:red; font-size: small;"
+                                            *ngIf="!desc1.valid && (desc1.dirty || desc1.touched)">
+                                            Description is Required.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 ">
+                                    <div>
+                                        <input type="text" #url1="ngModel" [(ngModel)]="link1" name="url"
+                                            class="form-control input1 mt-2" required placeholder="URL Link">
+                                        <div style="color:red; font-size: small;"
+                                            *ngIf="!url1.valid && (url1.dirty || url1.touched)">
+                                            URL Link is Required.
+                                        </div>
+                                    </div>
+
+                                    <div style="position: relative;">
+                                        <!-- <input type="date" [(ngModel)]="date1" name="date" class="form-control input1 mt-3" placeholder="Date">
+                                        <img class="clock" src="assets/images/calender.png" height="24"> -->
+                                        <input matInput #dater2="ngModel" class="form-control datePicker"
+                                            class="form-control input1 mt-3" required [(ngModel)]="dateRange2"
+                                            (ngModelChange)="getStartAndEndDate(2)" [owlDateTime]="dt2"
+                                            [selectMode]="'range'" [owlDateTimeTrigger]="dt2"
+                                            placeholder="Select start date and end date">
+                                        <owl-date-time [pickerType]="'calendar'" #dt2></owl-date-time>
+                                        <img class="clock" src="assets/images/calender.png" height="24">
+                                    </div>
+                                    <div>
+                                        <div style="position: relative;">
+                                            <input type="number" #num="ngModel" [(ngModel)]="time1" name="time"
+                                                class="form-control input1 mt-3" required="this field is required"
+                                                placeholder="Number in Seconds">
+                                            <img class="clock" src="assets/images/clock.png" height="25">
+                                        </div>
+
+                                        <div style="color:red; font-size: small;"
+                                            *ngIf="!num.valid && (num.dirty || num.touched)">
+                                            This field is Required.
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-sm-10 col-9">
+
+                                </div>
+                                <div class="col-sm-2 mt-2 mb-3">
+                                    <button class="btnn" type="submit">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

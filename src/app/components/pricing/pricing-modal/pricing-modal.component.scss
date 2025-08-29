@@ -1,0 +1,83 @@
+.iconn {
+    text-align: center;
+    padding: 5px;
+    width: 40px;
+    font-size: 16px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.notiNo {
+    margin-left: -10px;
+    margin-top: -5px;
+    color: white;
+    font-weight: 500;
+    height: 18px;
+    font-size: 12px;
+    width: 18px;
+    border-radius: 10px;
+    text-align: center;
+    background-color: red;
+}
+
+.editt {
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.topRow {
+    font-size: 14px;
+    font-weight: 600;
+    //   text-align: center;
+}
+
+.cardd {
+    background-color: #f8f8f9;
+    // text-align: center;
+    justify-content: center;
+    padding-bottom: 30px;
+    margin-bottom: 80px;
+    padding-left: 40px;
+}
+
+.input11 {
+    border-radius: 15px;
+    width: 90px;
+    font-size: 12px;
+}
+
+input {
+    color: black;
+}
+
+.dpp {
+    margin-top: 122px;
+}
+
+.inputtt {
+    border-radius: 15px;
+    font-size: 12px;
+    width: 90px;
+    height: 112px;
+}
+
+.addbonus {
+    background-color: #CAFFE6;
+    border-radius: 19px;
+    color: #1BBC6F;
+    font-size: 12px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.icoon {
+    background-color: #1BBC6F;
+    padding: 5px;
+    border-radius: 50%;
+    color: white;
+}
+
+::placeholder {
+    color: black;
+}

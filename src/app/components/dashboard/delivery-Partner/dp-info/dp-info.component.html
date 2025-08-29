@@ -1,0 +1,427 @@
+<div class="close" mat-dialog-close>
+    <i class="fa-solid fa-xmark"></i>
+
+</div>
+
+<div class="row mt-5">
+    <div class="col-sm-5 leftside">
+        <div class="mt-2">
+            <div class="topdiv">
+                <img *ngIf="data1.profilePicture" class="logoImg" [src]="imageUrl+data1.profilePicture">
+                <img *ngIf="!data1.profilePicture" class="logoImg" src="assets/images/profile1.png">
+
+                <div class="title2 ml-3 mt-1">
+                    {{data1?.name}}
+                </div>
+                <div class="commentsText">
+                    <label>DP Number: {{data1?.dpNumber}}</label>
+                </div>
+                <div class="infoo">
+                    <span><i style="color: coral;" class="fa-regular fa-envelope mr-1"></i> {{data1?.email}}</span>
+                </div>
+                <div class="mt-1 infoo">
+                    <span><i style="color: coral;" class="fa-solid fa-tablet-screen-button mr-1"></i> {{data1?.countryCode}} {{data1?.phone}} </span>
+                </div>
+                <div class="mt-1 infoo addresss">
+                    <span><i style="color: coral;" class="fa-solid fa-location-dot mr-1"></i> {{data1.enterStreetAddress}}</span>
+                </div>
+
+            </div>
+            <div *ngIf="documents.length>0">
+                <div class="row mt-3">
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[0]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[0]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[0]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[0]?.frontImage) == 'pdf'" width="100" height="100" (click)="imageEnlarge(imageUrl+documents[0]?.frontImage)" src="assets/images/pdfImage.png">
+                        <div class="doctitle mt-2">
+                            Proof of work Eligibility
+                        </div>
+                        <div *ngIf="documents[0]?.expiryDate">
+                            <label class="expriyDate">ExpiryDate : {{date(documents[0]?.expiryDate) | date:'dd/MM/yyyy'}}</label>
+                        </div>
+
+                    </div>
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[1]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[1]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[1]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[1]?.frontImage) == 'pdf'" (click)="imageEnlarge(imageUrl+documents[1]?.frontImage)" width="100" height="100" src="assets/images/pdfImage.png">
+                        <div class=" doctitle mt-2">
+                            Drivers Abstract
+                        </div>
+                        <div>
+                            <label class="expriyDate">ExpiryDate : {{date(documents[1]?.expiryDate) | date:'dd/MM/yyyy'}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[2]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[2]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[2]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[2]?.frontImage) == 'pdf'" (click)="imageEnlarge(imageUrl+documents[2]?.frontImage)" width="100" height="100" src="assets/images/pdfImage.png">
+                        <div class="mt-2 doctitle">
+                            Driver License
+                        </div>
+                        <div>
+                            <label class="expriyDate">ExpiryDate : {{date(documents[2].expiryDate) | date:'dd/MM/yyyy'}}</label>
+                        </div>
+
+                    </div>
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[3]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[3]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[3]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[3]?.frontImage) == 'pdf'" (click)="imageEnlarge(imageUrl+documents[3]?.frontImage)" width="100" height="100" src="assets/images/pdfImage.png">
+                        <div class="mt-2 doctitle">
+                            Vehicle Insurance
+                        </div>
+                        <div>
+                            <label class="expriyDate">ExpiryDate : {{date(documents[3]?.expiryDate) | date:'dd/MM/yyyy'}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[4]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[4]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[4]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[4]?.frontImage) == 'pdf'" (click)="imageEnlarge(imageUrl+documents[4]?.frontImage)" width="100" height="100" src="assets/images/pdfImage.png">
+                        <div class="mt-2 doctitle">
+                            Vehicle Registraion
+                        </div>
+                        <div>
+                            <label class="expriyDate">ExpiryDate : {{date(documents[4]?.expiryDate) | date:'dd/MM/yyyy'}}</label>
+                        </div>
+
+                    </div>
+                    <div class="card m-2 documentt col-5">
+                        <img *ngIf="checkFile(imageUrl+documents[5]?.frontImage) != 'pdf'" class="documentImage" (click)="imageEnlarge(imageUrl+documents[5]?.frontImage)" width="200" height="200" [src]="imageUrl+documents[5]?.frontImage" height="100px">
+                        <img *ngIf="checkFile(imageUrl+documents[5]?.frontImage) == 'pdf'" (click)="imageEnlarge(imageUrl+documents[5]?.frontImage)" width="100" height="100" src="assets/images/pdfImage.png">
+                        <div class="mt-2 doctitle">
+                            Void Check
+                        </div>
+                        <div>
+                            <label class="expriyDate">ExpiryDate : 10/07/2021 </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="documents.length==0 && loading" class="text-center mt-5">
+                No Data Found
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+    <div class="col-sm-7">
+
+
+        <div class="card">
+            <div class="row mt-2">
+                <span>
+                    <div class="btn2 mt-1" (click)="changeTab(1)" [ngClass]="{'changeTab1' : activeTab == 1 }">
+                        <div>Comments</div>
+                    </div>
+                </span><span>
+                    <div class="btn3 mt-1" (click)="changeTab(2)" [ngClass]="{'changeTab1' : activeTab == 2 }">
+                        <div>Schedule</div>
+                    </div>
+                </span>
+                <span>
+                    <div class="btn4 mt-1" (click)="changeTab(3)" [ngClass]="{'changeTab1' : activeTab == 3 }">
+                        <div>Registered Vehicles</div>
+                    </div>
+                </span>
+            </div>
+        </div>
+
+        <!-- Comments -->
+        <div *ngIf="activeTab == 1">
+            <div class="row m-1 my-4">
+                <div class="col-8 titles">
+                    Ongoing Activities
+                </div>
+                <div *ngIf="comments?.length" class="col-4 titles ">
+                    <div class="ml-5"> {{comments?.length}} Comments</div>
+                </div>
+            </div>
+            <div *ngIf="!comments?.length" class="m-4">
+                No Data Found
+            </div>
+            <div *ngIf="comments?.length">
+                <div *ngFor="let comment of comments" class="card mt-1">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-8">
+
+                                <div class="mt-1">
+                                    <img *ngIf="!comment.customer[0].profilePicture" class="commentImage" src="assets/images/professional.jpg">
+                                    <img *ngIf="comment.customer[0].profilePicture" class="commentImage" src="{{imageUrl + comment.customer.profilePicture}}"><span class="titles ml-1">
+                                    {{comment.customer[0].name}} </span>
+                                    <div class="commentDate"> {{comment.createdAt | date:'dd MMM,yyyy'}}</div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="mt-1  ml-5 " style="color:coral">
+                                    <i class="fa-solid fa-star"> </i> <span class="ml-3"> {{comment.rating}} </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1 commentsText">
+                            {{comment.comment}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Schedulee -->
+        <div *ngIf="activeTab == 2">
+            <div class="card">
+                <div class="card-body">
+                    <div class="titles">
+                        My schedule this month
+                    </div>
+                    <hr>
+                    <div class="row mt-2" *ngFor="let schedule of schedule">
+
+                        <div class="col-sm-3">
+                            <div class="datee">
+                                <div>{{schedule.date | date:'dd'}}</div>
+                            </div>
+                            <div class="ml-3 date1">
+                                {{schedule.date | date:'MMM'}}
+                            </div>
+                        </div>
+                        <div class="col-sm-8 dateText">
+                            <div>
+                                {{schedule.departureTime | date:'h:mm a'}}
+                            </div>
+                            <div>
+                                {{schedule.fromCity ? schedule.fromCity : schedule.from}}
+                            </div>
+                            <div>
+                                {{schedule.arrivalTime | date:'h:mm a'}}
+                            </div>
+                            <div>
+                                {{schedule.toCity ? schedule.toCity : schedule.to}}
+                            </div>
+                            <hr>
+                        </div>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Registered Vehicle  -->
+        <div *ngIf="activeTab == 3" class="m-2">
+
+            <div class=" titles">
+                About Dp
+            </div>
+
+            <div class="mt-2 ">
+                <div class="row">
+                    <div class="col-3 label"> Registered Date</div>
+                    <div class="col-8 label1">{{data1.createdAt | date: 'dd/MM/yyyy'}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label"> Contact Number</div>
+                    <div class="col-8 label1">{{data1.countryCode}} {{data1.phone}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label"> Email Address</div>
+                    <div class="col-8 label1">{{data1.email}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label">City</div>
+                    <div class="col-8 label1">{{data1.city}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label"> Province</div>
+                    <div class="col-8 label1">{{data1.province}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label"> Postal Code</div>
+                    <div class="col-8 label1"> {{data1.postalcode}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-3 label">Address</div>
+                    <div class="col-8 label1 addresss">{{data1.enterStreetAddress}}</div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-sm-3 col-7 titles">
+                        Vehicle Details
+                    </div>
+                    <div class="col-sm-9 col-5">
+
+
+                    </div>
+                </div>
+
+                <div class="row my-4" style="margin-left:-2px ;">
+                    <span>
+                    <div *ngIf="vehicles?.length == 1 || vehicles?.length == 2 || vehicles?.length == 3 " class="btn5 cardd " (click)="changeBtn(1)"
+                        [ngClass]="{'activebtn1' : activeBtn == 1 }">
+                        Vehicle 1
+                    </div>
+                    </span>
+                    <span>
+                    <div *ngIf="vehicles?.length == 2  || vehicles?.length ==3" class="btn6 cardd" (click)="changeBtn(2)"
+                        [ngClass]="{'activebtn1' : activeBtn == 2 }">
+                        Vehicle 2
+                    </div>
+                   </span>
+                    <span>
+                    <div *ngIf="vehicles?.length == 3" class="btn7 cardd" (click)="changeBtn(3)"
+                        [ngClass]="{'activebtn1' : activeBtn == 3 }">
+                        Vehicle 3
+                    </div>
+                   </span>
+                </div>
+
+
+                <div *ngIf="vehicles.length">
+
+                    <div *ngIf="activeBtn == 1">
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Type</div>
+                            <div class="col-8 label1"> {{vehicles1.type}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Model</div>
+                            <div class="col-8 label1"> {{vehicles1?.model}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Manufacture Year</div>
+                            <div class="col-8 label1"> {{vehicles1?.year}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Address</div>
+                            <div class="col-8 label1">{{vehicles1?.address}}</div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <label class="ml-3"> Image Confirmation</label>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-sm-2 col-4" *ngFor="let img of vehicles1.images">
+                                <img [src]="imageUrl+img" height="100">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div *ngIf="activeBtn == 2">
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Type</div>
+                            <div class="col-8 label1"> {{vehicles2.type}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Model</div>
+                            <div class="col-8 label1"> {{vehicles2?.model}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Manufacture Year</div>
+                            <div class="col-8 label1"> {{vehicles2?.year}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Address</div>
+                            <div class="col-8 label1">{{vehicles2?.address}}</div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <label class="ml-3"> Image Confirmation</label>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-sm-2 col-4" *ngFor="let img of vehicles2.images">
+                                <img [src]="imageUrl+img" height="100">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div *ngIf="activeBtn == 3">
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Type</div>
+                            <div class="col-8 label1"> {{vehicles3.type}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Vehicle Model</div>
+                            <div class="col-8 label1"> {{vehicles3?.model}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Manufacture Year</div>
+                            <div class="col-8 label1"> {{vehicles3?.year}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3 label"> Address</div>
+                            <div class="col-8 label1">{{vehicles3?.address}}</div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <label class="ml-3"> Image Confirmation</label>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-sm-2 col-4" *ngFor="let img of vehicles3.images">
+                                <img [src]="imageUrl+img" height="100">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div *ngIf="!vehicles.length">
+                    No Data Found
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-sm-4 col-6 titles">
+                        Screening questions
+                    </div>
+                    <div class="col-sm-8 col-4">
+
+
+                    </div>
+                </div>
+
+                <div *ngIf="!screeningQues.length">
+                    No Data Found
+                </div>
+
+                <div *ngIf="screeningQues.length>0">
+                    <div class="row mt-3">
+                        <div class="col-4 label"> Work Eligibility</div>
+                        <div class="col-8 label1">{{screeningQues[0]?.workEligibility}}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 label"> Clean driver abstract</div>
+                        <div class="col-8 label1">{{screeningQues[0]?.driverAbstract}}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 label"> Criminal records</div>
+                        <div class="col-8 label1">{{screeningQues[0]?.criminalRecord}}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 label"> Maximum product weight</div>
+                        <div class="col-8 label1">{{screeningQues[0]?.weight}}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 label"> Available dates to work</div>
+                        <div class="col-8 label1">
+                            <span class="mr-1" *ngFor="let item of screeningQues[0]?.workingDay">{{item}}</span>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

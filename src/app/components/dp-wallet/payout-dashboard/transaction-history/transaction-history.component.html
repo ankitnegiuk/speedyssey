@@ -1,0 +1,101 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="close" mat-dialog-close><i class="fa-solid fa-xmark"></i></div>
+
+<div class="mt-2 p-3">
+    <h5 class="info mb-2"><b>Transaction History</b></h5>
+
+    <div class=" card mt-4" style="background-color:#EBEBEB ;">
+        <div class="card-body">
+            <div class="row ">
+                <div class="col-sm-4">
+                    <div class="label">Date From</div>
+                    <div class="label1">{{data.startDate | date:'MMM dd yyyy'}}</div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="label">Date To</div>
+                    <div class="label1">{{data.endDate | date:'MMM dd yyyy'}}</div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="label">Amount</div>
+                    <div class="label1">$ {{data.amount}}</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card" *ngFor="let order of orderHistoryArr">
+
+        <div *ngIf="order.order.length == 1">
+            <div class="card-body" *ngFor="let wallet of order.order">
+                <div class="row">
+                    <div class="label col-9"><img src="assets/images/roundImg.png" alt=""> &nbsp; Order No.
+                        {{wallet.orderNo}}</div>
+                    <div class="label col-3">{{order.createdAt | date:'dd.MM.yyyy'}}</div>
+                </div>
+
+                <div class="row">
+                    <div class="border1 col-1"></div>
+
+                    <div class="col-10">
+                        <div class="d-flex">
+                            <div class="label">From</div>&nbsp;&nbsp;&nbsp;
+                            <div class="label1">{{wallet.pickup.pickUp.enterStreetAddress}}</div>
+                        </div>
+
+                        <div class="d-flex">
+
+                            <div class="label">To</div>&nbsp;&nbsp;&nbsp;
+                            <div class="label1">2 Aspen Dr , Athabasca, AB, T9S 1T4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex mt-2">
+                    <div class="label">Amount :</div>
+                    <div class="label1">${{order.totalAmount.toFixed(2)}}</div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="order.order.length > 1">
+            <div class="card-body">
+                <div class="row ">
+                    <div class="label col-9">Batch Order : {{order.order[0].pickup.batchOrderNo}} <br> </div>
+                    <div class="label col-3">{{order.createdAt | date:'dd.MM.yyyy'}}</div>
+                </div>
+               
+
+                    <div class="row mt-2">
+                        <div class="col-4 label">Delivery type :</div>
+                        <div class="col-8 label1">Multi point</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4 label">Pickup :</div>
+                        <div class="col-8 label1">{{order.order[0].pickup.pickUp.enterStreetAddress}}
+                        </div>
+                    </div>
+                    <div class="row"  *ngFor="let wallet of order.order;let i = index">
+                        <div class="col-4 label">PT{{i+1}} :</div>
+                        <div class="col-8 label1">{{wallet.enterStreetAddress}}</div>
+                    </div>
+                    
+                    <div class="d-flex mt-2">
+                        <div class="label">Amount :</div>
+                        <div class="label1">{{order.totalAmount.toFixed(2)}}</div>
+                    </div>
+                </div>
+
+           
+        </div>
+        
+    </div>
+
+
+    <div class="row">
+        <div class="btnn" mat-dialog-close>
+            Ok
+        </div>
+    </div>
+</div>

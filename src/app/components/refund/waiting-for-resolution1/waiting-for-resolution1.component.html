@@ -1,0 +1,130 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="col-sm-6 mt-3 " style="left: 520px;top: -58px;">
+    <div class="row">
+        <div class="col-6"></div>
+        <div class="col-sm-4 col-4">
+            <div>
+                <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)"
+                    type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search"
+                    style="font-family: Arial, FontAwesome; ">
+            </div>
+        </div>
+
+        <div class="col-sm-2 col-2">
+            <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <div class="d-flex  justify-content-center">
+                    <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                </div>
+            </div>
+
+            <mat-menu #filter1="matMenu">
+                <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(0)">All</button>
+                <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(1)">Order Number</button>
+                <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(2)">Delivery Partner</button>
+                <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(3)">Reason </button>
+                <button [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(4)">Client</button>
+                <button [ngStyle]="name == 5 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(5)">Mobile Number</button>
+                <button [ngStyle]="name == 6 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                    mat-menu-item (click)="filter(6)">Email Address</button>
+            </mat-menu>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12 ">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table mat-table [dataSource]="dataSource  ">
+
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                No data found.
+                            </td>
+                        </tr>
+
+                        <ng-container matColumnDef="orderNumber">
+                            <th mat-header-cell *matHeaderCellDef> Order Number </th>
+                            <td mat-cell *matCellDef="let element"> {{element?.dropOff?.orderNo}} </td>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="deliveryPartner">
+                            <th mat-header-cell *matHeaderCellDef> Delivery Partner </th>
+                            <td mat-cell *matCellDef="let element" class="text-left">
+                                <div class="tdDIV">
+                                    <img *ngIf="element?.dropOff?.dp?.profilePicture" class="table-img"
+                                        [src]="imgUrl+element?.dropOff?.dp?.profilePicture" />
+                                    <img *ngIf="!element?.dropOff?.dp?.profilePicture" class="table-img"
+                                        src="assets/images/profile1.png" />
+                                    <span class="ml-1">
+                                        {{element?.dropOff?.dp?.name}}</span>
+                                </div>
+                            </td>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="reason">
+                            <th mat-header-cell *matHeaderCellDef> Reason </th>
+                            <td mat-cell *matCellDef="let element"> {{element?.explanation}} <br>
+
+                            </td>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="endUser">
+                            <th mat-header-cell *matHeaderCellDef> Client </th>
+                            <td mat-cell *matCellDef="let element" class="text-left">
+                                <div class="tdDIV">
+                                    <img *ngIf="element?.dropOff?.order?.enduser?.profilePicture" class="table-img"
+                                        [src]="imgUrl+element?.dropOff?.order?.enduser.profilePicture" />
+                                    <img *ngIf="!element?.dropOff?.order?.enduser?.profilePicture" class="table-img"
+                                        src="assets/images/profile1.png" />
+                                    <span class="ml-1">{{element?.dropOff?.order?.enduser?.name}}</span>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="agreedResolution">
+                            <th mat-header-cell *matHeaderCellDef> Agreed Resolution</th>
+                            <td mat-cell *matCellDef="let element">
+                                <div class="bttn" *ngIf="element?.deliveryType?.type === 1;else return">Leave to
+                                    Neighbor</div>
+                                <ng-template #return>
+                                    <div class="bttn" *ngIf="element?.deliveryType?.type === 2;else hold"
+                                        (click)="getDataById(element?.newOrderId)"> Return to Pickup Point</div>
+                                    <ng-template #hold>
+                                        <div class="bttn" *ngIf="element?.deliveryType?.type === 3"
+                                            (click)="getDataById(element?.newOrderId)">DP Hold on to item</div>
+                                    </ng-template>
+                                </ng-template>
+                            </td>
+                        </ng-container>
+
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row;  columns: displayedColumns;"></tr>
+
+                    </table>
+
+                </div>
+                <div>
+                    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons
+                        aria-label="Select page of periodic elements">
+                    </mat-paginator>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

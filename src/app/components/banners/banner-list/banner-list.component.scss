@@ -1,0 +1,58 @@
+.toptitle {
+    font-weight: 600;
+}
+
+.namee {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.imgDiv {
+    background-repeat: no-repeat;
+    background-size: 100%;
+    width: 70%;
+    border-radius: 30px;
+    border-radius: 20px;
+    height: 110px;
+}
+
+.imgDiv1 {
+    background-repeat: no-repeat;
+    background-size: 100%;
+    width: 30%;
+    border-radius: 30px;
+    border-radius: 20px;
+    height: 102px;
+}
+
+.textt {
+    overflow: hidden;
+    font-size: 16px;
+    height: 40px;
+    margin-left: 13px;
+}
+
+.deletee {
+    color: red
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    font-weight: 600;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.height {
+    height: 300px;
+}

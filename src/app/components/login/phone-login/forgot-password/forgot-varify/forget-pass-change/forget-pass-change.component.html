@@ -1,0 +1,87 @@
+<!-- <div class="container"> -->
+<!-- <div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/banner.png)'}"> -->
+<div class=" banner" [ngStyle]="{'background-image': 'url(assets/images/bannerwebp.webp)'}">
+    <div class="row1">
+
+        <div class="col-lg-7 col-md-6 vector">
+            <div class="div1">
+                <div class="logoo">
+                    <img src="assets/images/logo.png" height="50">
+                </div>
+                <div class="sign_text">
+                    Sign In To
+                </div>
+                <div class="sign_text1">Admin Portal</div>
+                <div class="linee">
+                    <!-- <p>______ _</p> -->
+                </div>
+                <div class="line2">
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-5 col-md-6 loginForm">
+            <div class="formm" style="padding:40px;">
+                <div class="formsign mb-4">
+                    <h3><b>Change Your Password</b></h3>
+                </div>
+                <form #formdata="ngForm" (ngSubmit)="onSubmit(formdata.value)">
+                    <div class="form-group">
+                        <div class="my-4">
+                            <b>New password</b>
+
+                            <div class="d-flex">
+                                <input type="{{type}}" #modelPassword="ngModel" ngModel name="password" class="form-control input1" placeholder="New password" #password1="ngModel" required="true" pattern="^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{6,}$">
+                                <div>
+                                    <div *ngIf="show == 'hide'" (click)="hide()" class="iconnEye"><i class="fa-solid fa-eye"></i></div>
+                                    <div *ngIf="show == 'show'" (click)="showw()" class="iconnEye"><i class="fa-solid fa-eye-slash"></i></div>
+                                </div>
+                            </div>
+                            <div *ngIf="!password1?.valid && (formdata.submitted || password1?.touched || password1?.dirty)" class="padding-ll" style="line-height: 13px;
+                            margin-top: 5px;">
+                                <span *ngIf="password1.errors?.['required']" class="error">
+                                    Password Required
+                                </span>
+                                <span *ngIf="password1.errors?.['pattern']" class="error" style="line-height: 13px;">
+                                    Password must contain at least 6 characters, including Upper/Lowercase letter,Special and numbers
+                                </span>
+                            </div>
+                        </div>
+                        <div class="my-4 mb-3">
+                            <b>Confirm password</b>
+
+                            <div class="d-flex">
+                                <input type="{{type1}}" ngValidateEqual="password" #modelConfirmPassword="ngModel" ngModel name="confirPassword" class="form-control input1" placeholder="Confirm password" required>
+                                <div>
+                                    <div *ngIf="show1 == 'hide'" (click)="hide1()" class="iconnEye"><i class="fa-solid fa-eye"></i></div>
+                                    <div *ngIf="show1 == 'show'" (click)="showw1()" class="iconnEye"><i class="fa-solid fa-eye-slash"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Error message -->
+                        <div *ngIf="(modelConfirmPassword.dirty || modelConfirmPassword.touched) && modelConfirmPassword.invalid">
+
+                            <p style="color:red" *ngIf="modelConfirmPassword.hasError('notEqual') && modelPassword.valid">
+                                Passwords Doesn't Match
+                            </p>
+                        </div>
+
+
+                    </div>
+
+                    <button type="submit" class="btnn" [disabled]="!formdata.valid">Change New Password</button>
+
+
+
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<!-- </div> -->

@@ -1,0 +1,21 @@
+<div class="close" mat-dialog-close>
+    <p>x</p>
+</div>
+<div class="mt-3">
+    <h5 class="text-center">All Dp Map</h5>
+    <agm-map [latitude]="lat" [longitude]="lng">
+        <div>
+
+            <agm-marker *ngFor="let item of geoPosition" [latitude]="item.geo.latitude" [longitude]="item.geo.longitude">
+
+                <agm-info-window>
+                    {{item.name}}
+                </agm-info-window>
+
+
+            </agm-marker>
+        </div>
+
+    </agm-map>
+
+</div>

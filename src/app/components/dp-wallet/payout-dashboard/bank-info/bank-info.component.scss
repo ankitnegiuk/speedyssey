@@ -1,0 +1,74 @@
+.info {
+    text-align: center;
+}
+
+.border1 {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.contentEnd {
+    justify-content: end;
+}
+
+.inputText {
+    margin-top: 5px;
+    // padding: 5px;
+    outline: none;
+    border: none;
+}
+
+.paperIcon {
+    margin-left: 30px;
+    font-size: 22px;
+    color: #EE832C;
+    cursor: pointer;
+}
+
+.plus-button1 {
+    padding-top: 10px;
+    height: 40px;
+    font-size: 16px;
+    width: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    background-color: #FFB240;
+    text-align: center;
+    // margin-left: 25px;
+    transform: rotate(60deg);
+}
+
+.img {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+}
+
+.imgg {
+    height: 90px;
+    width: 120px;
+    border-radius: 10px;
+}
+
+.cross {
+    position: absolute;
+    height: 20px;
+    right: -6px;
+    top: -7px;
+    cursor: pointer;
+}
+
+.paperIcon {
+    margin-left: 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: gray;
+    cursor: pointer;
+}
+
+.file {
+    background: #bdb4b4;
+    padding: 6px;
+}

@@ -1,0 +1,235 @@
+table {
+  width: 100% !important;
+  overflow: scroll !important;
+  overflow-x: scroll !important;
+
+  .mailLink {
+    color: #7d7d7d;
+    text-decoration: none;
+  }
+}
+
+.buttons {
+  background-color: white;
+  border-radius: 10px;
+  padding: 7px;
+  font-weight: 400;
+  cursor: pointer;
+  color: grey;
+  margin-top: 5px;
+  text-align: center;
+}
+
+.activebtn {
+  border: 1px solid #ee832c;
+  color: #ee832c;
+}
+
+.imgg1 {
+  height: 50px;
+  width: 65px;
+  margin-left: 10px;
+}
+
+.mat-header-cell {
+  text-align: center !important;
+  // font-weight: 700;
+  // font-size: 14px;
+  padding: 15px !important;
+}
+
+.mat-cell {
+  text-align: center;
+  color: #7d7d7d;
+  padding: 15px !important;
+  white-space: break-spaces;
+}
+
+// modal css
+.modal-header,
+.modal-footer {
+  border: none;
+}
+
+.modal-footer {
+  justify-content: center;
+}
+
+// refund contact -----------******************
+.headingg {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.timeImage {
+  top: 45px;
+  right: 25px;
+  position: absolute;
+}
+
+.closee {
+  cursor: pointer;
+}
+
+.imgg {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+}
+
+.refundTitle {
+  margin-left: 10px;
+  color: #7d7d7d;
+}
+
+::placeholder {
+  //font-style: italic;
+  font-size: 0.8em;
+  color: black;
+  //padding : 5px
+}
+
+.imgg1 {
+  height: 80px;
+  width: 100px;
+  border-radius: 15px;
+}
+
+.textrea {
+  height: 50px;
+}
+
+.btnSave {
+  text-align: center;
+}
+
+.nextbtn {
+  background-color: #37dd8d;
+  color: white;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  outline: none;
+  border: none;
+}
+
+.imgg1 {
+  height: 80px;
+  width: 120px;
+  border-radius: 15px;
+}
+
+input[type="checkbox"]::before {
+  border: 1px solid #ee832c;
+}
+
+.form-control {
+  height: unset;
+  border-radius: 10px;
+}
+
+label {
+  color: gray;
+  margin-left: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.nextbtn {
+  background-color: #37dd8d;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.btnSave {
+  text-align: center;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// process complete -----------------*************
+.label2 {
+  font-size: 11px;
+}
+
+.orderSection {
+  border: 2px solid #e8eff5 !important;
+  margin: 0;
+  border-radius: 10px;
+
+  .userSection {
+    margin: 15px 0;
+    padding: 5px;
+    box-shadow: 0px 5px 10px -2px #888888;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 2%,
+      rgb(128, 162, 210) 100%
+    );
+
+    #userStyle {
+      color: blue;
+    }
+
+    h6 {
+      font-size: 11px;
+      font-weight: 600;
+    }
+  }
+
+  .orderDetail {
+    padding: 5px;
+    border: 2px solid #80a2d2 !important;
+  }
+}
+
+.packageSection {
+  box-shadow: 0px 5px 10px -2px #888888;
+  padding: 20px;
+  height: fit-content;
+  max-width: 275px;
+  margin: 15px 15px;
+
+  p {
+    margin: 0 !important;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.imgg1 {
+  height: 200px;
+  width: 200px;
+  object-fit: contain;
+}
+
+qrcode {
+  display: flex;
+  justify-content: space-around;
+}
+
+.finalAmount input {
+  padding-left: 25px;
+}
+
+.currency {
+  position: absolute;
+  top: 28px;
+  margin: 5px 10px;
+}
+
+.tdDIV {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

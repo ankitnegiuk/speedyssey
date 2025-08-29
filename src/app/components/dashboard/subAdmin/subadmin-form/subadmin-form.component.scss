@@ -1,0 +1,105 @@
+.formmTittle {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.iconWidth {
+    width: 15px;
+}
+
+.error {
+    color: red;
+}
+
+.features {
+    margin-left: 20px;
+    font-size: 14px;
+    padding: 10px;
+    font-weight: 500;
+}
+
+.iconn {
+    margin-left: 20px;
+}
+
+.iconneye {
+    margin-left: -25px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn11 {
+    width: 100%;
+    margin-top: -35px;
+    background-color: #EE832C;
+    border-radius: 10px;
+    text-align: center;
+    padding: 2px;
+    float: right;
+}
+
+.bttn1 {
+    background-color: #EE832C;
+    border: none;
+    color: white;
+    font-weight: bold;
+}
+
+.valid {
+    width: 100%;
+    background-color: #ee832c;
+    border-radius: 10px;
+    border: none;
+    padding: 9px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+}
+
+.invalid {
+    width: 100%;
+    background-color: #fcac6b;
+    border-radius: 10px;
+    border: none;
+    padding: 9px;
+    color: black;
+    cursor: pointer;
+    text-align: center;
+}
+
+.activee {
+    border-radius: 10px;
+    color: #EE832C // background-color: #f7e3d3;
+}
+
+.activee1 {
+    border: #EE832C 1px solid;
+    border-radius: 10px;
+    background-color: #f7e3d3;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+}
+
+input[type=date]:required:invalid::-webkit-datetime-edit {
+    color: transparent;
+}
+
+.searchh {
+    border-radius: 10px;
+    margin-top: 8px;
+}
+
+.input2 {
+    font-size: 14px;
+}

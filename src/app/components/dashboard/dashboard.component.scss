@@ -1,0 +1,238 @@
+.tittlee {
+    text-align: center;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 20px;
+    padding-bottom: 10px;
+    font-size: 16px;
+}
+
+.yellowDot {
+    background-color: #FFB240;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+}
+
+.grayDot {
+    background-color: #D7D7D7;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+}
+
+.blueDot {
+    background-color: #5498FF;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+}
+
+.greenDot {
+    background-color: #22B46E;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+}
+
+.redDot {
+    background-color: #FF6854;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+}
+
+.data {
+    position: absolute;
+    height: 158px;
+    width: 158px;
+    border-radius: 50%;
+    border: 1px solid #c9bebe;
+    right: 35%;
+    top: 17%;
+}
+
+.data1 {
+    position: absolute;
+    height: 158px;
+    width: 158px;
+    border-radius: 50%;
+    border: 1px solid #c9bebe;
+    right: 35%;
+    top: 5%;
+}
+
+.card1 {
+    padding-bottom: 26px;
+}
+
+.onlinee {
+    margin-top: -20px;
+}
+
+.cardClient {
+    padding-bottom: 76px;
+}
+
+.numberr {
+    margin-left: -10px;
+    text-align: center;
+}
+
+.row1 {
+    margin-top: 10px
+}
+
+.activeChart {
+    margin-top: -29px;
+    margin-left: -30px;
+    height: 30px;
+}
+
+.activeClient {
+    margin-top: -46px;
+    padding: 0;
+    margin-left: 12px;
+}
+
+.downloadd {
+    color: #ee832c;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: -10px;
+    float: right;
+    text-decoration: underline;
+}
+
+.dpChart {
+    margin-top: -36px;
+}
+
+.dpChart1 {
+    margin-top: -43px;
+    margin-left: 5px;
+}
+
+.dpChart2 {
+    margin-top: -43px;
+}
+
+.clientRow {
+    margin-top: -15px;
+    margin-left: 23px;
+}
+
+.clientWidth {
+    width: 30px;
+}
+
+.clientRow2 {
+    margin-top: -15px;
+    margin-left: 14px;
+}
+
+.dpChart {
+    margin-top: -30px;
+}
+
+.dp1Row {
+    margin-top: 9px;
+}
+
+.dp2Row {
+    margin-top: 18px;
+}
+
+.dp3Row {
+    margin-top: 17px;
+}
+
+.dpRow2 {
+    margin-top: -10px;
+}
+
+.activeChart1 {
+    margin-top: -20px;
+    margin-left: -30px;
+    height: 30px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.chartRow {
+    margin-top: -10px;
+}
+
+.chartRow1 {
+    margin-top: -5px;
+}
+
+.chartRow2 {
+    margin-top: -3px;
+}
+
+.chartRow3 {
+    margin-top: -5px;
+}
+
+.activeChart4 {
+    margin-top: -29px;
+    margin-left: -30px;
+    height: 30px;
+}
+
+.card3 {
+    padding-bottom: 30px;
+}
+
+#chart2 {
+    max-width: 100%;
+    padding: 0;
+}
+
+.chartt1 {
+    margin-top: 0;
+}
+
+.chartt2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+}
+
+.chartt3 {
+    margin-top: 32px;
+}
+
+@media screen and (max-width:1182px) {
+    .numberr {
+        margin-left: 20px;
+    }
+    .dpChart {
+        margin-top: -30px;
+    }
+    .chartt1 {
+        margin-top: 10px;
+    }
+    .chartt2 {
+        margin-top: 0px;
+        padding-bottom: 15px;
+    }
+    .col-sm-3 {
+        flex: 0 0 25%;
+        max-width: 100%;
+    }
+    .cardClient {
+        padding-bottom: 110px;
+    }
+    .row22 {
+        margin-left: 5px;
+    }
+    .row33 {
+        margin-left: 8px;
+    }
+}

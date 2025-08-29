@@ -1,0 +1,300 @@
+agm-map {
+    margin-top: 5px;
+    height    : 400px;
+}
+
+.currentStatus {
+    color: #EE832C !important;
+}
+
+.leftSide {
+    // border-right: 1px solid#C4C4C4;;
+}
+
+.rightSide {
+    padding-left: 20px;
+}
+
+.dialogDiv {
+    border-radius: 20px;
+}
+
+.statusTime {
+    margin-top: -55px;
+}
+
+// .timme1{
+//     padding-left: 10px;
+// }
+// .timme2{
+//     padding-left: 40px;
+// }
+// .timme3{
+//     padding-left: 45px;
+// }
+.profile2 {
+    border-radius    : 10px;
+    box-shadow       : none;
+    border           : 2px solid #F0F0F0;
+    background-color : #F0F0F0;
+    // margin-top: 40px;
+    margin-left      : 3px;
+    //   margin-right: 70px;
+}
+
+.greenDot {
+    border-radius   : 50%;
+    background-color: green;
+    height          : 7px;
+    width           : 7px;
+    margin-top      : -12px;
+    top             : 0;
+    position        : relative;
+    left            : 40px;
+}
+
+.imgg {
+    margin-top   : 10px;
+    height       : 80px;
+    width        : 80px;
+    border-radius: 50%;
+}
+
+.colorP {
+    color: #A3A3A4;
+}
+
+.imgDiv {
+    text-align   : center;
+    //margin-left: -10px;
+}
+
+.imgg1 {
+    height       : 50px;
+    width        : 50px;
+    border-radius: 50%;
+    margin-top   : 20px;
+}
+
+.headingg {
+    // text-align: center;
+    font-size  : 20px;
+    font-weight: 600;
+}
+
+.review {
+    color : #EE832C;
+    cursor: pointer;
+}
+
+.btn2 {
+    border-top               : 1px solid #ee832c;
+    border-bottom            : 1px solid #ee832c;
+    border-left              : 1px solid #ee832c;
+    border-top-left-radius   : 10px;
+    border-bottom-left-radius: 10px;
+    background-color         : white;
+    text-align               : center;
+    // border-radius: 10px;
+    color                    : #ee832c;
+    padding                  : 10px;
+    font-weight              : 500;
+    cursor                   : pointer;
+}
+
+.btn3 {
+    border-top      : 1px solid #ee832c;
+    border-bottom   : 1px solid #ee832c;
+    background-color: white;
+    text-align      : center;
+    // border-radius: 10px;
+    color           : #ee832c;
+    font-weight     : 500;
+    cursor          : pointer;
+    padding         : 10px;
+}
+
+.btn4 {
+    border-top                : 1px solid #ee832c;
+    border-bottom             : 1px solid #ee832c;
+    border-right              : 1px solid #ee832c;
+    border-top-right-radius   : 10px;
+    border-bottom-right-radius: 10px;
+    background-color          : white;
+    text-align                : center;
+    // border-radius: 10px;
+    color                     : #ee832c;
+    font-weight               : 500;
+    cursor                    : pointer;
+    padding                   : 10px;
+}
+
+.cardd {
+    border           : 1px solid #EE832C;
+    //  border-radius: 10px;
+    color            : #EE832C;
+    align-items      : center;
+}
+
+.remark {
+    color: #898A8D;
+}
+
+.activebtn1 {
+    background-color: #ee832c;
+    color           : white;
+    padding         : 5px;
+    text-align      : center;
+    border-radius   : 10px;
+}
+
+.mainn {
+    text-align : center;
+    margin-left: 40px;
+}
+
+.datee {
+    font-weight: bold;
+    font-size  : 16px;
+}
+
+p {
+    font-size  : 12px;
+    font-weight: 500;
+    margin-top : 1px;
+}
+
+label {
+    font-size: 12px;
+}
+
+.icons {
+    cursor: pointer;
+}
+
+.vehiclebtn {
+    background   : #FFEADA;
+    color        : #EE832C;
+    padding      : 5px;
+    text-align   : center;
+    border-radius: 10px;
+}
+
+
+.assignedTimeClass {
+    margin-bottom: 5px;
+    color        : #9A9A9A;
+}
+
+@media screen and (max-width: 1080px) {
+    .mainn {
+        //text-align: left;
+        margin-left: 20px;
+    }
+}
+
+.dppRemarks {
+    text-align : center !important;
+    align-items: center !important;
+    font-weight: bold;
+    font-size  : 16px;
+}
+
+.pickRemarks {
+    font-size  : 14px;
+    font-weight: bold;
+}
+
+.pickRemarks {
+    font-size  : 14px;
+    font-weight: bold;
+}
+
+// stepper CSS Start
+
+.stepper {
+    display        : flex;
+    justify-content: space-between;
+    margin         : 10px 10px 40px 10px;
+    padding        : 0;
+    list-style-type: none;
+
+    hr {
+        width   : 240px;
+        margin  : 0 -20px;
+        position: relative;
+        top     : 32px;
+    }
+}
+
+.step {
+    height       : 100px;
+    width        : auto;
+    display      : grid;
+    justify-items: center;
+    padding      : 20px 0 0 0;
+}
+
+.step:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.step-label {
+    color        : #EE832C !important;
+    font-size    : 14px;
+    display      : grid;
+    font-family  : Roboto, "Helvetica Neue", sans-serif;
+    justify-items: center;
+    margin       : 0;
+}
+
+.label-active {
+    color        : #EE832C !important;
+    font-size    : 14px;
+    display      : grid;
+    font-family  : Roboto, "Helvetica Neue", sans-serif;
+    justify-items: center;
+    margin       : 0;
+    font-weight  : 600;
+}
+
+.step-circle {
+    background-color: #F9F5F5;
+    border          : 2px solid #d9d7d8;
+    height          : 25px;
+    width           : 25px;
+    border-radius   : 20px;
+    z-index         : 99;
+
+    span {
+        display: none;
+    }
+}
+
+.step-circle-active {
+    background-color: #EE832C;
+    border          : 2px solid #EE832C;
+    border-radius   : 20px;
+    height          : 25px;
+    width           : 25px;
+    z-index         : 99;
+
+    span {
+        color          : #fff;
+        font-size      : 16px;
+        font-weight    : 600;
+        display        : grid;
+        justify-content: center;
+    }
+}
+
+.step-time{
+    position: absolute;
+    top: 100px;
+    display: grid;
+    justify-items: center;
+
+    p{
+        margin-bottom: 0;
+    }
+}

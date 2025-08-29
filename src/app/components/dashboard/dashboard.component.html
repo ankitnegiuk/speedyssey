@@ -1,0 +1,287 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]='0'></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row">
+                        <div class="col-sm-8">
+                            <h3><b>Dashboard</b></h3>
+                        </div>
+                        <div class="col-sm-4">
+                            <b *ngIf="adminType.adminType != 0" style="font-size: 18px; float: right;">{{adminType?.userName}}</b>
+                            <b *ngIf="adminType.adminType == 0" style="font-size: 18px; float: right;"> Super Admin</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm -10"></div>
+                    <div *ngIf="adminType.adminType == 0" class="col-sm-2" style="margin-top: -10px;">
+                        <div (click)="subadmin()" class="btnn">
+                            Sub-admins
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-sm-6">
+                        <div class="card   card1 mt-2">
+                            <div class="card-body">
+                                <div *ngIf="this.adminType.accessType.dashboard.write == true" class="tittlee" (click)="ordersPage()">
+                                    Orders
+                                </div>
+                                <div *ngIf="this.adminType.accessType.dashboard.write == false" class="tittlee">
+                                    Orders
+                                </div>
+                                <div id="chart">
+                                    <div class="data ml-5" *ngIf="!loadingOrders && loading ">
+
+                                    </div>
+
+                                    <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [legend]="chartOptions.legend" [labels]="chartOptions.labels" [colors]="chartOptions.colors" [dataLabels]="chartOptions.dataLabels" [stroke]="chartOptions.stroke" [plotOptions]="chartOptions.plotOptions"
+                                        [responsive]="chartOptions.responsive">
+                                    </apx-chart>
+
+
+
+                                    <div class="chartt1 mt-5">
+                                        <div class="row ">
+                                            <div class="col-sm-3 col-6  ml-3">Assigned </div>
+
+                                            <div class="col-sm-2 col-2  numberr"><label>{{orderData.assign}}</label></div>
+                                            <div class="col-sm-4  col-4 activeChart ">
+                                                <apx-chart [series]="chartOptionAssigned.series" [chart]="chartOptionAssigned.chart" [legend]="chartOptionAssigned.legend" [labels]="chartOptionAssigned.labels" [yaxis]="chartOptionAssigned.yaxis" [dataLabels]="chartOptionAssigned.dataLabel" [colors]="chartOptionAssigned.colors"
+                                                    [xaxis]="chartOptionAssigned.xaxis" [stroke]="chartOptionAssigned.stroke" [grid]="chartOptionAssigned.grid" [responsive]="chartOptionAssigned.responsive">
+                                                </apx-chart>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == true" class="col-sm-3 col-6   ml-3 d-flex pointer" (click)="goToUrl(1)">
+                                                <div class="yellowDot" style="margin:2px;"></div>
+                                                <div> Assigned</div>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == false" class="col-sm-3 col-6   ml-3 d-flex pointer">
+                                                <div class="yellowDot" style="margin:2px;"></div>
+                                                <div> Assigned</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row ">
+                                            <div class="col-sm-3 col-6  row1 ml-3 ">Unassigned </div>
+                                            <div class="col-sm-2  row1 col-2  row22 numberr "> <label>{{orderData.unAssign}}</label></div>
+                                            <div class="col-sm-4  col-4 activeChart1">
+                                                <apx-chart [series]="chartOptionUnAssigned.series" [chart]="chartOptionUnAssigned.chart" [legend]="chartOptionUnAssigned.legend" [labels]="chartOptionUnAssigned.labels" [yaxis]="chartOptionUnAssigned.yaxis" [colors]="chartOptionUnAssigned.colors" [dataLabels]="chartOptionUnAssigned.dataLabel"
+                                                    [xaxis]="chartOptionUnAssigned.xaxis" [stroke]="chartOptionUnAssigned.stroke" [grid]="chartOptionUnAssigned.grid" [responsive]="chartOptionUnAssigned.responsive">
+                                                </apx-chart>
+
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == false" class="col-sm-3 col-6 mt-2   ml-3 d-flex pointer">
+                                                <div class="grayDot" style="margin:2px;"></div>
+                                                <div> Unassigned</div>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == true" class="col-sm-3 col-6 mt-2   ml-3 d-flex pointer" (click)="goToUrl(2)">
+                                                <div class="grayDot" style="margin:2px;"></div>
+                                                <div> Unassigned</div>
+                                            </div>
+                                        </div>
+                                        <div class="row ">
+                                            <div class="col-sm-3  row1 col-6  ml-3  ">Active</div>
+                                            <div class="col-sm-2 row1 col-2  numberr "><label>{{orderData.active}}</label></div>
+                                            <div class="col-sm-4  col-4 activeChart1 ">
+                                                <apx-chart [series]="chartOptionActive.series" [chart]="chartOptionActive.chart" [legend]="chartOptionActive.legend" [labels]="chartOptionActive.labels" [yaxis]="chartOptionActive.yaxis" [colors]="chartOptionActive.colors" [dataLabels]="chartOptionActive.dataLabel"
+                                                    [xaxis]="chartOptionActive.xaxis" [stroke]="chartOptionActive.stroke" [grid]="chartOptionActive.grid" [responsive]="chartOptionActive.responsive">
+                                                </apx-chart>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == true" class="col-sm-3 col-6 mt-1 ml-3 d-flex pointer" (click)="goToUrl(3)">
+                                                <div class="blueDot" style="margin:2px;"></div>
+                                                <div> Active</div>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == false" class="col-sm-3 col-6 mt-1 ml-3 d-flex pointer">
+                                                <div class="blueDot" style="margin:2px;"></div>
+                                                <div> Active</div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3 row1 col-6  ml-3 ">Completed</div>
+                                            <div class="col-sm-2   row1 row33 numberr col-2"> <label>{{orderData.complete}}</label></div>
+                                            <div class="col-sm-4 col-4 activeChart1">
+                                                <apx-chart [series]="chartOptionCompleted.series" [chart]="chartOptionCompleted.chart" [legend]="chartOptionCompleted.legend" [labels]="chartOptionCompleted.labels" [yaxis]="chartOptionCompleted.yaxis" [colors]="chartOptionCompleted.colors" [dataLabels]="chartOptionCompleted.dataLabel"
+                                                    [xaxis]="chartOptionCompleted.xaxis" [stroke]="chartOptionCompleted.stroke" [grid]="chartOptionCompleted.grid" [responsive]="chartOptionCompleted.responsive">
+                                                </apx-chart>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == true" class="col-sm-3 col-6   ml-3 d-flex pointer" (click)="goToUrl(4)">
+                                                <div class="greenDot" style="margin:2px;"></div>
+                                                <div> Completed</div>
+                                            </div>
+                                            <div *ngIf="this.adminType.accessType.dashboard.write == false" class="col-sm-3 col-6   ml-3 d-flex pointer">
+                                                <div class="greenDot" style="margin:2px;"></div>
+                                                <div> Completed</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="card  cardClient mt-2">
+                            <div class="card-body">
+                                <div *ngIf="this.adminType.accessType.dashboard.write == true" class="tittlee" (click)="clientPage()">
+                                    Clients
+                                </div>
+                                <div *ngIf="this.adminType.accessType.dashboard.write == false" class="tittlee">
+                                    Clients
+                                </div>
+                                <div id="chart">
+                                    <div class="data " *ngIf="!loadingClients && loading ">
+
+                                    </div>
+                                    <apx-chart [series]="chartOptions1.series" [plotOptions]="chartOptions1.plotOptions" [dataLabels]="chartOptions1.dataLabels" [chart]="chartOptions1.chart" [legend]="chartOptions1.legend" [labels]="chartOptions1.labels" [stroke]="chartOptions1.stroke"
+                                        [colors]="chartOptions1.colors" [responsive]="chartOptions1.responsive">
+                                    </apx-chart>
+
+                                </div>
+                                <div class="chartt2 mt-1">
+                                    <div class="d-flex mt-5">
+                                        <div class="ml-3 clientRow">Active Clients</div>
+                                        <div class="clientRow clientWidth "><label>{{clientData.activeClient}}</label> </div>
+                                        <div class="  activeClient">
+                                            <apx-chart [series]="chartActiveClient.series" [chart]="chartActiveClient.chart" [legend]="chartActiveClient.legend" [labels]="chartActiveClient.labels" [yaxis]="chartActiveClient.yaxis" [colors]="chartActiveClient.colors" [dataLabels]="chartActiveClient.dataLabel"
+                                                [xaxis]="chartActiveClient.xaxis" [stroke]="chartActiveClient.stroke" [grid]="chartActiveClient.grid" [responsive]="chartActiveClient.responsive">
+                                            </apx-chart>
+                                        </div>
+
+                                        <div *ngIf="this.adminType.accessType.dashboard.write == true" class="ml-3 clientRow  ml-3 d-flex pointer" (click)="goToUrl1(1)">
+                                            <div class="yellowDot" style="margin:2px;"></div>
+                                            <div> Active Clients</div>
+                                        </div>
+                                        <div *ngIf="this.adminType.accessType.dashboard.write == false" class="ml-3 clientRow  ml-3 d-flex pointer">
+                                            <div class="yellowDot" style="margin:2px;"></div>
+                                            <div> Active Clients</div>
+                                        </div>
+
+                                    </div>
+                                    <div class="d-flex">
+                                        <div class=" ml-3 clientRow2">Inactive Clients</div>
+                                        <div class=" clientRow2 clientWidth"><label>{{clientData.inActiveClient}}</label></div>
+                                        <div class="activeClient">
+                                            <apx-chart [series]="chartInActiveClient.series" [chart]="chartInActiveClient.chart" [legend]="chartInActiveClient.legend" [labels]="chartInActiveClient.labels" [yaxis]="chartInActiveClient.yaxis" [colors]="chartInActiveClient.colors" [dataLabels]="chartInActiveClient.dataLabel"
+                                                [colors]="chartInActiveClient.colors" [xaxis]="chartInActiveClient.xaxis" [stroke]="chartInActiveClient.stroke" [grid]="chartInActiveClient.grid" [responsive]="chartInActiveClient.responsive">
+                                            </apx-chart>
+                                        </div>
+                                        <div *ngIf="this.adminType.accessType.dashboard.write == true" class="ml-3 clientRow  ml-3 d-flex pointer" (click)="goToUrl1(2)">
+                                            <div class="grayDot" style="margin:2px;"></div>
+                                            <div> Inactive Clients</div>
+                                        </div>
+                                        <div *ngIf="this.adminType.accessType.dashboard.write == false" class="ml-3 clientRow  ml-3 d-flex pointer">
+                                            <div class="grayDot" style="margin:2px;"></div>
+                                            <div> Inactive Clients</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-sm-12">
+                        <div class="card card3 mt-2">
+                            <div *ngIf="this.adminType.accessType.dashboard.write == true" class="tittlee" (click)="dpPage()">
+                                Delivery Partners
+                            </div>
+                            <div *ngIf="this.adminType.accessType.dashboard.write == false" class="tittlee">
+                                Delivery Partners
+                            </div>
+                            <div class="row p-2">
+                                <div class="col-sm-5 ">
+                                    <div class="ml-5">
+                                        <div class="data1 ml-5" *ngIf="!loadingdp && loading">
+                                            <!-- No Data -->
+                                        </div>
+                                        <apx-chart [plotOptions]="chartOptions2.plotOptions" [dataLabels]="chartOptions1.dataLabels" [series]="chartOptions2.series" [chart]="chartOptions2.chart" [legend]="chartOptions2.legend" [colors]="chartOptions2.colors" [labels]="chartOptions2.labels"
+                                            [stroke]="chartOptions2.stroke" [responsive]="chartOptions2.responsive">
+                                        </apx-chart>
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 mt-4 ">
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == true" class="  dp1Row ml-3 d-flex pointer" (click)="goToUrl2(1)">
+                                        <div class=" yellowDot" style="margin:2px;"></div>&nbsp;
+                                        <div>Online DP </div>
+                                    </div>
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == false" class="  dp1Row ml-3 d-flex pointer">
+                                        <div class=" yellowDot" style="margin:2px;"></div>&nbsp;
+                                        <div>Online DP </div>
+                                    </div>
+
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == true" class=" dp2Row ml-3 d-flex pointer" (click)="goToUrl2(2)">
+                                        <div class=" grayDot " style="margin:2px;"></div>&nbsp;
+                                        <div>Suspended </div>
+                                    </div>
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == false" class=" dp2Row ml-3 d-flex pointer">
+                                        <div class=" grayDot " style="margin:2px;"></div>&nbsp;
+                                        <div>Suspended </div>
+                                    </div>
+
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == true" class=" dp3Row ml-3 d-flex pointer" (click)="goToUrl2(3)">
+                                        <div class="redDot m-1  " style="margin:2px;"></div>&nbsp;
+                                        <div>Offline DP </div>
+                                    </div>
+                                    <div *ngIf="this.adminType.accessType.dashboard.write == false" class=" dp3Row ml-3 d-flex pointer">
+                                        <div class="redDot m-1  " style="margin:2px;"></div>&nbsp;
+                                        <div>Offline DP </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-5  chartt3 ">
+                                    <div class=" d-flex">
+
+                                        <div class=" dpRow1 ml-3">Online DP </div>
+                                        <div class=" ml-4 clientWidth "> <label>{{dpData.onlineDP}}</label></div>
+                                        <div class="ml-2">
+                                            <div class="dpChart">
+                                                <apx-chart [series]="chartOnlineDp.series" [chart]="chartOnlineDp.chart" [legend]="chartOnlineDp.legend" [labels]="chartOnlineDp.labels" [yaxis]="chartOnlineDp.yaxis" [colors]="chartOnlineDp.colors" [dataLabels]="chartOnlineDp.dataLabel" [xaxis]="chartOnlineDp.xaxis"
+                                                    [stroke]="chartOnlineDp.stroke" [grid]="chartOnlineDp.grid" [responsive]="chartOnlineDp.responsive">
+                                                </apx-chart>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="d-flex ">
+
+                                        <div class="dpRow2 ml-3 ">Suspended </div>
+                                        <div class=" ml-3 dpRow2 clientWidth "><label>{{dpData.suspendDp}}</label></div>
+                                        <div class=" ml-1 ">
+                                            <div class="dpChart1 ">
+                                                <apx-chart [series]="chartSuspendedDP.series " [chart]="chartSuspendedDP.chart " [legend]="chartSuspendedDP.legend " [labels]="chartSuspendedDP.labels " [yaxis]="chartSuspendedDP.yaxis " [colors]="chartSuspendedDP.colors
+                                            " [dataLabels]="chartSuspendedDP.dataLabel " [xaxis]="chartSuspendedDP.xaxis " [stroke]="chartSuspendedDP.stroke " [grid]="chartSuspendedDP.grid " [responsive]="chartSuspendedDP.responsive ">
+                                                </apx-chart>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="d-flex ">
+
+                                        <div class="dpRow2 ml-3 ">Offline DP </div>
+                                        <div class="ml-4 dpRow2 clientWidth "> <label>{{dpData.offlineDp}}</label></div>
+                                        <div class=" ml-2 ">
+                                            <div class="dpChart2 ">
+                                                <apx-chart [series]="chartOfflineDp.series " [chart]="chartOfflineDp.chart " [legend]="chartOfflineDp.legend " [labels]="chartOfflineDp.labels " [yaxis]="chartOfflineDp.yaxis " [colors]="chartOfflineDp.colors
+                                            " [dataLabels]="chartOfflineDp.dataLabel " [xaxis]="chartOfflineDp.xaxis " [stroke]="chartOfflineDp.stroke " [grid]="chartOfflineDp.grid " [responsive]="chartOfflineDp.responsive ">
+                                                </apx-chart>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

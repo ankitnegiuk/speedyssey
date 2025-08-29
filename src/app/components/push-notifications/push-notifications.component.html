@@ -1,0 +1,168 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="15"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>Push Notification</b></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7">
+                        <div class="card  card-height mt-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-10"></div>
+                                    <div class="col-sm-2">
+                                        <div class="calenderIcon" mat-raised-button (click)="picker.open()">
+                                            <i class="fa-regular fa-calendar "></i>
+                                            <input (dateChange)="onDateChange($event)" class="calenderHide" matInput [matDatepicker]="picker">
+                                            <mat-datepicker class="dateCalender" #picker></mat-datepicker>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="bottomDiv">
+                                    <form>
+
+
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <input [checked]="allCheck" (change)="onChangeValue($event,0)" type="checkbox"><span class="ml-2 textt">Send to all</span>
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input [checked]="dpCheck" (change)="onChangeValue($event, 1)" type="checkbox"><span class="ml-2 textt">Send to all DP</span>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input [checked]="endUserCheck" (change)="onChangeValue($event, 2)" type="checkbox"><span class="ml-2 textt">Send to End User</span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 mt-3">
+                                                <input (focus)="onFocus()" type="text" [(ngModel)]="title" name="title" class="form-control inputTextt" placeholder="Title">
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 mt-3">
+                                                <div class="form-control inputTextt">
+                                                    To: {{status}}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="card mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="topText ">
+                                                            Attention All Speedyssey Users!
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="innerText mt-1">
+                                                            <!-- {{description}} -->
+
+                                                            <textarea (blur)="onBlur()" (focus)="onFocus()" rows="10"  [(ngModel)]="description" name="description" title="text" class="inputText" (ngModelChange)="valueChangeCount(description)" placeholder="Write your message here" maxlength="800"></textarea>
+
+                                                        </div>
+
+                                                    </div>
+                                                    <div  class="row" (click)="onFocus()">
+                                                        <div class="imgg1 mt-3">
+                                                            <!-- <img class="imgg" src="assets/images/professional.jpg"> -->
+                                                            <input class="imgg" (change)="addImage($event)" type="file" accept="image/png, image/gif, image/jpeg" style="display: none" #selectFile>
+                                                            <div *ngIf="image" style="position: relative;">
+                                                                <img class="cross" (click)="removeImg()" src="assets/images/cross.png">
+                                                                <img class="imgg" [src]="image">
+                                                            </div>
+                                                        </div> &nbsp;&nbsp;
+                                                        <div class="imgg1 mt-3">
+                                                            <input type="file" (change)="addFile($event)" #attachement name="link" id="" style="display: none">
+
+                                                            <div class="file" *ngIf="file" style="position: relative;">
+                                                                <img class="cross" (click)="removefile()" src="assets/images/cross.png"> {{file1.name}}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ">
+                                                        <div class="d-flex mt-3">
+                                                            <div class="paperIcon" style="position: relative;">
+                                                                <i (click)="toggleEmojiPicker()" class="fa-solid fa-face-smile"></i>
+                                                                <emoji-mart class="emoji-mart" *ngIf="showEmojiPicker" (emojiSelect)="addEmoji($event)" title="Pick your emoji…"></emoji-mart>
+
+                                                            </div>
+                                                            <div class="paperIcon" (click)="attachement.click()"><i class="fa-solid fa-paperclip"></i>
+                                                            </div>
+                                                            <div class="paperIcon" (click)="selectFile.click()"><i class="fa-solid fa-image"></i></div>
+                                                            <div>
+                                                                <!-- <input [(ngModel)]="description" name="description" title="text" class="inputText" (ngModelChange)="valueChangeCount(description)" placeholder="Write your message here" maxlength="800"> -->
+                                                            </div>
+                                                            <div>
+                                                                <div class="ml-5 mt-2">
+                                                                    <label [hidden]="showEmojiPicker">{{countKey}}/{{totalCount}}</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div  *ngIf="adminType.accessType.pushNotification.write == true" class="col-sm-3 mt-3">
+                                                <button (click)="sendNotification()" class=" btnn saveButton">
+                                                Push Now
+                                            </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="card  card-height mt-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-2"></div>
+                                    <div class="col-sm-8">
+                                        <div class="historyTitle">History</div>
+                                    </div>
+                                    <div class="col-sm-2"></div>
+                                    <div>
+                                    </div>
+                                </div>
+                                <div class="row ">
+                                    <div class="col-sm-2"></div>
+                                    <div class="col-sm-8 historyDiv">
+                                        <div class="d-flex mt-1" *ngFor="let item of history">
+                                            <div class="historyTitle1 ml-1">{{item.date | date:'dd/MM/yyyy'}}</div>
+                                            <div class="historyTitle1 ml-2">{{item.title}}</div>
+                                        </div>
+                                        <div class="col-sm-2"></div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,322 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="0"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="tittle">
+                <div class="row mt-2">
+                    <div class="col-sm-1 mt-1 ">
+                        <div (click)="goback()" class="backbtn">
+                            <i class="fa-solid fa-angle-left"></i>
+                        </div>
+                    </div>
+                    <div class="col-sm-7 ">
+                        <h3><b style="margin-left:-10px;">Assign to Delivery Partner</b></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="row mt-2">
+                        <div class="col-sm-3">
+                            <div class="card sideclass mt-2">
+                                <div class="card-body">
+                                    <div class="orderTitle ml-3">
+                                        Order Numbers
+                                    </div>
+                                    <div class="label1 ml-3">Select Orders to assign</div>
+                                    <div class="card  dropdownn  mt-2">
+                                        <div *ngIf="btnType1 == 1" class="dropdown">
+                                            <label class=" ">
+                                               Batch Order Number 
+                                            </label>
+                                            <mat-select class="batchIcon" (selectionChange)="onBatchChange($event)" placeholder="Select Batch Order No">
+                                                <mat-option *ngFor="let item of batchOrder ; let i = index" [value]="item.batchOrderNo">
+                                                    {{item.batchOrderNo}}
+                                                </mat-option>
+                                            </mat-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="ml-2" *ngIf="!batchValue">
+                                        <input class="" [checked]="select" (change)="selectAll($event)" type="checkbox"><span class="selectt">Select All &nbsp;&nbsp;&nbsp;&nbsp;</span>
+                                    </div>
+
+                                    <div class="card mt-1 orderr" *ngFor="let item of selectedOrders ; let i = index">
+                                        <div class="">
+                                            <label> <input [disabled]="batchValue" #attachement [checked]="selectedOrderCheck" id="check" class="check" type="checkbox" (change)="checkValue($event, item.id , item.orderNo, item.batchOrderNo ,item.vehicleType)"> <span class="selectt">Order Number {{i+1}}</span></label>
+                                        </div>
+                                        <div class="orderNum ml-3">{{item.orderNo}}</div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="row mt-1">
+
+
+                                <div class="col-sm-3">
+                                    <div class="label" for="">Dp Status</div>
+                                    <mat-select class="form-control searchh" (selectionChange)="selectStatus($event.value)" [(ngModel)]="dpStatus" placeholder="Status">
+                                        <mat-option [value]="1">Online</mat-option>
+                                        <mat-option [value]="0">Offline</mat-option>
+                                    </mat-select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="label" for="">Vehicle Type</div>
+                                    <mat-select class="form-control searchh" (selectionChange)="selectVehicle($event.value)" [(ngModel)]="selVehicle" placeholder="Vehicle Type">
+                                        <mat-option *ngFor="let vehicle of vehicleArr" [value]="vehicle._id">{{vehicle.type}}</mat-option>
+                                    </mat-select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="label" for="">Delivery Partner</div>
+                                    <mat-select class="form-control searchh" placeholder="Delivery Partner" (selectionChange)="onDpChange($event)">
+                                        <mat-option *ngFor="let dp of approvedDp" [value]="{id:dp._id, dpName:dp.name}">{{dp.name}}</mat-option>
+                                    </mat-select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="btnn mt-4"  data-toggle="modal" data-target="#assignOrderModal">
+                                        <div type="submit">
+                                            Assign Orders
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-sm-6 ">
+                                    <div class="card1 mt-2" *ngFor="let item of selectedData ; let i = index">
+                                        <div class="mt-2">
+                                            <div class="card-body">
+                                                <div class="row  mt-2 mb-4">
+                                                    <div class='col-5'><b> Pickup Point</b></div>
+                                                    <div class='col-7'>
+                                                        <hr>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Enter street address</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.enterStreetAddress}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>House number</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.houseNo}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6 ">
+                                                        <label>Unit Number(Optional)</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.unitNo}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>City</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.city}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Postal Code</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.postalCode}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Item Name</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.itemName}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Province</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.province}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Name</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.firstName}} {{item.orderId.pickUp.lastName}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6 ">
+                                                        <label>Phone Number</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.countryCode}} {{item.orderId.pickUp.phone}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Sender email</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.senderEmail}}
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="card1 mt-2" *ngFor="let item of selectedData ; let i = index">
+                                        <div class="mt-2">
+                                            <div class="card-body">
+                                                <div class=" row mt-2 mb-4 ">
+
+                                                    <div class='col-5'><b>Delivery Point</b></div>
+                                                    <div class='col-7'>
+                                                        <hr>
+                                                    </div>
+
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Enter street address</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.enterStreetAddress}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>House Number</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.houseNo}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Unit Number(Optional)</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.unitNo}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>City</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.city}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Postal Code</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.postalCode}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Item Name</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.orderId.pickUp.itemName}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Province</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.province}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Name</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.firstName}} {{item.lastName}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Phone Number</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.countryCode}} {{item.phone}}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-sm-6">
+                                                        <label>Reciever email</label>
+                                                    </div>
+                                                    <div class="col-sm-6 anss">
+                                                        {{item.recieverEmail}}
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Assign Order Request Modal -->
+    <div class="modal fade" id="assignOrderModal" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="staticBackdropLabel">Assign Order Confirmation</h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <h5>Do you really want to Assign Order?</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btnn approveBtn" data-dismiss="modal"  (click)="assignOrders()">Assign Order</button>
+                    <button type="button" class="btnn backBtn" data-dismiss="modal">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End -->

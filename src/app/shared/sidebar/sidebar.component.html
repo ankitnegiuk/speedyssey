@@ -1,0 +1,146 @@
+<div class="sidebar-wrapper">
+    <div class="logo">
+        <a routerLink="/dashboard" class="simple-text logo-mini">
+            <div class="logo-image-small">
+
+            </div>
+        </a>
+
+    </div>
+    <ul class="nav">
+
+        <li [ngClass]="{'active': index == 0}">
+
+            <a routerLink="/dashboard">
+                <i class="fas fa-th-large"></i>
+                <p>Dashboard</p>
+            </a>
+        </li>
+
+        <li *ngIf="dpRegistration==1" [ngClass]="{'active': index == 1}">
+
+            <a routerLink="/registration/dpregistration">
+                <i class="fa-solid fa-user-check"></i>
+                <p>DP Registration</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 2}" *ngIf="dpOnboarding==1">
+
+            <a routerLink="/onboarding/dponboarding">
+                <i class="fa-solid fa-tablet-screen-button "></i>
+                <p>DP Onboarding</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 3}" *ngIf="dpStatus==1">
+
+            <a routerLink="/dpstatus">
+                <i class="fa-solid fa-user-group"></i>
+                <p>DP Status</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 4}" *ngIf="refund==1">
+
+            <a routerLink="/refund">
+                <i class="fa-solid fa-circle-arrow-down"></i>
+                <p>Returns</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 5}" *ngIf="corporateAccount==1">
+
+            <a routerLink="/corporate-account" (click)="openExcelDialog()">
+
+                <i class="fa-solid fa-face-smile"></i>
+                <p>Corporate Account</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 6}" *ngIf="dpCalender==1">
+
+            <a routerLink="/dpcalender">
+                <i class="fa-solid fa-calendar"></i>
+                <p>Dp Calendar</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 7}" *ngIf="payoutAppeal==1">
+
+            <a routerLink="/payoutappeal">
+                <i class="fas fa-wave-square"></i>
+                <p>Payout Appeal</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 8}" *ngIf="dpWallet==1">
+
+            <a routerLink="/dpWallet/driverwallet">
+                <i class="fa-solid fa-wallet"></i>
+                <p>DP Wallet</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 9}" *ngIf="pricingModel==1">
+
+            <a routerLink="/pricing">
+                <i class="fa-solid fa-user-group"></i>
+                <p>Pricing Model</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 10}" *ngIf="banners==1">
+
+            <a routerLink="/bannerlist">
+                <i class="fa-regular fa-file-lines"></i>
+                <p>Banners</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 11}" *ngIf="promotions==1">
+
+            <a routerLink="/promotionlist">
+                <i class="fa-solid fa-percent"></i>
+                <p>Promotions</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 12}" *ngIf="reviews==1">
+
+            <a routerLink="/review">
+                <i class="fa-regular fa-star"></i>
+                <p>Reviews</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 13}" *ngIf="guidelines==1">
+
+            <a routerLink="/guideline">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <p>Guidelines</p>
+            </a>
+        </li>
+
+        <li [ngClass]="{'active': index == 14}" *ngIf="support==1">
+            <a routerLink="/support">
+                <i class="fa-regular fa-comment"></i>
+                <p>Support</p>
+            </a>
+        </li>
+        <li [ngClass]="{'active': index == 15}" *ngIf="pushNotification==1">
+            <a routerLink="/notification">
+                <i class="fas fa-bell"></i>
+                <p>Push Notification</p>
+            </a>
+        </li>
+        <li>
+            <a (click)="logOut()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <p>Log Out</p>
+            </a>
+
+        </li>
+
+    </ul>
+</div>

@@ -1,0 +1,257 @@
+.input1 {
+    min-height: 38px;
+}
+
+.topheading {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card2 {
+    box-shadow: 0 6px 10px 0px rgb(207 33 33 / 82%) !important;
+}
+
+.imgg {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+}
+
+.expiry {
+    color: red;
+}
+
+.documentImage {
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.topheaderr {
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+}
+
+.btn2 {
+    border-top: 1px solid #ee832c;
+    border-bottom: 1px solid #ee832c;
+    border-left: 1px solid #ee832c;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background-color: white;
+    text-align: center;
+    padding-left: 15px;
+    color: #ee832c;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btnStyle {
+    padding: 0 10px 0 0;
+}
+
+.btn3 {
+    border: 1px solid #ee832c;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    padding-left: 15px;
+    color: #ee832c;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn4 {
+    border-top: 1px solid #ee832c;
+    border-bottom: 1px solid #ee832c;
+    border-right: 1px solid #ee832c;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: white;
+    text-align: center;
+    padding-left: 15px;
+    color: #ee832c;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.activebtn1 {
+    background-color: #ee832c;
+    color: white;
+    border-radius: 10px;
+}
+
+.vehicleimg {
+    height: 90px;
+    width: 120px;
+    border-radius: 15px;
+}
+
+.selectWeek {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.searchh {
+    border-radius: 10px !important;
+    margin-top: 5px;
+}
+
+.approved {
+    border: 1px solid #ee832c;
+    padding: 8px;
+    text-align: center;
+    color: #ee832c;
+    border-radius: 10px;
+}
+
+.rejected {
+    border: 1px solid red;
+    padding: 8px;
+    color: red;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.onhold {
+    border: 1px solid grey;
+    padding: 8px;
+    text-align: center;
+    color: grey;
+    border-radius: 10px;
+}
+
+textarea {
+    height: 100px;
+}
+
+ ::placeholder {
+    //font-style: italic;
+    font-size: 1em;
+    color: black;
+    //padding : 5px
+}
+
+.approveBtn {
+    border: 1px solid #2AC078;
+    background-color: white;
+    text-align: center;
+    border-radius: 10px;
+    color: #2AC078;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: none;
+    width: 70%;
+    outline: none;
+}
+
+.pendingBtn {
+    border: 1px solid #EE832C;
+    background-color: white;
+    text-align: center;
+    border-radius: 10px;
+    color: #EE832C;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: none;
+    width: 70%;
+    outline: none;
+}
+
+.rejectedBtn {
+    border: 1px solid #FF4747;
+    background-color: white;
+    text-align: center;
+    border-radius: 10px;
+    color: #FF4747;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: none;
+    width: 70%;
+    outline: none;
+}
+
+.approveButton {
+    display: flex;
+    justify-content: end;
+    .approve {
+        background: #05bf05;
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 20px;
+        border: 1px solid #05bf05;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+    .reject {
+        background: #ff0000;
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 20px;
+        border: 1px solid #ff0000;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+}
+
+input[type=radio] {
+    position: absolute;
+    visibility: hidden;
+    display: none;
+}
+
+.radio-group .veh_1_Label {
+    color: #05bf05;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid #05bf05;
+    border-radius: 10px;
+    padding: 10px 20px;
+    margin: 0 5px;
+    width: 150px;
+    text-align: center;
+}
+
+.radio-group .veh_2_Label {
+    color: red;
+    display: inline-block;
+    margin: 0 5px;
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid red;
+    border-radius: 10px;
+    padding: 10px 20px;
+    width: 150px;
+    text-align: center;
+}
+
+input[type=radio]:checked+.veh_1_Label {
+    color: #fff;
+    background: #05bf05;
+}
+
+input[type=radio]:checked+.veh_2_Label {
+    color: #fff;
+    background: red;
+}
+
+.radio-group {
+    display: flex;
+    justify-content: end;
+}
+
+.dropdown span i {
+    float: right !important;
+    margin-top: 5px;
+    margin-right: 5px;
+}

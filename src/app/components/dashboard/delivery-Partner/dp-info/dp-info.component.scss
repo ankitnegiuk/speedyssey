@@ -1,0 +1,201 @@
+.leftside {
+    border-right: 1px solid #f8f8f9;
+}
+
+.label {
+    font-size: 0.8571em;
+    margin-bottom: 5px;
+    color: #9A9A9A;
+}
+
+.documentImage {
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.addresss {
+    overflow: hidden;
+}
+
+.commentDate {
+    margin-top: -20px;
+    margin-left: 60px;
+    font-size: 12px;
+}
+
+.label1 {
+    font-size: 0.8571em;
+    margin-bottom: 5px;
+    color: black;
+}
+
+.topdiv {
+    margin-left: 25%;
+}
+
+.doctitle {
+    font-size: 12px;
+}
+
+.logoImg {
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+}
+
+.title2 {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.infoo {
+    font-size: 11px;
+}
+
+.closee {
+    cursor: pointer;
+    text-align: end;
+}
+
+.documentt {
+    padding: 5px;
+}
+
+.expiryDate {
+    font-size: 10px !important;
+}
+
+.btn2 {
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: grey;
+    margin-left: 20px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.commentsText {
+    color: grey;
+    font-size: 12px;
+}
+
+.btn3 {
+    background-color: white;
+    text-align: center;
+    cursor: pointer;
+    color: grey;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+}
+
+.btn4 {
+    background-color: white;
+    text-align: center;
+    cursor: pointer;
+    color: grey;
+    margin-left: 10px;
+    padding-left: 15px;
+    padding-right: 20px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+}
+
+.changeTab1 {
+    border-bottom: 2px solid #EE832C;
+    color: #EE832C;
+}
+
+.activebtn1 {
+    background-color: #ee832c;
+    color: white;
+}
+
+.btn5 {
+    border-top: 1px solid #ee832c;
+    border-bottom: 1px solid #ee832c;
+    border-left: 1px solid #ee832c;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    text-align: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn6 {
+    border-top: 1px solid #ee832c;
+    border-bottom: 1px solid #ee832c;
+    text-align: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn7 {
+    border-top: 1px solid #ee832c;
+    border-bottom: 1px solid #ee832c;
+    border-right: 1px solid #ee832c;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    text-align: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.titles {
+    font-weight: 600;
+}
+
+.commentImage {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+
+.datee {
+    height: 30px;
+    width: 30px;
+    background-color: rgba(238, 131, 44, 0.2);
+    color: #EE832C;
+    text-align: center;
+    border-radius: 50%;
+    margin-left: 15px;
+    padding: 5px;
+}
+
+.dateText {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.date1 {
+    color: #EE832C;
+    font-weight: 600;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: white;
+    /* color of the tracking area */
+}

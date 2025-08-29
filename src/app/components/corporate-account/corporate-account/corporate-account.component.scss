@@ -1,0 +1,121 @@
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.totalcost {
+    background-color: #f3e0cf;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: #745033;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.searchh {
+    border-radius: 10px !important;
+    margin-top: 5px;
+}
+
+.borderr {
+    border-right: 2px solid grey !important;
+}
+
+.activee {
+    color: #EE832C
+}
+
+.activee1 {
+    color: green;
+    cursor: pointer;
+}
+
+.location {
+    text-decoration: underline;
+}
+
+.distanceDiv {
+    border-radius: 5px;
+    padding: 7px;
+    cursor: pointer;
+    font-weight: bolder;
+    text-align: center;
+    background-color: white;
+    border: 1px solid gray;
+    color: #EE832C;
+}
+
+.mat-header-cell {
+    padding: 10px !important;
+}
+
+.mat-cell {
+    text-align: center;
+    color: #7d7d7d;
+    cursor: auto;
+    padding: 10px !important;
+}
+
+table {
+    width: 100%;
+}
+
+.mat-column-name2 {
+    border-left: 1px solid #918d8d;
+    min-height: 48px;
+}
+
+.modal-header {
+    border: none;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    border: none;
+    .approveBtn {
+        width: fit-content;
+        padding: 10px 25px;
+    }
+    .backBtn {
+        width: fit-content;
+        padding: 10px 25px;
+        background: #a3a3a3;
+    }
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    span {
+        font-size: 25px;
+    }
+}
+
+.close:focus {
+    outline: none;
+}
+
+.modal-content {
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+}
+
+.invoice {
+    display: flex;
+}

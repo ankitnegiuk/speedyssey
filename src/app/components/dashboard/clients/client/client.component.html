@@ -1,0 +1,139 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<div class="tittle">
+    <div class="row mt-2">
+        <div class="col-sm-1 col-2 mt-1 ">
+            <div (click)="goback()" class="backbtn">
+                <i class="fa-solid fa-angle-left"></i>
+            </div>
+        </div>
+        <div class="col-sm-8 topTitle col-8 mt-1">
+            <h3><b style="margin-left: -30px;">Clients</b></h3>
+        </div>
+    </div>
+</div>
+<div class="row mt-1 mb-4">
+    <div class="col-sm-2">
+        <div class="buttons" (click)="changeTab(1)" [ngClass]="{'activebtn' : clientType == 1  }">
+            <div class="d-flex justify-content-center ">
+                <div class="bigFont"> {{activelength}}</div>
+                <div class="label3 m-1">Active</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="buttons" class="buttons" (click)="changeTab(0)" [ngClass]="{'activebtn' : clientType == 0 }">
+            <div class="d-flex justify-content-center">
+                <div class="bigFont"> {{inActivelength}}</div>
+                <div class="label3 m-1">Inactive</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-2"></div>
+
+    <div class="col-sm-2">
+        <div>
+            <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div>
+            <input matInput class="form-control datePicker" [(ngModel)]="dateRange" (ngModelChange)="dateSearchFilter(dateRange)" [owlDateTime]="dt1" [selectMode]="'range'" [owlDateTimeTrigger]="dt1" placeholder="Select range to filter">
+            <owl-date-time [pickerType]="'calendar'" #dt1></owl-date-time>
+            <i *ngIf="dateRange" class="fa-solid fa-xmark closeIcon" (click)="resetDateFilter();"></i>
+        </div>
+    </div>
+
+
+    <div class="col-sm-1">
+
+        <div [matMenuTriggerFor]="filter1" class="filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <div class="d-flex  justify-content-center">
+                <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+            </div>
+        </div>
+
+        <mat-menu #filter1="matMenu">
+            <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+            <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">User</button>
+            <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">User Id</button>
+            <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Completed Orders</button>
+
+        </mat-menu>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12 mt-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table mat-table [dataSource]="dataSource">
+
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                No data found.
+                            </td>
+                        </tr>
+
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef> User </th>
+                            <td mat-cell *matCellDef="let element">
+                                <div (click)="userProfile(element._id)" style="cursor: pointer;">
+                                    <img *ngIf="!element.profilePicture" class="table-img" src='assets/images/profile1.png' />
+                                    <img *ngIf="element.profilePicture" class="table-img" src='{{imageUrl + element.profilePicture}}' /> {{element.name}}
+                                    <div *ngIf="clientType == 0 && element?.status === 3" class="deletedClass">Account Deleted</div>
+                                </div>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="customerNo">
+                            <th mat-header-cell *matHeaderCellDef>
+                                <div class="ml-2">User Id </div>
+                            </th>
+
+                            <td mat-cell *matCellDef="let element" (click)="userProfile(element._id)"> {{element.customerNo}} </td>
+
+                        </ng-container>
+
+                        <!-- Weight Column -->
+                        <ng-container matColumnDef="registrationDate">
+                            <th mat-header-cell *matHeaderCellDef> Registered Date</th>
+                            <td mat-cell *matCellDef="let element" (click)="userProfile(element._id)"> {{element.createdAt | date:'dd.MM.yyyy'}} </td>
+                        </ng-container>
+
+                        <!-- Symbol Column -->
+                        <ng-container matColumnDef="lastTransactionDate">
+                            <th mat-header-cell *matHeaderCellDef>Date of last transaction </th>
+                            <td mat-cell *matCellDef="let element" (click)="userProfile(element._id)"> {{element.lastTransaction | date:'dd.MM.yyyy'}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="completedOrder">
+                            <th mat-header-cell *matHeaderCellDef> Completed Orders </th>
+                            <td mat-cell *matCellDef="let element" (click)="userProfile(element._id)"> {{element.completedOrders}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef> Action </th>
+                            <td mat-cell *matCellDef="let element">
+                                <button (click)="suspend(element._id,1)" *ngIf="element.suspend != 1" class=" btnn">Suspend</button>
+                                <button (click)="suspend(element._id,2)" *ngIf="element.suspend == 1" class=" btnn">Unsuspend</button>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+                        </tr>
+
+                    </table>
+
+                </div>
+                <div>
+                    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                    </mat-paginator>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,202 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="3"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-4 mt-1 topTitle ">
+                            <h3><b>Delivery Partners Status</b>
+                            </h3>
+                        </div>
+                        <div class="col-sm-2">
+
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-4"></div>
+                                <div class="col-sm-5">
+                                    <div>
+                                        <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-3">
+                                    <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <div class="d-flex  justify-content-center">
+                                            <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                        </div>
+                                    </div>
+
+                                    <mat-menu #filter1="matMenu">
+                                        <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+                                        <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">Dp Number</button>
+                                        <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">Name</button>
+                                        <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Email </button>
+                                        <button [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(4)">Phone</button>
+
+                                    </mat-menu>
+                                </div>
+
+                                <input style="display: none;" (dateInput)="changeDate($event.value)" class="calenderHide" matInput [matDatepicker]="picker">
+                                <mat-datepicker class="dateCalender" #picker></mat-datepicker>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 mt-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table mat-table [dataSource]="dataSource  ">
+
+                                        <tr class="mat-row" *matNoDataRow>
+                                            <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
+                                                No data found.
+                                            </td>
+                                        </tr>
+
+                                        <ng-container matColumnDef="dpNumber">
+                                            <th mat-header-cell *matHeaderCellDef>
+                                                <div class="ml-3">DP Number</div>
+                                            </th>
+                                            <td mat-cell *matCellDef="let element" (click)="element.expiry == 'true'? dpInfo(element._id):dpdashboard(element._id)">
+                                                <span class="ml-3"> {{element.dpNumber}}</span> <br>
+                                                <i *ngIf="element.expiry == 'true'" class=" ml-3 fa-solid fa-circle-exclamation expired">
+                                                 </i>
+                                                <span *ngIf="element.expiry == 'true'" class="ml-1" style="color: red; font-size: 12px; ">Expired</span>
+                                            </td>
+
+
+
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="fullName">
+                                            <th mat-header-cell *matHeaderCellDef> Name </th>
+                                            <td (click)="dpdashboard(element._id)" mat-cell *matCellDef="let element">
+                                                {{element.name}} </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="email">
+                                            <th mat-header-cell *matHeaderCellDef> Email </th>
+                                            <td (click)="dpdashboard(element._id)" mat-cell *matCellDef="let element">
+                                                {{element.email}} <br>
+
+                                            </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="contactNumber">
+                                            <th mat-header-cell *matHeaderCellDef> Phone </th>
+                                            <td (click)="dpdashboard(element._id)" mat-cell *matCellDef="let element">
+                                                {{element.phone}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="country">
+                                            <th mat-header-cell *matHeaderCellDef> Country</th>
+                                            <td (click)="dpdashboard(element._id)" mat-cell *matCellDef="let element">
+                                                {{element.country}} </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="city">
+                                            <th mat-header-cell *matHeaderCellDef> City</th>
+                                            <td (click)="dpdashboard(element._id)" mat-cell *matCellDef="let element"> {{element.city}}
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="wallet">
+                                            <th mat-header-cell *matHeaderCellDef> Wallet</th>
+                                            <td mat-cell *matCellDef="let element" (click)="dpdashboard(element._id)"> {{element.walletNumber}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="status">
+
+                                            <th mat-header-cell *matHeaderCellDef> Status </th>
+
+                                            <td mat-cell *matCellDef="let element">
+                                                <div *ngIf="element.status == 1" class="onlineactive" style="cursor:pointer" mat-icon-button [matMenuTriggerFor]="menu">
+                                                    Online</div>
+                                                <mat-menu style="cursor:pointer" #menu="matMenu">
+                                                    <div mat-menu-item>
+                                                        <span *ngIf="element?.suspendStatus == 0" (click)="onSuspendDriver(element._id)">Suspend</span>
+                                                        <span *ngIf="element?.suspendStatus == 1" (click)="endSuspendDriver(element._id)">End Suspension</span>
+                                                    </div>
+                                                    <div mat-menu-item>
+
+                                                        <span>Chat</span>
+                                                    </div>
+
+                                                </mat-menu>
+                                                <div *ngIf="element.status == 0" class="offlineactive" style="cursor:pointer" mat-icon-button [matMenuTriggerFor]="menu">
+                                                    Offline
+                                                </div>
+                                                <mat-menu style="cursor:pointer" #menu="matMenu">
+                                                    <div mat-menu-item>
+
+                                                        <span (click)="onSuspendDriver(element._id)">Suspended</span>
+                                                    </div>
+                                                    <div mat-menu-item>
+
+                                                        <span>Chat</span>
+                                                    </div>
+
+                                                </mat-menu>
+                                                <div *ngIf="element.status == 2" class="suspendedactive" style="cursor:pointer" mat-icon-button [matMenuTriggerFor]="menu">
+                                                    Suspended
+                                                </div>
+                                                <mat-menu style="cursor:pointer" #menu="matMenu">
+                                                    <div mat-menu-item>
+
+                                                        <span (click)="onSuspendDriver(element._id)">Suspended</span>
+                                                    </div>
+                                                    <div mat-menu-item>
+
+                                                        <span>Chat</span>
+                                                    </div>
+
+                                                </mat-menu>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container class="trackk" matColumnDef="track">
+                                            <th mat-header-cell *matHeaderCellDef> Track </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div style="cursor:pointer" class="trackk" mat-icon-button (click)="openGeoLocation(element.geoPosition)">
+                                                    Track
+                                                </div>
+
+                                            </td>
+                                        </ng-container>
+
+
+                                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                        <tr mat-row style="cursor: pointer;" *matRowDef="let row; columns: displayedColumns;">
+                                        </tr>
+
+                                    </table>
+                                </div>
+                                <div>
+
+                                    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                                    </mat-paginator>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

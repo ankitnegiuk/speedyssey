@@ -1,0 +1,41 @@
+.center {
+    text-align: center;
+}
+
+.image1 {
+    border-radius: 50%;
+    height: 130px;
+    width: 130px;
+}
+
+.calenderIcon {
+    padding: 9px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: rgba(238, 131, 44, 0.22);
+    color: #C16417;
+    width: 194px;
+}
+
+.activee11 {
+    border: 2px solid #EE832C;
+}
+
+.card {
+    border: 1px solid white;
+}
+
+.calenderHide {
+    border: none;
+    height: 0px;
+    width: 0px;
+}
+
+.cardd1 {
+    border-radius: 10px;
+}
+
+::ng-deep .mat-datepicker-popup {
+    right: 2%px !important;
+    top: 10% !important;
+}

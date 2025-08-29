@@ -1,0 +1,150 @@
+.top-heading {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.imgg {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    text-align: center;
+    background-color: white;
+}
+
+.namee {
+    font-weight: 600;
+}
+
+.imgDiv {
+    text-align: center;
+    object-fit: contain;
+}
+
+.nameDiv {
+    font-size: 16px;
+    margin-left: -30px;
+}
+
+.datee {
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: -1px;
+}
+
+.dummyText {
+    font-size: 14px;
+}
+
+.imggLogo {
+    background-color: #EE832C;
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+}
+
+.cardd1 {
+    //  height: 800px;
+    overflow-y: scroll;
+    //  background-color: u;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: white;
+    /* color of the tracking area */
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: yellow;
+    /* color of the scroll thumb */
+    // border-radius: 1px;   
+    border-radius: 10px;
+    /* roundness of the scroll thumb */
+    /* border: 1px solid #000066;  */
+    /* creates padding around scroll thumb */
+}
+
+.cancelBtn {
+    border-radius: 10px;
+    text-align: center;
+    padding: 7px;
+    color: #EE832C;
+    border: 1px solid grey;
+    cursor: pointer;
+}
+
+.amount {
+    text-align: center;
+    box-shadow: 0px 0px 6px 0px grey;
+}
+
+.telephonee {
+    box-shadow: 0px 0px 6px 0px grey;
+}
+
+.amountVal {
+    font-size: 22px;
+    color: aqua;
+    margin-top: -10px;
+}
+
+.calValue {
+    margin-top: -10px;
+    //margin-left: -20px;
+}
+
+.telTitle {
+    margin-top: -10px;
+    margin-left: 10px;
+}
+
+.chequingVal {
+    margin-top: -20px;
+    margin-left: 10px;
+    font-size: 22px;
+    color: chartreuse
+}
+
+.chequing {
+    box-shadow: 0px 0px 6px 0px grey;
+}
+
+.totalCad {
+    box-shadow: 0px 0px 6px 0px grey;
+    background-color: #f8f8f9;
+}
+
+.totalTitle {
+    font-size: 14px;
+    margin-left: 10px
+}
+
+.para {
+    line-height: 26px;
+}
+
+.imgDiv {
+    height: 100px;
+    width: 100px;
+}
+
+.cross {
+    position: absolute;
+    height: 20px;
+    right: -6px;
+    top: -7px;
+}
+
+.imgg1 {
+    height: 90px;
+    width: 120px;
+    border-radius: 10px;
+}
+
+.paperIcon {
+    margin-left: 35px;
+    cursor: pointer;
+}

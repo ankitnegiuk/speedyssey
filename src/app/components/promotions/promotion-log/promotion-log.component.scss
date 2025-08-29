@@ -1,0 +1,65 @@
+table {
+    width: 100%;
+}
+
+.mat-header-cell {
+    text-align: left !important;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 8px;
+    color: #000000
+}
+
+.mat-cell {
+    text-align: left !important;
+    color: #7d7d7d;
+    padding: 8px 0px 5px 5px !important;
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    font-weight: 600;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.searchh {
+    //border: 1px solid  coral;
+    border-radius: 10px !important;
+    margin-top: 5px;
+    // text-align: center;
+}
+
+.editt {
+    background-color: white;
+    border-radius: 10px;
+    padding: 5px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    margin-top: 8px;
+    text-align: center;
+    border: 1px solid #ced4da;
+}
+
+.deletee {
+    background-color: white;
+    border-radius: 10px;
+    padding: 5px;
+    font-weight: 400;
+    cursor: pointer;
+    color: red;
+    margin-top: 8px;
+    text-align: center;
+    border: 1px solid #ced4da;
+}

@@ -1,0 +1,27 @@
+<div class="close" (click)="close()">
+    <div class="" [mat-dialog-close]=true><i class="fa-solid fa-xmark"></i></div>
+</div>
+<div class="p-3">
+    <div class=" formsign">
+        <h4><b>Verify Your Email</b></h4>
+    </div>
+    <div class="label">
+        Verification code sent to your email
+    </div>
+
+    <div class="otp">
+        <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="{length:4}"></ng-otp-input>
+    </div>
+
+    <p class="label mt-1 ">
+        Didn’t receive code?
+        <a style="color:#FF4062" class="pointer" (click)="reSendOtp()">Resend OTP</a>
+    </p>
+    <div class="btnn">
+        <div class="bttn" (click)="openDialog()">
+            Verify
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,172 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="7"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-1 col-2 mt-1 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div class="col-sm-11 topTitle col-8 mt-1">
+                            <h3>
+                                <b> Payout Appeal</b>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-1">
+
+                    </div>
+                    <div class="col-sm-8 top-heading">
+                        {{data.startDate | date: 'MMM dd, yyy'}} - {{data.endDate | date: 'MMM dd, yyy'}}
+                    </div>
+
+                    <div class="col-sm-3 ">
+                        <div *ngIf="adminData.accessType.payoutAppeal.write == true && data.status == 0"
+                            (click)="confirmComplete()">
+                            <div class="btnn" *ngIf="data.status == 0"> Mark as Completed</div>
+                        </div>
+                        <div *ngIf="data.status == 1" style="color: green ;"> Completed</div>
+
+                    </div>
+                </div>
+
+                <div class="card cardd1 mt-4">
+                    <div class="col-sm-12">
+                        <div class="card-body" *ngFor="let item of messages">
+                            <div class="row mt-2">
+                                <div class="col-sm-2 col-5 mt-1 imgDiv">
+
+
+
+                                    <!-- <img *ngIf="!item.dp.profilePicture " class="imgg" src='assets/images/profile1.png' /> -->
+                                    <img *ngIf="item.dp" class="imgg" src='{{imageUrl + item.dp.profilePicture}}' />
+                                    <img *ngIf="item.admin" class="imgg imggLogo" src="assets/images/logo.png" />
+
+
+                                </div>
+                                <div class="col-sm-3 col-7 nameDiv mt-1">
+                                    <div *ngIf="item.dp" class="namee mt-3">
+                                        {{item.dp.name}}
+                                    </div>
+                                    <div class="namee mt-3" *ngIf="item.admin">
+                                        {{item.admin.firstName}} {{item.admin.lastName}}
+                                    </div>
+
+                                    <div>
+                                        <label class="datee">{{item.createdAt | date:'MMM dd yyy | hh:mm a'}}</label>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row mt-2">
+
+                                <div class="col-sm-12" style="margin-left: 8px;">
+                                    <label class="dummyText ml-4 mt-1">
+                                        {{item.message}}
+
+
+
+                                    </label>
+
+                                </div>
+                                <div class="ml-5 mt-1" *ngIf="item.images">
+                                    <img src="{{imageUrl + item.images}}" class="imgDiv">
+                                </div>
+
+                            </div>
+                            <div class="row mt-3 ">
+                            </div>
+
+                            <div class="col-sm-12">
+                                <hr>
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div *ngIf="adminData.accessType.payoutAppeal.write == true && data.status == 0" class="card mt-4">
+                    <div class="col-sm-12">
+                        <div class="card-body">
+                            <div class="row mt-2">
+                                <div class="col-sm-2 col-5 mt-1 imgDiv">
+
+                                    <img src="assets/images/logo.png" class="imggLogo">
+
+                                </div>
+                                <div class="col-sm-3 col-7 nameDiv mt-1">
+                                    <div class="namee mt-4">
+                                        Speedyssey Admin
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <form #message="ngForm" (ngSubmit)="onSubmit(message.value)">
+
+                                <div class="row mt-2">
+                                    <div class="col-sm-12" style="margin-left: 8px;">
+                                        <label class="dummyText ml-4">
+                                            <textarea style="outline:none; border:none;" ngModel
+                                                placeholder="Enter Text Here" class="para" name="message" rows="4"
+                                                cols="130"></textarea>
+                                        </label>
+                                    </div>
+
+                                    <div class="imgg1 mt-2 ml-5">
+                                        <!-- <img class="imgg" src="assets/images/professional.jpg"> -->
+                                        <input class="imgg" (change)="addImage($event)" type="file"
+                                            accept="image/png, image/gif, image/jpeg" style="display: none" #selectFile>
+                                        <div *ngIf="image" style="position: relative;">
+                                            <img class="cross" (click)="removeImg()" src="assets/images/cross.png">
+                                            <img class="imgg1" [src]="image">
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                                <div class="row mt-5">
+                                    <div class="col-sm-8 ">
+                                        <div class="d-flex">
+
+                                            <div class="paperIcon" (click)="selectFile.click()"><i
+                                                    class="fa-solid fa-image"></i></div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2 col-6">
+                                        <div class="cancelBtn" (click)="clearForm()">
+                                            Cancel
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2  col-6">
+                                        <button type="submit" class="btnn">
+                                            Send
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

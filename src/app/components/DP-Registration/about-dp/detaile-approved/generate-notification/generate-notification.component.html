@@ -1,0 +1,54 @@
+<div class="close" mat-dialog-close>
+    <p>x</p>
+</div>
+<div class="p-2 mt-4">
+    <div>
+        <h4><b>Generate Notification</b></h4>
+    </div>
+    <form #formdata="ngForm" (ngSubmit)="generateNotification2(formdata.value)">
+        <div class="dropdown">
+            <label>Email Type</label>
+
+            <div class=" form-control searchh">{{emailType}}</div>
+
+        </div>
+
+        <div>
+            <label>Select User</label>
+
+            <div class="form-control searchh">{{userName}}</div>
+        </div>
+
+        <div>
+            <label>Email</label>
+
+            <div class="form-control searchh">{{email}}</div>
+        </div>
+
+        <div>
+            <label>Message</label>
+            <textarea ngModel [(ngModel)]="message" [innerHTML]="message" class="form-control searchh" id="" name="message" rows="4" cols="50">
+                </textarea>
+        </div>
+
+        <div>
+            <label>DP Number</label>
+
+            <div class="form-control searchh">{{dpNumber}}</div>
+        </div>
+
+        <div>
+            <label>Temporary Password</label>
+            <div class=" form-control searchh">{{password}}</div>
+        </div>
+
+
+        <div class="mt-4">
+            <button mat-dialog-close class="btnn" type="submit">
+                Send email & Notification
+            </button>
+        </div>
+
+    </form>
+
+</div>

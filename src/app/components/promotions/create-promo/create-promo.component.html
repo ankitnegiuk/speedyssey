@@ -1,0 +1,116 @@
+<div class="close" (click)="closeDialog()">
+    <i class="fa-solid fa-xmark"></i></div>
+
+<div class="p-3 mt-2">
+
+    <div class="headingg">
+        Generate login details
+    </div>
+    <form *ngIf="!data" #formdata="ngForm" (ngSubmit)="createPromo(formdata.value)">
+        <div class="row mt-3">
+
+            <div class="col-sm-6 mt-3">
+                <label>Promo Code</label>
+                <input ngModel name="promoCode" type="text" class="form-control input1" placeholder="SPEEDYSSEY1">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Minimum Spend CAD</label>
+                <input ngModel name="spendCad" type="text" class="form-control input1" placeholder="100">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mt-3">
+                <label>Promo Period</label>
+                <input ngModel name="startTime" type="datetime-local" class="form-control input1">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Promo Period</label>
+                <input ngModel name="endTime" type="datetime-local" class="form-control input1">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mt-3">
+                <label>Value</label>
+                <input ngModel name="value" type="text" class="form-control input1" placeholder="$Value">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Quantity</label>
+                <input ngModel name="quantity" type="text" class="form-control input1" placeholder="100">
+            </div>
+        </div>
+        <div class=" row mt-4">
+            <div class="d-flex">
+                <div class="ml-2"> <input ngModel name="singleUse" type="checkbox"> </div>
+                <div><label> Single Use Promo</label></div>
+            </div>
+
+        </div>
+        <div class="row btnSave mt-4">
+            <div class="col-sm-4">
+
+            </div>
+            <button type="submit" class="savebtn col-sm-4">
+            Create Promo
+            </button>
+            <div class="col-sm-4">
+
+            </div>
+        </div>
+        
+
+    </form>
+    <form *ngIf="data" #formdata="ngForm" (ngSubmit)="editPromo(formdata.value)">
+        <div class="row mt-3">
+
+            <div class="col-sm-6 mt-3">
+                <label>Promo Code</label>
+                <input ngModel name="promoCode" [(ngModel)]="data.promoCode" type="text" class="form-control input1" placeholder="SPEEDYSSEY1">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Minimum Spend CAD</label>
+                <input ngModel name="spendCad"  [(ngModel)]="data.spendCad" type="text" class="form-control input1" placeholder="100">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mt-3">
+                <label>Promo Period</label>
+                <input ngModel name="startTime"  [(ngModel)]="data.startTime" type="datetime-local" class="form-control input1">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Promo Period</label>
+                <input ngModel name="endTime"  [(ngModel)]="data.endTime" type="datetime-local" class="form-control input1">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mt-3">
+                <label>Value</label>
+                <input ngModel name="value" [(ngModel)]="data.value" type="text" class="form-control input1" placeholder="$Value">
+            </div>
+            <div class="col-sm-6 mt-3">
+                <label>Quantity</label>
+                <input ngModel name="quantity" [(ngModel)]="data.quantity" type="text" class="form-control input1" placeholder="100">
+            </div>
+        </div>
+        <div class=" row mt-4">
+            <div class="d-flex">
+                <div class="ml-2"> <input ngModel name="singleUse" type="checkbox"> </div>
+                <div><label> Single Use Promo</label></div>
+            </div>
+
+        </div>
+        <div class="row btnSave mt-4">
+            <div class="col-sm-4">
+
+            </div>
+            <button type="submit" class="savebtn col-sm-4">
+            Edit Promo
+            </button>
+            <div class="col-sm-4">
+
+            </div>
+        </div>
+        
+
+    </form>
+
+</div>

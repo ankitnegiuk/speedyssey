@@ -1,0 +1,171 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="11"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>Promotion</b></h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-10 col-6">
+
+                        </div>
+                        <div class="col-sm-2 col-6">
+                            <div (click)="createPromo()" class="btnn">
+                                <div>Create Pro + </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3 mt-1">
+                        <div class="buttons" (click)="changeTab(1)" [ngClass]="{'activebtn' : btnType == 1  }">
+                            <div class="">
+                                <span> {{promoCount}} </span> Promotion List
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 mt-1">
+                        <div class="buttons" class="buttons" (click)="changeTab(2)" [ngClass]="{'activebtn' : btnType == 2  }">
+                            <div class="">
+                                <span> {{logsCount}} </span> Promotion Logs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-6 col-6 mt-3">
+                                <div class="dropdown">
+                                    <div class=" form-control searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Percentage <span><i style="font-size: 14px;"
+                                class="fa-solid fa-chevron-down "></i></span>
+                                    </div>
+                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                        <a class="dropdown-item">10</a>
+                                        <a class="dropdown-item">20</a>
+                                        <a class="dropdown-item">30 </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-6 mt-3">
+                                <div>
+                                    <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue" (search)="searchClose($event)" type="search" class="form-control searchh_icon" placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-sm-1">
+
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-3 col-6 mt-3 ">
+
+                            </div>
+
+                            <div class="col-sm-3 col-6 mt-3">
+
+                            </div>
+                            <div class="col-sm-3 col-6 mt-3"></div>
+
+                            <div class="col-sm-3 col-6 mt-3">
+                                <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <div class="d-flex  justify-content-center">
+                                        <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                    </div>
+                                </div>
+
+                                <mat-menu #filter1="matMenu">
+                                    <button [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(0)">All</button>
+                                    <button [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(1)">Buyer</button>
+                                    <button [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(2)">Email</button>
+                                    <button [ngStyle]="name == 3 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} " mat-menu-item (click)="filter(3)">Promo Code</button>
+
+                                </mat-menu>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 mt-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive" *ngIf="data.length">
+                                    <table mat-table [dataSource]="dataSource">
+
+                                        <ng-container matColumnDef="image">
+                                            <th mat-header-cell *matHeaderCellDef>Buyer</th>
+                                            <td mat-cell *matCellDef="let element">
+
+                                                <div class="d-flex">
+                                                    <img class="table-img" [src]=[element.image] />
+                                                    <div class="ml-3">
+                                                        <div style="color:black ;">{{element.buyerName}} </div>
+                                                        <div class="label">{{element.buyerEmail}}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </ng-container>
+
+
+                                        <ng-container matColumnDef="promoCode">
+                                            <th mat-header-cell *matHeaderCellDef> Promo Code</th>
+                                            <td mat-cell *matCellDef="let element"> {{element.promoCode}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="dateAvailable">
+                                            <th mat-header-cell *matHeaderCellDef> Date Availed</th>
+                                            <td mat-cell *matCellDef="let element"> {{element.dateAvailable}} </td>
+                                        </ng-container>
+
+
+
+
+                                        <tr mat-header-row *matHeaderRowDef="displayedColumns1"></tr>
+                                        <tr mat-row style="cursor: pointer;" *matRowDef="let row; columns: displayedColumns1;">
+                                        </tr>
+
+                                    </table>
+                                </div>
+                                <div [hidden]="!data.length">
+                                    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]" showFirstLastButtons aria-label="Select page of periodic elements">
+                                    </mat-paginator>
+                                    <div *ngIf=" loading &&  dataSource.data.length === 0" class="text-center">
+                                        No Records Found!
+                                    </div>
+                                </div>
+
+                                <div *ngIf="loading && !data.length" class="text-center">
+                                    No Data Found
+                                </div>
+                                <div *ngIf="!data.length" class="text-center">
+                                    No Data Found
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

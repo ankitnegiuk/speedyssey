@@ -1,0 +1,271 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="13"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+
+                        <div class="col-sm-7 mt-1 topTitle ">
+                            <h3><b>Guidelines</b></h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card mt-4">
+
+                    <div class="card-body">
+                        <div class="row ">
+                            <div class="col-sm-3 mt-3">
+
+                                <select class="form-control searchh " (change)="selectOptions($event)">
+                                        
+                                        <option value="1"><b>Term & Conditions</b></option>
+                                        <option value="2">
+                                           <b> Privacy Policy</b>
+                                        </option>
+                                        <option value="3">
+                                            <b>FAQ</b>
+                                        </option>
+                                    </select>
+                            </div>
+                            <div *ngIf="selectType == 3" class="col-sm-6 mt-4">
+                                <div class="d-flex mt-2">
+                                    <div class="ml-3 faqType">
+                                        <input type="checkbox" [checked]="general" (change)="selectFaqType($event , 'general')" class="mr-2 ml-1"> Genearal
+                                    </div>
+                                    <div class="ml-3 faqType">
+                                        <input type="checkbox" [checked]="user" (change)="selectFaqType($event , 'user')" class="mr-2 ml-1"> User
+                                    </div>
+                                    <div class="ml-3 faqType">
+                                        <input type="checkbox" [checked]="dp" (change)="selectFaqType($event , 'dp')" class="mr-2 ml-1"> Dp
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="selectType == 1">
+                            <form #formdata="ngForm" (ngSubmit)="updateGuideline(formdata.value)">
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <div class="card mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="card-body carddd">
+                                                    <div class="row">
+                                                        <div style="font-size: 16px;">Attention All</div>
+                                                    </div>
+                                                    <div class="row mt-2">
+
+                                                        <textarea style="outline:none; border:none;" id="w3review" class="para" [(ngModel)]="description" name="description" rows="4" cols="100"></textarea>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 sideDiv">
+                                        <div class="row">
+                                            <div class="col-sm-12 datee">
+                                                September 12, 2021
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label style="font-size:14px; margin-left: 10px;" class="mt-2">Update Logs</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="termDate">{{updatedAt | date:'dd/MM/yyyy'}}</div>
+                                                <div class="mt-1 termTitle">Term & Conditons - Updated!</div>
+                                                <hr>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="termDate">{{updateLogFAQ | date:'dd/MM/yyyy'}}</div>
+                                                <div class="mt-1 termTitle">FAQ </div>
+                                                <hr>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div *ngIf="adminType.accessType.guidelines.write == true" class="col-sm-2  col-6 mb-4">
+                                        <button type="submit" class="btnn">
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+                        <div *ngIf="selectType == 2">
+                            <form #formdata="ngForm" (ngSubmit)="updateGuideline(formdata.value)">
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <div class="card mt-3">
+                                            <div class="col-sm-12">
+                                                <div class="card-body carddd">
+                                                    <div class="row">
+                                                        <div style="font-size: 16px;">Attention All</div>
+                                                    </div>
+                                                    <div class="row mt-2">
+
+                                                        <textarea style="outline:none; border:none;" class="border" id="w3review" class="para" [(ngModel)]="description" name="description" rows="4" cols="100"></textarea>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 sideDiv">
+                                        <div class="row">
+                                            <div class="col-sm-12 datee">
+                                                September 12, 2021
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label style="font-size:14px; margin-left: 10px;" class="mt-2">Update Logs</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="termDate">{{updatedAt | date:'dd/MM/yyyy'}}</div>
+                                                <div class="mt-1 termTitle">Term & Conditons - Updated!</div>
+                                                <hr>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="termDate">{{updateLogFAQ | date:'dd/MM/yyyy'}}</div>
+                                                <div class="mt-1 termTitle">FAQ </div>
+                                                <hr>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div *ngIf="adminType.accessType.guidelines.write == true" class="col-sm-2  col-6 mb-4">
+                                        <button type="submit" class="btnn">
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+
+                        <div>
+                            <div *ngIf="selectType == 3" class="row">
+
+                                <div class="col-sm-8">
+
+                                    <!-- <form> -->
+
+                                    <div class="card mt-3">
+
+                                        <div class="col-sm-12">
+
+                                            <div *ngIf="adminType.accessType.guidelines.write == true" class="plus" (click)="openDialog()">
+                                                <i class="fa fa-plus" aria-hidden="true"></i>
+                                            </div>
+
+                                            <div class=" carddd">
+
+                                                <mat-expansion-panel *ngFor="let item of FAQ" (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                                                    <mat-expansion-panel-header>
+                                                        <mat-panel-title (keydown.Space)="$event.stopImmediatePropagation();">
+                                                            <!-- <h6 style="color: black;"> -->
+                                                            <!-- {{item.title}} -->
+                                                            <input style=" width: 100%; color: black; font-size: 18px;" class="border " type=" text " name="title " [(ngModel)]="item.title ">
+                                                            <!-- </h6> -->
+                                                            <div class="icon " *ngIf="adminType.accessType.guidelines.write == true">
+                                                                <!-- <i class="fa-solid pointer fa-pen-to-square " (click)="editFaq(item._id) "></i> &nbsp; &nbsp; -->
+                                                                <i class="fa fa-trash pointer mr-2 " (click)=" deleteFaq(item._id) "></i>
+                                                            </div>
+                                                        </mat-panel-title>
+
+                                                    </mat-expansion-panel-header>
+                                                    <div class="card1 p-3 ">
+                                                        <div class="label ">
+                                                            <!-- {{item.description}} -->
+                                                            <textarea class="border " name="description " [(ngModel)]="item.description " id=" " cols="85 " rows="4 "></textarea>
+                                                        </div>
+                                                    </div>
+
+                                                </mat-expansion-panel>
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div *ngIf="adminType.accessType.guidelines.write == true">
+                                        <button type="submit " (click)="saveFaq()" class="btnn col-sm-3 col-6 mb-4  ">
+                                                    Save
+                                         </button>
+                                    </div>
+
+
+                                    <!-- </form> -->
+
+
+                                </div>
+
+
+
+                                <div class="col-sm-4 sideDiv ">
+                                    <div class="row ">
+                                        <div class="col-sm-12 datee ">
+                                            September 12, 2021
+                                        </div>
+                                    </div>
+                                    <div class="row ">
+                                        <div class="col-sm-12 ">
+                                            <label style="font-size:14px; margin-left: 10px; " class="mt-2 ">Update Logs</label>
+                                        </div>
+                                    </div>
+                                    <div class="row ">
+                                        <div class="col-sm-12 ">
+                                            <div class="termDate ">{{termAndConditionLog | date:'dd/MM/yyyy'}}</div>
+                                            <div class="mt-1 termTitle ">Term & Conditons - Updated!</div>
+                                            <hr>
+                                        </div>
+                                    </div>
+                                    <div class="row ">
+                                        <div class="col-sm-12 ">
+                                            <div class="termDate ">{{updateLogFAQ | date:'dd/MM/yyyy'}}</div>
+                                            <div class="mt-1 termTitle ">FAQ </div>
+                                            <hr>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

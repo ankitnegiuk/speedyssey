@@ -1,0 +1,87 @@
+.toptitle {
+    font-weight: 600;
+}
+
+.imgDiv {
+    background-repeat: no-repeat;
+    background-size: 100%;
+    width: 100%;
+    border-radius: 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    height: 200px;
+}
+
+.clock {
+    position: absolute;
+    right: 10px;
+    top: 7px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.input11 {
+    border-radius: 10px;
+    height: 95px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+}
+
+.input12 {
+    border-radius: 10px;
+    height: 150px;
+}
+
+.uploadPhone {
+    background-color: white;
+    margin-top: 100px;
+    padding: 8px;
+}
+
+.imageText {
+    text-align: center;
+    padding: 8px;
+    margin-left: 40px;
+    margin-right: 40px;
+    background-color: white;
+}
+
+.buttons {
+    background-color: white;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 400;
+    cursor: pointer;
+    color: grey;
+    font-weight: 600;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.activebtn {
+    border: 1px solid #EE832C;
+    color: #EE832C;
+}
+
+.defaultImg {
+    margin: 10px 0 20px 5px;
+}

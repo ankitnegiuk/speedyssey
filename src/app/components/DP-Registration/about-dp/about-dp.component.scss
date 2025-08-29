@@ -1,0 +1,162 @@
+.input1 {
+    min-height: 38px;
+}
+
+.onboardingbtn {
+    color        : #ee832c;
+    border-radius: 10px;
+    border       : 1px solid #ee832c;
+    padding      : 8px;
+}
+
+.topheading {
+    font-size  : 18px;
+    font-weight: 600;
+}
+
+.imgg {
+    height       : 60px;
+    width        : 60px;
+    border-radius: 50%;
+}
+
+.topheaderr {
+    padding-left  : 15px;
+    padding-bottom: 20px;
+    padding-right : 15px;
+}
+
+.btnnn {
+    width           : 100%;
+    background-color: gray;
+    border-radius   : 10px;
+    border          : none;
+    padding         : 9px;
+    color           : white;
+    //  cursor: pointer;
+    text-align      : center;
+}
+
+.btn2 {
+    border-top               : 1px solid #ee832c;
+    border-bottom            : 1px solid #ee832c;
+    border-left              : 1px solid #ee832c;
+    border-top-left-radius   : 10px;
+    border-bottom-left-radius: 10px;
+    background-color         : white;
+    text-align               : center;
+    padding-left             : 15px;
+    // border-radius: 10px;
+    color                    : #ee832c;
+    padding-right            : 15px;
+    padding-top              : 7px;
+    padding-bottom           : 7px;
+    font-weight              : 500;
+    cursor                   : pointer;
+}
+
+.btnStyle {
+    padding: 0 10px 0 0;
+}
+
+.btn3 {
+    border          : 1px solid #ee832c;
+    background-color: white;
+    border-radius   : 10px;
+    text-align      : center;
+    padding-left    : 15px;
+    // border-radius: 10px;
+    color           : #ee832c;
+    padding-right   : 15px;
+    padding-top     : 7px;
+    padding-bottom  : 7px;
+    font-weight     : 500;
+    cursor          : pointer;
+}
+
+.btn4 {
+    border-top                : 1px solid #ee832c;
+    border-bottom             : 1px solid #ee832c;
+    border-right              : 1px solid #ee832c;
+    border-top-right-radius   : 10px;
+    border-bottom-right-radius: 10px;
+    background-color          : white;
+    text-align                : center;
+    padding-left              : 15px;
+    // border-radius: 10px;
+    color                     : #ee832c;
+    padding-right             : 15px;
+    padding-top               : 7px;
+    padding-bottom            : 7px;
+    font-weight               : 500;
+    cursor                    : pointer;
+}
+
+.cardd{
+    border: 1px solid  #EE832C;
+    border-radius: 10px;
+    color: #EE832C;
+    align-items: center;
+}
+.activebtn1 {
+    background-color: #ee832c;
+    color           : white;
+    border-radius   : 10px;
+    // margin-left     : -8px;
+}
+
+.vehicleimg {
+    height       : 90px;
+    width        : 120px;
+    border-radius: 15px;
+}
+
+.selectWeek {
+    padding: 10px;
+    cursor : pointer;
+}
+
+.searchh {
+    //border: 1px solid  coral;
+    border-radius: 10px !important;
+    margin-top   : 5px;
+    // text-align: center;
+}
+
+.approved {
+    border       : 1px solid #ee832c;
+    padding      : 8px;
+    text-align   : center;
+    color        : #ee832c;
+    border-radius: 10px;
+    cursor       : pointer;
+}
+
+.rejected {
+    border       : 1px solid red;
+    padding      : 8px;
+    color        : red;
+    text-align   : center;
+    border-radius: 10px;
+    cursor       : pointer;
+}
+
+.onhold {
+    border       : 1px solid grey;
+    padding      : 8px;
+    text-align   : center;
+    color        : grey;
+    border-radius: 10px;
+    cursor       : pointer;
+}
+
+textarea {
+    height: 100px;
+}
+
+::placeholder {
+    //font-style: italic;
+    font-size : 1em;
+    color     : black;
+    //padding : 5px
+}

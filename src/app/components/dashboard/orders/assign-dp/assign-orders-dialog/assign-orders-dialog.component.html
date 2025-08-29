@@ -1,0 +1,36 @@
+<div class="close">
+    <p mat-dialog-close><i class="fa-solid fa-xmark"></i></p>
+</div>
+
+<div style="padding:10px;">
+    <div class="text-center mt-4">
+        <img src="../../../../../../assets/images/iIcon.png" alt="">
+    </div>
+
+    <div class="m-2 text-center textt">Are you sure want to assign the following batch order number {{data?.data[0]?.batchOrderNo}} To {{data.dpName}} ?</div>
+
+    <div *ngIf="orderNo.length == 1" class="mt-4" style="display: flex; justify-content: center;">
+        <div class="card2 col-5 mt-2" *ngFor="let item of orderNo; let i = index">
+            <div class="">
+                <div>Order Number {{i+1}}</div>
+                <b>{{item.orderno}}</b>
+            </div>
+        </div>
+
+    </div>
+    <div *ngIf="orderNo.length > 1" class="mt-4">
+        <div class="card2 col-5 mt-2" *ngFor="let item of orderNo; let i = index">
+            <div class="">
+                <div>Order Number {{i+1}}</div>
+                <b>{{item.orderno}}</b>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="mt-4 p-3">
+        <button mat-dialog-close class="btnn" (click)="assignDp()">
+            Confirm </button>
+    </div>
+</div>

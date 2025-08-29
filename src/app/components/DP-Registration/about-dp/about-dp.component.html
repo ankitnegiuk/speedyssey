@@ -1,0 +1,273 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="1"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-1 col-2 mt-1 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div class="col-sm-8 topTitle col-8 mt-1" style="margin-left:-30px">
+                            <h3><b>DP Registraion</b></h3>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="topheaderr">
+                            <div class="row mt-2">
+                                <div class="col-sm-9  col-4 topheading">
+                                    About DP
+                                </div>
+                                <div class="col-sm-3 col-8">
+                                    <div *ngIf="dpRegistrationStatus == '1'" class="onboardingbtn pointer" (click)="onBoardingDocument()">
+                                        <span><i class="fa-solid fa-tablet-screen-button mr-2 ml-1"></i></span> Onboarding Documents
+                                    </div>
+                                    <div *ngIf="dpRegistrationStatus != '1'" class="onboardingbtn ">
+                                        <span><i class="fa-solid fa-tablet-screen-button mr-2 ml-1"></i></span> Onboarding Documents
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row ">
+                                <div class="imgg">
+                                    <!-- <img class="imgg" src="assets/images/professional.jpg"> -->
+                                    <img *ngIf="!data.profilePicture" class="imgg" src='assets/images/profile1.png' />
+                                    <img *ngIf="data.profilePicture" class="imgg" src='{{imageUrl + data.profilePicture}}' />
+
+
+                                </div>
+                                <div class="mt-2 ml-3" style="font-weight: 500;">
+                                    <b> {{data?.name}} </b>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-sm-3">
+                                    <label>Registration Date</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="22.10.2020"> -->
+                                    <div class="form-control input1">{{data?.createdAt | date: 'dd.MM.yyyy'}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Contact Number</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="+136 3543 3434"> -->
+                                    <div class="form-control input1">{{data?.countryCode}} {{data?.phone}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Email Address</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="mark@email.com"> -->
+                                    <div class="form-control input1">{{data?.email}}</div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-3">
+                                    <label>City</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="London"> -->
+                                    <div class="form-control input1"> {{data?.city}} </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Province</label>
+                                    <div class="form-control input1"> {{data?.province}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Postal Code</label>
+                                    <div class="form-control input1">{{data?.postalCode}}</div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-3">
+                                    <label>Address 1</label>
+                                    <input class="form-control input1" [(ngModel)]='data.enterStreetAddress'>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Address 2</label>
+                                    <div class="form-control input1">{{data?.enterStreetAddress2}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Language</label>
+                                    <div class="form-control input1">{{languages}}</div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-5">
+                                <div class="col-sm-3 col-7 topheading">
+                                    Vehicle Details
+                                </div>
+                                <div class="col-sm-9 col-5">
+                                    <hr>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2" style="margin-left:-2px ; ">
+                                <span class="btnStyle" *ngFor="let vehicleData of vehicle; index as i">
+                                    <div
+                                        class="btn3 cardd" (click)="changeTab(i)"
+                                        [ngClass]="{'activebtn1' : activeTab == i+1 , 'btn4': vehicleData?.length == i+1}">
+                                        Vehicle {{i+1}}
+                                    </div>                                    
+                                </span>
+                            </div>
+
+                            <div *ngIf="vehicle?.length">
+                                <div *ngIf="activeTab == activeIndex">
+                                    <div class="row mt-3">
+                                        <div class="col-sm-3">
+                                            <label>Vehicle Type</label>
+                                            <div class="form-control input1">{{vehicleTypeName}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Vehicle Model</label>
+                                            <div class="form-control input1">{{vehicleModel}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Manufacture Year</label>
+                                            <div class="form-control input1">{{vehicleYear}}</div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Plate Number </label>
+                                            <div class="form-control input1">{{vehiclePlateNumber}}</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-3">
+                                        <label class="ml-3"> Image Confirmation</label>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-sm-2 col-4" *ngFor="let img of vehicleImg">
+                                            <img style="cursor: pointer;" (click)="imageEnlarge(imageUrl+img)" [src]="imageUrl+img" height="100">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="!vehicle?.length">
+                                No Vehicles Found
+                            </div>
+
+
+                            <div class="row mt-4">
+                                <div class="col-sm-3 col-7 topheading">
+                                    Screening Questions
+                                </div>
+                                <div class="col-sm-9 col-5">
+
+                                    <hr>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-3">
+                                    <label>Work eligibility</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="Yes"> -->
+                                    <div class="form-control input1">{{screeningQues[0]?.workEligibility}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Clean Driver Abstract</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="Yes"> -->
+                                    <div class="form-control input1">{{screeningQues[0]?.driverAbstract}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Criminal Record?</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="No"> -->
+                                    <div class="form-control input1">{{screeningQues[0]?.criminalRecord}}</div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Maximum Product Weight</label>
+                                    <!-- <input type="text" class="form-control input1" placeholder="2000KG"> -->
+                                    <div class="form-control input1">{{screeningQues[0]?.weight}}</div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-4">
+                                    <label>Available Dates to Work</label>
+                                    <div class="card selectWeek input1 ">
+                                        <div *ngFor="let item of screeningQues[0]?.workingDay">{{item}}</div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div *ngIf="dpRegistrationStatus == 0" class="row mt-3">
+                                <div class="col-sm-2 col-7 topheading">
+                                    Rejection
+                                </div>
+                                <div class="col-sm-10 col-5">
+
+                                    <hr>
+                                </div>
+                            </div>
+                            <div *ngIf="dpRegistrationStatus == 0 || dpRegistrationStatus == 2" class="row mt-3 ml-1">
+                                <label>
+                                Reason for Rejection
+                            </label>
+                            </div>
+                            <div *ngIf="dpRegistrationStatus == 0" class="row">
+                                <div class="col-sm-4 mt-1">
+
+                                    <mat-select class="form-control searchh" (selectionChange)="rejectionSelect($event)" placeholder="Select Reason for Rejection">
+                                        <mat-option value="3rd Party Failed Verification"> 3rd Party Failed Verification </mat-option>
+                                    </mat-select>
+
+                                </div>
+                                <div class="col-sm-8 mt-1">
+                                    <textarea class="form-control input1" [(ngModel)]="reason" id="rejected" placeholder="Reason 1"></textarea>
+                                </div>
+                            </div>
+                            <div *ngIf="dpRegistrationStatus == 2" class="row" class="col-sm-8 mt-1">
+                                <textarea class="form-control input1" readonly [(ngModel)]="data.reason" id="rejected" placeholder="Reason 1"></textarea>
+                            </div>
+                            <div *ngIf="adminType.accessType.dpRegistration.write == true" class="row mt-4 mb-4">
+                                <div *ngIf="dpRegistrationStatus == 0" class="col-sm-2 mt-1">
+                                    <div class="approved" (click)=" detailApproved()">
+                                        Approved
+                                    </div>
+                                </div>
+                                <div *ngIf="dpRegistrationStatus == 1 || dpRegistrationStatus != 2 && dpRegistrationStatus != 0 " style="color: #ee832c; margin-top: 10px;border-radius: 10px; border:  grey 1px solid ; padding: 10px; margin-left:10px ;">Approved</div>
+
+                                <div *ngIf="dpRegistrationStatus == 0" class="col-sm-2 mt-1">
+                                    <div class="rejected" (click)="detailRejected()">
+                                        Rejected
+                                    </div>
+                                </div>
+                                <div *ngIf=" dpRegistrationStatus == 2 ||dpRegistrationStatus != 1  && dpRegistrationStatus != 0  " style="color: red; margin-top: 10px;  border-radius: 10px; border: grey 1px solid ;padding: 10px; margin-left:10px ;">Rejected</div>
+                                <div *ngIf="dpRegistrationStatus == 0" class="col-sm-2 mt-1">
+                                    <div class="onhold" (click)="onHold()">
+                                        On Hold
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 mt-1">
+
+                                </div>
+                                <div *ngIf="dpRegistrationStatus == 0" class="col-sm-3 mt-1 ">
+                                    <div *ngIf="data?.reason != '3rdParty'" class="btnn" (click)="toThirdParty()">
+                                        <div type="submit">
+                                            Forward to 3rd Party
+                                        </div>
+                                    </div>
+                                    <div *ngIf="data?.reason == '3rdParty'" class="btnnn">
+                                        <div type="submit" style="cursor: auto;">
+                                            Forward to 3rd Party
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,352 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="0"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row">
+                        <div class="col-sm-1 mt-1 col-2 ">
+                            <div (click)="goback()" class="backbtn">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                        <div *ngIf="!subadminData" class="col-sm-8 col-8 mt-1 topTitle">
+                            <h3><b>Add Sub Admin</b></h3>
+                        </div>
+                        <div *ngIf="subadminData" class="col-sm-8 col-8 mt-1 topTitle">
+                            <h3><b>Sub Admin</b></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body " style="margin-bottom: 20px; margin-left: 10px;">
+                                <form #formdata="ngForm" (ngSubmit)="addSubAdmin(formdata)" class="mt-5">
+                                    <div class="formmTittle my-4">
+                                        <b> Personal Data</b>
+                                    </div>
+                                    <div class="row" *ngIf="subadminData">
+                                        <div class="col-sm-3">
+                                            <label>First Name</label>
+                                            <input type="text" readonly ngModel name="firstName" [(ngModel)]="subadminData.firstName" class="form-control input1" required>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Last Name</label>
+                                            <input type="text" readonly ngModel name="lastName" [(ngModel)]="subadminData.lastName" class="form-control input1" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" *ngIf="!subadminData">
+                                        <div class="col-sm-3">
+                                            <label>First Name</label>
+                                            <input type="text" ngModel name="firstName" class="form-control input1" required>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>Last Name</label>
+                                            <input type="text" ngModel name="lastName" class="form-control input1" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" *ngIf="!subadminData">
+                                        <div class="col-sm-3 my-4">
+                                            <label>Location</label>
+                                            <input type="text" class="form-control input1" (keydown.enter)="$event.preventDefault()" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" #search required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" *ngIf="subadminData">
+                                        <div class="col-sm-3 my-4">
+                                            <label>Location</label>
+                                            <input type="text" readonly class="form-control input1" [(ngModel)]="subadminData.location" type="text" required>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="formmTittle"><b>Account Information</b></div>
+
+                                    <div class="row my-4" *ngIf="subadminData">
+                                        <div class="col-sm-3 ">
+                                            <label>Email</label>
+                                            <input type="text" readonly [(ngModel)]="subadminData.email" name="email" class="form-control input1" [pattern]="emailPattern" required>
+
+                                        </div>
+                                        <div class="col-sm-3 ">
+                                            <label>Username</label>
+                                            <input type="text" readonly [(ngModel)]="subadminData.userName" ngModel name="userName" class="form-control input1" required>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="row my-4" *ngIf="!subadminData">
+                                        <div class="col-sm-3 ">
+                                            <label>Email</label>
+                                            <input type="text" #Email="ngModel" ngModel name="email" class="form-control input1" [pattern]="emailPattern" required>
+
+                                        </div>
+                                        <div class="col-sm-3 ">
+                                            <label>Username</label>
+                                            <input type="text" ngModel name="userName" class="form-control input1" required>
+                                        </div>
+                                        <div class="col-sm-3 ">
+                                            <label>Password</label>
+                                            <div class="d-flex">
+                                                <input type="{{type}}" ngModel class="form-control  input1 " name="password" type="password" #password1="ngModel" required="true" pattern="^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{6,}$">
+                                                <div>
+                                                    <div *ngIf="show == 'hide'" (click)="hide()" class="iconneye"><i class="fa-solid fa-eye"></i></div>
+                                                    <div *ngIf="show == 'show'" (click)="showw()" class="iconneye"><i class="fa-solid fa-eye-slash"></i></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <b> Access type</b>
+                                    </div>
+                                    <div class="row " *ngIf="!subadminData">
+                                        <div class="col-sm-3 my-3">
+                                            <label>Select Sub Admin Type</label>
+                                            <select class="form-control input1" (change)="selectOptions($event)" name="adminType">
+                                                <option selected style="display:none ;"> <b>Admin Type</b></option>
+                                                <option value="1"> <b>Client Support</b></option>
+                                                <option value="2"> <b>Finance Admin</b></option>
+                                                <option value="3"> <b>Deliveries Support</b></option>
+                                                <option value="4"> <b>Special Acct</b></option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                    <div class="row " *ngIf="subadminData">
+                                        <div class="col-sm-3 my-3">
+                                            <input type="text" readonly [(ngModel)]="subAdminType" name="adminType" class="form-control input1" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-4 ">
+                                        <div class="col-sm-3 ml-3">
+                                            <div class="formmTittle">
+                                                <b> Menu Features</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 ml-4 mt-2">
+                                            <label>
+                                                Permissions
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features activee" [ngClass]="{'activee' : dashboard == 1 || dashboard1 == 1  }">
+                                            <i class="fas fa-th-large iconWidth"></i>
+                                            <span class="iconn">Dashboard</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : dashboard == 1  }">
+                                            Read Only <input disabled ngModel name="read" [ngModel]="true" [checked]="dashboard" (change)="checkValue($event , 'dashboard','read')" type="checkbox">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dashboard1 == 1  }">
+                                            Edit Access <input ngModel name="write" [checked]="dashboard1" (change)="checkValue2($event , 'dashboard', 'write' )" type="checkbox">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features activee" [ngClass]="{'activee' : dpRegistration2 == 1 ||  dpRegistration1 == 1  }">
+                                            <i class="fa-solid fa-user-check iconWidth"></i>
+                                            <span class="iconn">DP Registration</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2" [ngClass]="{'activee1' : dpRegistration1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="dpRegistration1" (change)="checkValue($event , 'dpRegistration', 'read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dpRegistration2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="dpRegistration2" (change)="checkValue2($event , 'dpRegistration','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features" [ngClass]="{'activee' : dpOnboarding1 == 1 ||  dpOnboarding2 == 1  }">
+                                            <i class="fa-solid fa-tablet-screen-button iconWidth "></i>
+                                            <span class="iconn ">DP Onboarding</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dpOnboarding1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="dpOnboarding1" (change)="checkValue($event , 'dpOnboarding', 'read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control input2" [ngClass]="{'activee1' : dpOnboarding2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="dpOnboarding2" (change)="checkValue2($event , 'dpOnboarding' ,'write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : dpStatus1 == 1 ||  dpStatus2 == 1  }">
+                                            <i class="fa-solid fa-user-group iconWidth"></i>
+                                            <span class="iconn">DP Status</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2" [ngClass]="{'activee1' : dpStatus1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="dpStatus1" (change)="checkValue($event , 'dpStatus' ,'read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dpStatus2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="dpStatus2" (change)="checkValue2($event , 'dpStatus' ,'write')">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : refund1 == 1 ||  refund2 == 1  }">
+                                            <i class="fa-solid fa-circle-arrow-down iconWidth"></i>
+                                            <span class="iconn">Refund</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : refund1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="refund1" (change)="checkValue($event , 'refund' ,'read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : refund2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="refund2" (change)="checkValue2($event , 'refund' ,'write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : corporateAccount1 == 1 ||  corporateAccount2 == 1  }">
+                                            <i class="fa-solid fa-face-smile iconWidth"></i>
+                                            <span class="iconn">Corporate Account</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : corporateAccount1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="corporateAccount1" (change)="checkValue($event , 'corporateAccount','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : corporateAccount2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="corporateAccount2" (change)="checkValue2($event , 'corporateAccount','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : dpCalender1 == 1 ||  dpCalender2 == 1  }">
+                                            <i class="fa-solid fa-calendar iconWidth"></i>
+                                            <span class="iconn">DP Calender</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : dpCalender1 == 1  }">
+                                            Read Only <input type="checkbox" [checked]="dpCalender1" (change)="checkValue($event , 'dpCalender','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dpCalender2 == 1  }">
+                                            Edit Access <input type="checkbox" [checked]="dpCalender2" (change)="checkValue2($event , 'dpCalender','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : payoutAppeal1 == 1 ||   payoutAppeal2 == 1  }">
+                                            <i class="fas fa-wave-square iconWidth"></i>
+                                            <span class="iconn">Payout Appeal</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : payoutAppeal1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="payoutAppeal1" (change)="checkValue($event , 'payoutAppeal','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : payoutAppeal2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="payoutAppeal2" (change)="checkValue2($event , 'payoutAppeal','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : dpWallet1 == 1 ||   dpWallet2 == 1  }">
+                                            <i class="fa-solid fa-wallet iconWidth"></i>
+                                            <span class="iconn">DP Wallet</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : dpWallet1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="dpWallet1" (change)="checkValue($event , 'dpWallet','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : dpWallet2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="dpWallet2" (change)="checkValue2($event , 'dpWallet','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : pricingModel1 == 1 ||   pricingModel2 == 1  }">
+                                            <i class="fa-solid fa-user-group iconWidth"></i>
+                                            <span class="iconn">Pricing Model</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : pricingModel1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="pricingModel1" (change)="checkValue($event , 'pricing','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : pricingModel2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="pricingModel2" (change)="checkValue2($event , 'pricing','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : banners1 == 1 ||   banners2 == 1  }">
+                                            <i class="fa-regular fa-file-lines iconWidth"></i>
+                                            <span class="iconn">Banners</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : banners1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="banners1" (change)="checkValue($event , 'banner','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : banners2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="banners2" (change)="checkValue2($event , 'banner','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : promotions1 == 1 ||   promotions2 == 1  }">
+                                            <i class="fa-solid fa-percent iconWidth"></i>
+                                            <span class="iconn">Promotions</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : promotions1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="promotions1" (change)="checkValue($event , 'promotion','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : promotions2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="promotions2" (change)="checkValue2($event , 'promotion','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : review1 == 1 ||   review2 == 1  }">
+                                            <i class="fa-regular fa-star iconWidth"></i>
+                                            <span class="iconn">Reviews</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : review1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="review1" (change)="checkValue($event , 'review','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : review2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="review2" (change)="checkValue2($event , 'review','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : guideline1 == 1 ||   guideline2 == 1  }">
+                                            <i class="fa-solid fa-mobile-screen iconWidth"></i>
+                                            <span class="iconn">Guidelines</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : guideline1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="guideline1" (change)="checkValue($event , 'guideline','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : guideline2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="guideline2" (change)="checkValue2($event , 'guideline','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : support1 == 1 ||   support2 == 1  }">
+                                            <i class="fa-regular fa-comment iconWidth"></i>
+                                            <span class="iconn">Support</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : support1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="support1" (change)="checkValue($event , 'support','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : support2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="support2" (change)="checkValue2($event , 'support','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 features " [ngClass]="{'activee' : notification1 == 1 ||   notification2 == 1  }">
+                                            <i class="fas fa-bell iconWidth"></i>
+                                            <span class="iconn">Push Notification</span>
+                                        </div>
+                                        <div class="col-sm-2 form-control input2 " [ngClass]="{'activee1' : notification1 == 1}">
+                                            Read Only <input type="checkbox" [checked]="notification1" (change)="checkValue($event , 'notification','read')">
+                                        </div>
+                                        <div class="col-sm-2 form-control  input2" [ngClass]="{'activee1' : notification2 == 1}">
+                                            Edit Access <input type="checkbox" [checked]="notification2" (change)="checkValue2($event , 'notification','write')">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-9">
+
+                                        </div>
+                                        <div class="btn11  col-sm-2">
+                                            <button type="submit" class="btnn">Save</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

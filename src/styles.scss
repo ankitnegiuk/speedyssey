@@ -1,0 +1,708 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use "~@angular/material" as mat;
+@import "~ng-pick-datetime/assets/style/picker.min.css";
+// Plus imports for other components in your app.
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$speedyssey-primary: mat.define-palette(mat.$indigo-palette);
+$speedyssey-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+// The warn palette is optional (defaults to red).
+$speedyssey-warn: mat.define-palette(mat.$red-palette);
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$speedyssey-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $speedyssey-primary,
+      accent: $speedyssey-accent,
+      warn: $speedyssey-warn,
+    ),
+  )
+);
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@import "~ngx-toastr/toastr";
+@include mat.all-component-themes($speedyssey-theme);
+@import "~@ctrl/ngx-emoji-mart/picker";
+
+.mat-table {
+  overflow-x: scroll;
+}
+
+.gm-style-iw button:focus {
+  outline: 0;
+}
+
+.mat-step-label {
+  //padding: 16px 0 0 0;
+  text-align: center;
+  color: #ee832c !important;
+  // width: 100%;
+}
+
+// ::ng-deep .apexcharts-legend.apx-legend-position-bottom .apexcharts-legend-series,
+// .apexcharts-legend.apx-legend-position-top .apexcharts-legend-series {
+//     display: none;
+// }
+// td,
+// th {
+//     white-space: normal;
+//     word-wrap: break-word;
+//     max-width: 350px;
+// }
+.timepicker-overlay {
+  z-index: 10000000 !important;
+}
+
+.timepicker-backdrop-overlay {
+  z-index: 10000000 !important;
+}
+
+.mat-row {
+  height: auto !important;
+}
+
+.apexcharts-legend-text {
+  position: relative !important;
+  font-size: 16px !important;
+}
+
+.activee11 {
+  border: 2px solid #ee832c;
+}
+
+select:hover,
+option:hover {
+  cursor: pointer;
+}
+
+.special-date {
+  background-color: #ee832c !important;
+  border-radius: 50%;
+}
+
+.mat-header-cell {
+  // text-align: center !important;
+  font-weight: 600;
+  font-size: 12px;
+  // padding: 10px;
+  padding: 8px 5px 8px 5px !important;
+}
+
+.mat-cell {
+  // text-align: center !important;
+  cursor: pointer;
+  color: #7d7d7d;
+  padding: 8px 0px 5px 5px !important;
+}
+
+.apexcharts-legend {
+  //  margin: 25px 5px;
+  //margin-top: 20px !important
+  display: block !important;
+  margin-left: 320px !important;
+}
+
+#chart2 .apexcharts-legend {
+  //  margin: 25px 5px;
+  //margin-top: 20px !important
+  display: inline-block !important;
+  //    margin-left: 300px !important;
+}
+
+/* You can add global styles to this file, and also import other style files */
+
+.tittle {
+  //  margin-left: 13px;
+  margin-bottom: 20px;
+}
+
+button.mat-menu-item {
+  outline: none !important;
+  // width: 153px;
+}
+
+.approved {
+  color: #22b46e;
+}
+
+.rejected {
+  color: #ff4747;
+}
+
+.pending {
+  color: #ee832c;
+}
+
+.approved1 {
+  background-color: #deffef;
+  color: #22b46e;
+  padding: 5px;
+  width: 100px;
+  border-radius: 10px;
+  .mat-select-value-text {
+    color: #22b46e;
+  }
+}
+
+.dropdown {
+  cursor: pointer !important;
+}
+
+.rejected1 {
+  background-color: #ffebeb;
+  color: #ff4747;
+  padding: 5px;
+  width: 100px;
+  border-radius: 10px;
+  .mat-select-value-text {
+    color: #ff4747;
+  }
+}
+
+.pending1 {
+  background-color: #ffefd7;
+  color: #ee832c;
+  padding: 5px;
+  width: 100px;
+  border-radius: 10px;
+  .mat-select-value-text {
+    color: #ee832c !important;
+  }
+}
+
+.btnn {
+  width: 100%;
+  background-color: #ee832c;
+  border-radius: 10px;
+  border: none;
+  padding: 9px;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  font-size: 18px !important;
+  font-weight: 700;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  opacity: 0.5;
+}
+
+.mat-dialog-container {
+  border-radius: 20px !important;
+}
+
+.btnn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.buttons span {
+  font-size: 20px;
+  // font-weight: 500;
+  //text-align: center;
+}
+
+//  ::-webkit-scrollbar {
+//     width: 0.5em;
+//     height: 0.5em
+// }
+table {
+  width: 100%;
+  // height: calc(100vh - 32px);
+  overflow-x: scroll auto;
+  width: max-content;
+  white-space: nowrap;
+  .table-img {
+    width: 35px;
+    border-radius: 50%;
+    height: 35px;
+  }
+}
+
+.input1 {
+  //border: 1px solid  coral;
+  border-radius: 10px !important;
+  //  margin-top: 8px;
+  //  text-align: center;
+}
+
+// .card label {
+//     font-size: 0.8571em;
+//     margin-bottom: 5px;
+//     color: #9a9a9a;
+//     margin-left: 10px;
+// }
+.input2 {
+  //border: 1px solid  coral;
+  border-radius: 10px !important;
+  margin-top: 8px;
+  text-align: center;
+  margin-left: 10px;
+}
+
+.card {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  border: 2px solid #e8eff5 !important;
+}
+
+.backbtn {
+  border-radius: 5px;
+  width: 25px;
+  margin: 0 15px;
+  height: fit-content;
+  padding: 5px;
+  cursor: pointer;
+  font-weight: bolder;
+  text-align: center;
+  background-color: white;
+  box-shadow: 0px 0px 10px 0px grey;
+}
+
+.topTitle {
+  margin-top: 3px;
+  font-weight: bold;
+}
+
+.mat-checkbox-ripple .mat-ripple-element,
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #ee832c !important;
+}
+
+.mat-checkbox .mat-accent .mat-checkbox-indeterminate .mat-checkbox-checked {
+  background-color: #ee832c !important;
+}
+
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+  background-color: #ee832c !important;
+}
+
+.mat-calendar-table-header th {
+  text-align: center;
+  background-color: white;
+  color: #ee832c;
+  padding: 0 0 8px 0;
+}
+
+/* Importing Bootstrap SCSS file. */
+
+@import "~bootstrap/scss/bootstrap";
+html,
+body {
+  height: 100%;
+  // background-color: #f8f8f9;
+}
+
+body {
+  margin: 0;
+}
+
+/* Importing Bootstrap SCSS file. */
+
+.cdk-global-overlay-wrapper {
+  overflow: auto;
+  margin-left: 100px;
+  pointer-events: auto; // needed for chrome but prevents backdrop click close
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+  height: 6px;
+  background-color: #e9e5e5;
+  cursor: pointer;
+  overflow-y: visible;
+}
+
+@media screen and (max-width: 1150px) {
+  .cdk-global-overlay-wrapper {
+    overflow: auto;
+    margin-left: 0px;
+    pointer-events: auto; // needed for chrome but prevents backdrop click close
+  }
+  .apexcharts-legend {
+    //  margin: 25px 5px;
+    // top: 0px !important;
+    // text-align: center;
+    display: inline-block !important;
+    // width: 100%;
+    margin-left: 90px !important;
+  }
+}
+
+.col,
+.col-1,
+.col-10,
+.col-11,
+.col-12,
+.col-2,
+.col-3,
+.col-4,
+.col-5,
+.col-6,
+.col-7,
+.col-8,
+.col-9,
+.col-auto,
+.col-lg,
+.col-lg-1,
+.col-lg-10,
+.col-lg-11,
+.col-lg-12,
+.col-lg-2,
+.col-lg-3,
+.col-lg-4,
+.col-lg-5,
+.col-lg-6,
+.col-lg-7,
+.col-lg-8,
+.col-lg-9,
+.col-lg-auto,
+.col-md,
+.col-md-1,
+.col-md-10,
+.col-md-11,
+.col-md-12,
+.col-md-2,
+.col-md-3,
+.col-md-4,
+.col-md-5,
+.col-md-6,
+.col-md-7,
+.col-md-8,
+.col-md-9,
+.col-md-auto,
+.col-sm,
+.col-sm-1,
+.col-sm-10,
+.col-sm-11,
+.col-sm-12,
+.col-sm-2,
+.col-sm-3,
+.col-sm-4,
+.col-sm-5,
+.col-sm-6,
+.col-sm-7,
+.col-sm-8,
+.col-sm-9,
+.col-sm-auto,
+.col-xl,
+.col-xl-1,
+.col-xl-10,
+.col-xl-11,
+.col-xl-12,
+.col-xl-2,
+.col-xl-3,
+.col-xl-4,
+.col-xl-5,
+.col-xl-6,
+.col-xl-7,
+.col-xl-8,
+.col-xl-9,
+.col-xl-auto {
+  position: relative;
+  width: 100%;
+  padding-right: 13px !important;
+  padding-left: 13px !important;
+}
+
+.dropdown span i {
+  float: right !important;
+  margin-top: 2px;
+}
+
+input[type="checkbox"] {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  -o-appearance: none;
+  outline: none;
+  content: none;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:before {
+  font-family: "FontAwesome";
+  content: "\f00c";
+  font-size: 12px;
+  cursor: pointer;
+  color: transparent !important;
+  background: white;
+  border-radius: 2px;
+  //  display: block;
+  //    width: 15px;
+  //    height: 15px;
+  border: 1px solid grey;
+  margin-right: 7px;
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position-x: 100%;
+  background-position-y: 5px;
+  border: 1px solid #dfdfdf;
+  border-radius: 2px;
+  margin-right: 3rem;
+  padding: 1rem;
+  padding-right: 3rem;
+  border: 10px;
+}
+
+input[type="checkbox"]:checked:before {
+  background-color: #ee832c;
+  color: white !important;
+}
+
+// ::-webkit-scrollbar {
+//     width: 2em;
+//     height: 2em;
+// }
+.mat-calendar-body-cell-content.mat-calendar-body-selected {
+  background-color: #ee832c !important;
+  color: white !important;
+}
+
+.mat-calendar-body-cell-content.mat-calendar-body-today {
+  // background-color: #ee832c!important;
+  // color: white !important;
+  border: 0px;
+}
+
+.searchh {
+  //border: 1px solid  coral;
+  border-radius: 10px !important;
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  width: 105px;
+  // text-align: center;
+}
+
+.otp .wrapper {
+  text-align: center;
+  height: 60px !important;
+  margin-top: 20px !important;
+  background-color: white;
+}
+
+.searchh_icon {
+  border-radius: 10px !important;
+  padding-left: 5px !important;
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  width: 150px !important;
+}
+
+.filtericons {
+  background-color: white;
+  border: 1px solid #ced4da;
+  border-radius: 10px;
+  padding: 6px;
+  font-weight: 400;
+  cursor: pointer;
+  color: #ee832c;
+  margin-top: 8px;
+  text-align: center;
+  width: 70px;
+}
+
+.bigFont {
+  font-size: 25px;
+  // font-weight: 600;
+}
+
+.mat-select-value {
+  color: none !important;
+}
+
+.label {
+  font-size: 0.8571em;
+  margin-bottom: 5px;
+  color: #9a9a9a;
+}
+
+.label3 {
+  font-size: 13px;
+  margin-top: 5px;
+  margin-left: 4px;
+}
+
+.label1 {
+  font-size: 0.8571em;
+  margin-bottom: 5px;
+  color: black;
+}
+
+.headingg {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.imgg {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+}
+
+.mat-step-header .mat-step-icon-selected,
+.mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-edit {
+  background-color: #f77709 !important;
+  border: 2px solid #f77709 !important;
+}
+
+.mat-stepper-label-position-bottom
+  .mat-horizontal-stepper-header:not(:first-child)::before,
+[dir="rtl"]
+  .mat-stepper-label-position-bottom
+  .mat-horizontal-stepper-header:not(:last-child)::before,
+.mat-stepper-label-position-bottom
+  .mat-horizontal-stepper-header:not(:last-child)::after,
+[dir="rtl"]
+  .mat-stepper-label-position-bottom
+  .mat-horizontal-stepper-header:not(:first-child)::after {
+  display: none !important;
+}
+
+.mat-horizontal-stepper-header[ng-reflect-active="true"]
+  + .mat-stepper-horizontal-line {
+  border-top-color: #f77709 !important;
+}
+
+.mat-step-header .mat-step-icon {
+  background-color: #f9f5f5;
+  border: 2px solid rgb(217 215 216);
+}
+
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header {
+  padding-right: 0;
+  padding-left: 0;
+  .mat-step-icon-state-number .mat-step-icon-content {
+    display: none;
+  }
+  .mat-step-icon-selected .mat-step-icon-content,
+  .mat-step-icon-state-done .mat-step-icon-content {
+    display: block;
+  }
+  .mat-step-icon-selected .mat-step-icon-content span,
+  .mat-step-icon-state-done .mat-step-icon-content span,
+  .mat-step-icon-selected .mat-step-icon-content .material-icons,
+  .mat-step-icon-state-edit .mat-step-icon-content .material-icons {
+    display: none;
+  }
+  .mat-step-icon-selected .mat-step-icon-content::before,
+  .mat-step-icon-state-done .mat-step-icon-content::before,
+  .mat-step-icon-state-edit .mat-step-icon-content::before {
+    font-family: “Font Awesome 5”;
+    font-weight: 400;
+    content: "\2713";
+  }
+}
+
+.mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+  margin-left: -13px !important;
+  margin-right: -13px !important;
+}
+
+.mat-stepper-horizontal {
+  padding: 10px;
+}
+
+.ul1 {
+  text-decoration: underline;
+}
+
+/* Importing Bootstrap SCSS file. */
+
+@import "~bootstrap/scss/bootstrap";
+
+/* Importing Datepicker SCSS file. */
+
+// @import "node_modules/ngx-bootstrap/datepicker/bs-datepicker";
+.order_search_bar .col-md-5,
+.order_search_bar .col-md-6 {
+  display: flex;
+  justify-content: space-around;
+}
+
+.form-control.filter_icons {
+  border-radius: 10px;
+  margin-top: 8px;
+  color: #ee832c;
+}
+
+.filterRow {
+  margin-top: -95px;
+}
+
+.tableRow {
+  margin-top: 30px;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.resetBtn {
+  cursor: pointer;
+  font-size: 17px;
+  margin-top: 13px;
+  padding-right: 2px;
+}
+
+.closeIcon {
+  font-size: 13px;
+  position: absolute;
+  margin-left: 170px !important;
+  margin-top: -23px;
+  cursor: pointer;
+}
+
+.datePicker {
+  position: relative;
+  margin-top: 8px;
+  height: 32px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* Track */
+
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey;
+  border-radius: 10px;
+}
+
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+  background: rgb(129, 120, 120);
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(102, 97, 97);
+}
+
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}

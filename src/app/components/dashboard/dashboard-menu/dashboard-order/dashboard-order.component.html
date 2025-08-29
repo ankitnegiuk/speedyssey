@@ -1,0 +1,21 @@
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]='0'></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="row  dashbord_menu">
+                    <span (click)="changeTab('/dashboard/ordercomponent/1/1/1', 1)" [ngClass]="{'activebtn' : btnType == 1 }" class="menu-title"> <p>Orders</p> </span>
+                    <span (click)="changeTab('/dashboard/ordercomponent/2/1/1' ,2)" [ngClass]="{'activebtn' : btnType == 2 }" class="menu-title">Clients</span>
+                    <span (click)="changeTab('/dashboard/ordercomponent/3/1/1' ,3)" [ngClass]="{'activebtn' : btnType == 3 }" class="menu-title">Delivery
+                                                Partners</span>
+                </div>
+                <app-assigned-orders *ngIf="btnType == 1"></app-assigned-orders>
+                <app-client *ngIf="btnType == 2"></app-client>
+                <app-delivery-partner *ngIf="btnType == 3"></app-delivery-partner>
+            </div>
+        </div>
+    </div>
+</div>

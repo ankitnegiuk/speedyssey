@@ -1,0 +1,797 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-climbing-dot">
+</ngx-spinner>
+
+<div class="wrapper">
+    <div class="sidebar" data-color="white" data-active-color="danger">
+        <app-sidebar [index]="4"></app-sidebar>
+    </div>
+    <div class="main-panel">
+        <app-navbar></app-navbar>
+        <div class="content">
+            <div class="container">
+                <div class="tittle">
+                    <div class="row mt-2">
+                        <div class="col-sm-12 mt-1 topTitle ">
+                            <h3 *ngIf="btnType == 1"><b>Returned - Failed Delivery Jobs</b></h3>
+                            <h3 *ngIf="btnType == 2"><b>Returned - Waiting For Resolution</b></h3>
+                            <h3 *ngIf="btnType == 3"><b>Returned - Failed To Pickup</b></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-sm-3  ">
+                        <div class="buttons" (click)="changeTab(1)" [ngClass]="{'activebtn' : btnType == 1  }">
+
+                            <div class="d-flex justify-content-center">
+                                <span>{{failedCount}}</span>
+                                <div class="label3">Failed Delivery Jobs</div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(2)" [ngClass]="{'activebtn' : btnType == 2  }">
+                            <div class="d-flex justify-content-center">
+                                <span> {{completeCount}} </span>
+                                <div class="label3">Resolution</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="buttons" (click)="changeTab(3)" [ngClass]="{'activebtn' : btnType == 3  }">
+                            <div class="d-flex justify-content-center">
+                                <span> {{pickUpFailedCount}} </span>
+                                <div class="label3">Pick up Failed</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-sm-1">
+                    </div> -->
+
+                </div>
+
+                <div *ngIf="btnType == 1">
+                    <div class="col-sm-6 mt-3 " style="left: 520px; top: -58px;">
+                        <div class="row">
+                            <div class="col-6"></div>
+                            <div class="col-sm-4 col-4">
+                                <div>
+                                    <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue"
+                                        (search)="searchClose($event)" type="search" class="form-control searchh_icon"
+                                        placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-2 col-2">
+                                <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button"
+                                    id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                    aria-expanded="false">
+                                    <div class="d-flex  justify-content-center">
+                                        <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                    </div>
+                                </div>
+
+                                <mat-menu #filter1="matMenu">
+                                    <button
+                                        [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(0)">All</button>
+                                    <button
+                                        [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(1)">Order Number</button>
+                                    <button
+                                        [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(2)">Delivery Partner</button>
+                                    <button
+                                        [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(4)">Client</button>
+                                    <button
+                                        [ngStyle]="name == 5 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(5)">Mobile Number</button>
+                                    <button
+                                        [ngStyle]="name == 6 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(6)">Email Address</button>
+                                </mat-menu>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 ">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table mat-table [dataSource]="dataSource">
+
+                                            <tr class="mat-row" *matNoDataRow>
+                                                <td class="mat-cell text-center"
+                                                    [attr.colspan]="displayedColumns.length">
+                                                    No data found.
+                                                </td>
+                                            </tr>
+
+                                            <ng-container matColumnDef="orderNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Order Number </th>
+                                                <td mat-cell *matCellDef="let element" (click)="openDialog(element)">
+                                                    {{element?.dropOff?.orderNo}} </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="deliveryPartner">
+                                                <th mat-header-cell *matHeaderCellDef> Delivery Partner </th>
+                                                <td mat-cell *matCellDef="let element" class="text-left">
+                                                    <div class="tdDIV">
+                                                        <img *ngIf="element?.dropOff?.dp?.profilePicture"
+                                                            class="table-img"
+                                                            [src]="imgUrl+element?.dropOff?.dp?.profilePicture" />
+                                                        <img *ngIf="!element?.dropOff?.dp?.profilePicture"
+                                                            class="table-img" src="assets/images/profile1.png" />
+
+                                                        <span class="ml-1">
+                                                            {{element?.dropOff?.dp?.name}}</span>
+                                                    </div>
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="endUser">
+                                                <th mat-header-cell *matHeaderCellDef> Client </th>
+                                                <td mat-cell *matCellDef="let element" class="text-left">
+                                                    <div class="tdDIV">
+                                                        <img *ngIf="element?.dropOff?.order?.enduser?.profilePicture"
+                                                            class="table-img"
+                                                            [src]="imgUrl+element?.dropOff?.order?.enduser?.profilePicture" />
+                                                        <img *ngIf="!element?.dropOff?.order?.enduser?.profilePicture"
+                                                            class="table-img" src="assets/images/profile1.png" />
+                                                        <span
+                                                            class="ml-1">{{element?.dropOff?.order?.enduser?.name}}</span>
+                                                    </div>
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="mobileNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Mobile Number</th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    {{element?.dropOff?.order?.enduser?.phone}} </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="emailAddress">
+                                                <th mat-header-cell *matHeaderCellDef> Email Address</th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    <a class="mailLink"
+                                                        href="mailto:{{element?.dropOff?.order?.enduser?.email}}">
+                                                        {{element?.dropOff?.order?.enduser?.email}}</a>
+                                                </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                            <tr mat-row style="cursor: pointer;"
+                                                *matRowDef="let row; columns: displayedColumns;">
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div>
+                                        <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]"
+                                            showFirstLastButtons aria-label="Select page of periodic elements">
+                                        </mat-paginator>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div *ngIf="btnType == 2 ">
+                    <app-waiting-for-resolution1></app-waiting-for-resolution1>
+                </div>
+
+
+                <div *ngIf="btnType == 3">
+                    <div class="col-sm-6 mt-3 " style="left: 520px; top: -58px;">
+                        <div class="row">
+                            <div class="col-6"></div>
+                            <div class="col-sm-4 col-4">
+                                <div>
+                                    <input matInput (keyup)="applyFilter()" [(ngModel)]="searchValue"
+                                        (search)="searchClose($event)" type="search" class="form-control searchh_icon"
+                                        placeholder="&#xF002;   Search" style="font-family: Arial, FontAwesome; ">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-2 col-2">
+                                <div [matMenuTriggerFor]="filter1" class=" filtericons searchh" role="button"
+                                    id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                    aria-expanded="false">
+                                    <div class="d-flex  justify-content-center">
+                                        <span><i class="fa-solid fa-filter"></i></span> &nbsp; Filter
+                                    </div>
+                                </div>
+
+                                <mat-menu #filter1="matMenu">
+                                    <button
+                                        [ngStyle]="name == 0 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(0)">All</button>
+                                    <button
+                                        [ngStyle]="name == 1 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(1)">Order Number</button>
+                                    <button
+                                        [ngStyle]="name == 2 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(2)">Delivery Partner</button>
+                                    <button
+                                        [ngStyle]="name == 4 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(4)">Client</button>
+                                    <button
+                                        [ngStyle]="name == 5 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(5)">Mobile Number</button>
+                                    <button
+                                        [ngStyle]="name == 6 ? {'background-color': '#EE832C' } :{'background-color' : 'white'} "
+                                        mat-menu-item (click)="filter(6)">Email Address</button>
+                                </mat-menu>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 ">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table mat-table [dataSource]="FailedDataSource">
+
+                                            <tr class="mat-row" *matNoDataRow>
+                                                <td class="mat-cell text-center"
+                                                    [attr.colspan]="displayedColumns.length">
+                                                    No data found.
+                                                </td>
+                                            </tr>
+
+                                            <ng-container matColumnDef="orderNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Order Number </th>
+                                                <td mat-cell *matCellDef="let element" (click)="openDialog(element)">
+                                                    {{element?.orderNo}} </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="deliveryPartner">
+                                                <th mat-header-cell *matHeaderCellDef> Delivery Partner </th>
+                                                <td mat-cell *matCellDef="let element" class="text-left">
+                                                    <img *ngIf="element?.dp?.profilePicture" class="table-img"
+                                                        [src]="imgUrl+element?.dp?.profilePicture" />
+                                                    <img *ngIf="!element?.dp?.profilePicture" class="table-img"
+                                                        src="assets/images/profile1.png" />
+
+                                                    <span class="ml-1">
+                                                        {{element?.dp?.name}}</span>
+                                                </td>
+                                            </ng-container>
+                                            <ng-container matColumnDef="endUser">
+                                                <th mat-header-cell *matHeaderCellDef> Client </th>
+                                                <td mat-cell *matCellDef="let element" class="text-left">
+                                                    <img *ngIf="element?.order?.enduser?.profilePicture"
+                                                        class="table-img"
+                                                        [src]="imgUrl+element?.order?.enduser?.profilePicture" />
+                                                    <img *ngIf="!element?.order?.enduser?.profilePicture"
+                                                        class="table-img" src="assets/images/profile1.png" />
+                                                    <span class="ml-1">{{element?.order?.enduser?.name}}</span>
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="mobileNumber">
+                                                <th mat-header-cell *matHeaderCellDef> Mobile Number</th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    {{element?.order?.enduser?.phone}} </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="emailAddress">
+                                                <th mat-header-cell *matHeaderCellDef> Email Address</th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    <a class="mailLink"
+                                                        href="mailto:{{element?.order?.enduser?.email}}">
+                                                        {{element?.order?.enduser?.email}}</a>
+                                                </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                            <tr mat-row style="cursor: pointer;"
+                                                *matRowDef="let row; columns: displayedColumns;">
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div>
+                                        <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 50 , 100]"
+                                            showFirstLastButtons aria-label="Select page of periodic elements">
+                                        </mat-paginator>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Refund Contact Dialog  -->
+<div class="modal fade" id="refundContact" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left" id="staticBackdropLabel">Failed Delivery</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mt-3">
+                    <img *ngIf="refundContactData?.dropOff?.dp?.profilePicture" class="imgg"
+                        [src]="imgUrl+refundContactData?.dropOff?.dp?.profilePicture">
+                    <img *ngIf="!refundContactData?.dropOff?.dp?.profilePicture" class="imgg"
+                        src="assets/images/profile1.png" />
+                    <span class="ml-2">{{refundContactData?.dropOff?.dp?.name}}</span>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-sm-9">
+                        <label class="refundTitle">Failed reason</label>
+                        <div class="form-control input1 mt-1">{{refundContactData?.explanation}}</div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <label class="refundTitle ml-4">Image Confirmation</label>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-sm-4 col-4 mt-1">
+                        <img *ngFor="let img of refundContactData?.images" class="imgg1" [src]="imgUrl+img">
+                    </div>
+                </div>
+
+                <div class="headingg mt-3">
+                    Admin Resolution
+                </div>
+                <div class="row mt-3">
+                    <input [checked]="checkedd" (change)="selectInput(1 ,$event)" type="checkbox" class="ml-3"> <span
+                        class="ml-3 ">
+                        <strong>Leave to Neighbor</strong> </span>
+                </div>
+
+                <form #formData="ngForm" (ngSubmit)="processCompleteDialog(formData.value,formData)">
+
+                    <div *ngIf="checkedd">
+                        <div class="row mt-3">
+                            <div class="col-sm-12">
+                                <label class="refundTitle">Neighbor Name</label>
+                                <input type="text" #nName="ngModel" ngModel name="neighborName"
+                                    class="form-control input1 mt-1" placeholder="Enter Neighbor Name" required>
+                                <div style="color:red; font-size: small;"
+                                    *ngIf="!nName.valid && (nName.dirty || nName.touched)">
+                                    Neighbor Name is Required.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-sm-12">
+                                <label class="refundTitle">Address</label>
+                                <input type="text" #address="ngModel" ngModel name="address"
+                                    class="form-control input1 mt-1" placeholder="Enter Address" required>
+                                <div style="color:red; font-size: small;"
+                                    *ngIf="!address.valid && (address.dirty || address.touched)">
+                                    Address is Required.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-sm-12">
+                                <textarea type="text" #remarks="ngModel" ngModel name="remarks"
+                                    class="form-control input1 mt-1 textarea" placeholder="Enter Remarks"
+                                    required></textarea>
+                                <div style="color:red; font-size: small;"
+                                    *ngIf="!remarks.valid && (remarks.dirty || remarks.touched)">
+                                    Remarks is Required.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex mt-3">
+                        <input type="checkbox" [checked]="checked1" (change)="selectInput(2, $event)" class="checkbox">
+                        <span class="ml-3 "> <strong>Return to Pickup Point</strong> </span>
+                    </div>
+                    <div class=" m-1 mt-4 card  " *ngIf="checked1">
+                        <div class="d-flex m-2">
+                            <div>
+                                <!-- <img class="imgg" src="assets/images/profile2.png"> -->
+                                <img *ngIf="refundContactData?.dropOff?.order?.enduser?.profilePicture" class="imgg"
+                                    [src]="imgUrl+refundContactData?.dropOff?.order?.enduser?.profilePicture">
+                                <img *ngIf="!refundContactData?.dropOff?.order?.enduser?.profilePicture" class="imgg"
+                                    src="assets/images/profile1.png" />
+                            </div>
+                            <div>
+                                <div class="ml-2">
+                                    <h6>{{refundContactData?.dropOff?.order?.enduser?.name}}</h6>
+                                </div>
+                                <div class="ml-2 mt-1 label"><i class="fa fa-map-marker mr-2"
+                                        aria-hidden="true"></i>{{refundContactData?.dropOff?.order?.enduser?.address}}
+                                </div>
+                                <div class="ml-2 label"> <i
+                                        class=" fa fa-tablet-screen-button mr-2 "></i>{{refundContactData?.dropOff?.order?.enduser?.countryCode}}
+                                    {{refundContactData?.dropOff?.order?.enduser?.phone}}</div>
+                                <div class="ml-2 label">Order No. {{refundContactData?.dropOff?.orderNo}}</div>
+                            </div>
+                        </div>
+
+                        <div class="row m-2">
+                            <div class="col-6">
+                                <div class="label">Selected payment Method</div>
+                                <mat-select class="form-control" ngModel name="paymentMethod" placeholder="Select Card">
+                                    <mat-option *ngFor="let card1 of cardDetails" [value]="card1">{{card1?.brand}}
+                                        Card</mat-option>
+                                </mat-select>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="label">Amount</div>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span name="currency" class="input-group-text">$</span>
+                                    </div>
+                                    <input type="number" class="finalAmount" ngModel name="amount" class="form-control"
+                                        [(ngModel)]="calculatedCost" placeholder="Enter Amount">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex mt-3">
+                        <input type="checkbox" [checked]="checked3" (change)="selectInput(3 , $event)" class="checkbox">
+                        <span class="ml-3 "> <strong>DP Hold on to item</strong> </span>
+                    </div>
+                    <div *ngIf="checked1">
+                        <textarea class="form-control mt-4" placeholder="Other" name="w3review" rows="4"
+                            cols="50"></textarea>
+                    </div>
+                    <div *ngIf="checked3">
+                        <div class="row mt-4">
+                            <div class="col-sm-6">
+                                <label>Setup Delivery Date</label>
+                                <div><input type="date" ngModel name="dropOffDate" class="input1 form-control"></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>Setup Delivery Time</label>
+                                <!-- <div><input type="time" class="input1 form-control" ngModel name="dropOffTime"></div> -->
+
+                                <div class="d-flex"> <input placeholder="Select Time" class="input1 form-control"
+                                        ngModel name="dropOffTime" [ngxTimepicker]="picker" [value]="'05:11 pm'">
+                                    <img class=" timeImage" src="assets/images/timee.png" height="20">
+                                </div>
+                                <ngx-material-timepicker #picker></ngx-material-timepicker>
+
+
+                            </div>
+                        </div>
+                        <div class=" mt-4 card ">
+                            <div class="d-flex m-2">
+                                <div>
+                                    <!-- <img class="imgg" src="assets/images/profile2.png"> -->
+                                    <img *ngIf="refundContactData?.dropOff?.order?.enduser?.profilePicture" class="imgg"
+                                        [src]="imgUrl+refundContactData?.dropOff?.order?.enduser?.profilePicture">
+                                    <img *ngIf="!refundContactData?.dropOff?.order?.enduser?.profilePicture"
+                                        class="imgg" src="assets/images/profile1.png" />
+                                </div>
+                                <div>
+                                    <div class="ml-2">
+                                        <h6>{{refundContactData?.dropOff?.order?.enduser?.name}}</h6>
+                                    </div>
+                                    <div class="ml-2 mt-1 label"><i class="fa fa-map-marker mr-2"
+                                            aria-hidden="true"></i>{{refundContactData?.dropOff?.order?.enduser?.address}}
+                                    </div>
+                                    <div class="ml-2 label"> <i
+                                            class=" fa fa-tablet-screen-button mr-2 "></i>{{refundContactData?.dropOff?.order?.enduser?.countryCode}}
+                                        {{refundContactData?.dropOff?.order?.enduser?.phone}}</div>
+                                    <div class="ml-2 label">Order No. {{refundContactData?.dropOff?.orderNo}}</div>
+                                </div>
+                            </div>
+
+                            <div class="row m-2">
+                                <div class="col-6">
+                                    <div class="label">Selected payment Method</div>
+
+                                    <mat-select class="form-control" ngModel name="paymentMethod"
+                                        placeholder="Select Card">
+                                        <mat-option *ngFor="let card of cardDetails" [value]="card">{{card?.brand}}
+                                            Card</mat-option>
+                                    </mat-select>
+                                </div>
+                                <div class="col-6">
+                                    <div class="label">Amount</div>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">$</span>
+                                        </div>
+                                        <input type="number" class="finalAmount" ngModel name="amount"
+                                            class="form-control" [(ngModel)]="calculatedCost"
+                                            placeholder="Enter Amount">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <textarea class="form-control mt-4" placeholder="Other" ngModel name="other" rows="4"
+                            cols="50"></textarea>
+                    </div>
+
+
+                    <div class="row btnSave mt-2">
+                        <div class="col-sm-4">
+
+                        </div>
+                        <button class="nextbtn col-sm-4" [disabled]="!formData.valid">
+                            Next
+                        </button>
+                        <div class="col-sm-4">
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Complete Dialog -->
+<div class="modal fade" id="processComplete" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left" id="staticBackdropLabel">Process Completed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row my-4">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <img src="assets/images/tick.png" alt="">
+                    </div>
+                    <div class="col-7">
+                        <b>Leave To Neighbor Proccess Is Completed.</b>
+                    </div>
+                    <div class="col-2"></div>
+                </div>
+                <div>
+                    <h6>
+                        Package Details
+                    </h6>
+                    <div class="row orderSection">
+                        <div class="col-md-4">
+                            <div class="col-md-12 userSection my-3">
+                                <h3 id="userStyle">{{orderDetails?.orderId?.pickUp?.firstName +
+                                    orderDetails?.orderId?.pickUp?.lastName}}</h3>
+                                <h6>{{orderDetails?.orderId?.pickUp?.enterStreetAddress}}</h6>
+                            </div>
+                            <div class="col-md-12 orderDetail my-3">
+                                <p class="m-0">order# <span>{{orderDetails?.orderNo}}</span></p>
+                                <qrcode [qrdata]="barCodeValue" [width]="100" [errorCorrectionLevel]="'M'"></qrcode>
+                            </div>
+                            <div class="col-md-12 my-3 p-0">
+                                <img src="../../../../../assets/images/ic_label_logo.png" alt="">
+                            </div>
+
+                        </div>
+                        <div class="col-md-8 packageSection">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <p>Receiver Name</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.firstName + orderDetails?.lastName}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Street Name</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.enterStreetAddress}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>House Number</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.houseNo}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Unit Number</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p *ngIf="orderDetails?.unitNo == '';else value">-</p>
+                                    <ng-template #value>
+                                        <p>{{orderDetails?.unitNo}}</p>
+                                    </ng-template>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>City</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.city}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Poastal Code</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.postalCode}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Province</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.province}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Phone</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.phone}}</p>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <p>Delivery Instruction</p>
+                                </div>
+                                <div class="col-md-7">
+                                    <p>{{orderDetails?.remarks}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="mt-3">
+                    <h6>Neighbor Details</h6>
+                    <div class="card p-3">
+                        <div class="row">
+                            <div class="col-4 label">Order #{{orderDetails?.orderNo}}</div>
+                            <div class="col-8 label1"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 label"> Neighbor Name :</div>
+                            <div class="col-7 label1">{{processCompleteData?.neighborName}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 label"> Address :</div>
+                            <div class="col-7 label1">{{processCompleteData?.address}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 label">Remarks :</div>
+                            <div class="col-7 label1">{{processCompleteData?.remarks}}</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div>
+                    <div class="row mt-1 mb-3">
+                        <div class="col-sm-4 col-4 mt-1" *ngFor="let img of orderDetails?.images">
+                            <img class="imgg1" [src]="imgUrl+img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button (click)="confirmatiomDialog()" class="btnn">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Refund Success Dialog -->
+<div class="modal fade" id="refundSuccess" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mt-4 text-center">
+                    <img style="height: 40px;" src="assets/images/tick.png" alt="">
+                </div>
+
+                <div class="mt-2 text-center">
+                    <b>Successfully Left To Neighbor</b>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button (click)="reload('refund')" class="btnn">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dp Hold Procss Dialog -->
+<div class="modal fade" id="dpHoldProcess" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left" id="staticBackdropLabel">Proccess completed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row  mt-4">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <img src="assets/images/tick.png" height="30" alt="">
+                    </div>
+                    <div class="col-7">
+                        <b>Reschedule Delivery</b>
+                    </div>
+                    <div class="col-2"></div>
+                </div>
+
+                <div class=" row">
+                    <div class="col-3"></div>
+                    <div class="label  col-7"><b>New Order Number: {{newOrderNo}}</b></div>
+                </div>
+                <div class="row">
+                    <div class="col-3"></div>
+                    <div class=" col-7 "><i class="fa-regular fa-calendar label"></i> <span class="ml-2">New Delivery
+                            Date : {{dpHoldProcessData?.dropOffDate | date: 'dd-MM-yyyy'}}</span></div>
+                </div>
+                <div class="row">
+                    <div class="col-3"></div>
+                    <div class=" col-7 "><i class="fa-regular fa-clock label"></i> <span class="ml-2">New Delivery Time
+                            : {{dpHoldProcessData?.dropOffTime}}</span></div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button (click)="reload('hold')" class="btnn">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Procss Complete FD Dialog -->
+<div class="modal fade" id="processCompleteFd" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left" id="staticBackdropLabel">Proccess completed</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row my-4 mt-4">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <img src="assets/images/tick.png" alt="">
+                    </div>
+                    <div class="col-7">
+                        <b>Return to Pickup Point <br>Proccess Is Completed.</b>
+                    </div>
+                    <div class="col-2"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-3"></div>
+                    <div class="lebel col-7"><b>Return Order Number: {{newOrderNo}}</b></div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button (click)="reload('process')" class="btnn">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
